@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2880 320" width="2880" height="320">
+  <title>the SANBS sea</title>
+  <rect id="sea-red" width="2880" height="320" fill="#D42127"/>
+  <path id="band-slow" d="M0 196 Q 180 132 360 196 T 720 196 T 1080 196 T 1440 196 T 1800 196 T 2160 196 T 2520 196 T 2880 196 V320 H0 Z" fill="#FFFFFF" fill-opacity="0.07"/>
+  <path id="band-mid" d="M0 216 Q 180 162 360 216 T 720 216 T 1080 216 T 1440 216 T 1800 216 T 2160 216 T 2520 216 T 2880 216 V320 H0 Z" fill="#FFFFFF" fill-opacity="0.1"/>
+  <path id="band-fast" d="M0 238 Q 180 194 360 238 T 720 238 T 1080 238 T 1440 238 T 1800 238 T 2160 238 T 2520 238 T 2880 238 V320 H0 Z" fill="#FFFFFF" fill-opacity="0.14"/>
+</svg>

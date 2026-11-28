@@ -1,0 +1,9 @@
+{
+  "name": "SANBS RIDE Donor Screens Builder",
+  "id": "sanbs-ride-donor-screens-builder",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": [
+    "figma"
+  ]
+}
