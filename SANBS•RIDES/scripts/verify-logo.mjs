@@ -159,6 +159,13 @@ if (fs.existsSync(figmaCodePath)) {
   assert.ok(kit.includes(BRAND_ARTWORK.submarkPath), 'figma kit embeds the current SANBS submark path');
   const kitSvg = fs.readFileSync(path.resolve(rootDir, '..', 'figma', 'svg', '01-logo-lockup.svg'), 'utf8');
   assert.ok(kitSvg.includes('fill-rule="evenodd"'), 'figma svg kit preserves even-odd counters');
+  const donorPlugin = path.resolve(rootDir, '..', 'figma', 'donor-plugin', 'code.js');
+  if (fs.existsSync(donorPlugin)) {
+    const dc = fs.readFileSync(donorPlugin, 'utf8');
+    assert.ok(dc.includes(BRAND_ARTWORK.markPath), 'donor screens plugin embeds the current wordmark path');
+    assert.ok(dc.includes(BRAND_ARTWORK.accentDotPath), 'donor screens plugin embeds the current blood-drop path');
+    assert.ok((dc.match(/screen\('D/g) || []).length >= 11, 'donor screens plugin builds all eleven screens');
+  }
 }
 
 console.log('Brand & Logo CI verified OK: 8 SVGs, 9 PNGs, icon family, tokens.js, AuthFlow splash, Shared header.');
