@@ -166,6 +166,13 @@ if (fs.existsSync(figmaCodePath)) {
     assert.ok(dc.includes(BRAND_ARTWORK.accentDotPath), 'donor screens plugin embeds the current blood-drop path');
     assert.ok((dc.match(/screen\('D/g) || []).length >= 11, 'donor screens plugin builds all eleven screens');
   }
+  const driverPlugin = path.resolve(rootDir, '..', 'figma', 'driver-plugin', 'code.js');
+  if (fs.existsSync(driverPlugin)) {
+    const rc = fs.readFileSync(driverPlugin, 'utf8');
+    assert.ok(rc.includes(BRAND_ARTWORK.markPath), 'driver screens plugin embeds the current wordmark path');
+    assert.ok(rc.includes(BRAND_ARTWORK.accentDotPath), 'driver screens plugin embeds the current blood-drop path');
+    assert.ok((rc.match(/screen\('R/g) || []).length >= 9, 'driver screens plugin builds all nine screens');
+  }
 }
 
 console.log('Brand & Logo CI verified OK: 8 SVGs, 9 PNGs, icon family, tokens.js, AuthFlow splash, Shared header.');
