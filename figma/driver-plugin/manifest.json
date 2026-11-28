@@ -1,0 +1,9 @@
+{
+  "name": "SANBS RIDE Driver Screens Builder",
+  "id": "sanbs-ride-driver-screens-builder",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": [
+    "figma"
+  ]
+}
