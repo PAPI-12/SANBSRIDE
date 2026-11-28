@@ -158,18 +158,18 @@ const walk = (dir, base = dir, out = []) => {
 };
 
 /* ── per-role file templates ─────────────────────────────────────────────── */
-const appConfig = (role) => `/* SANBS RIDE · ${role.label} standalone team app bootstrap.
+export const appConfig = (role, { syncDefault = '' } = {}) => `/* SANBS RIDE · ${role.label} standalone team app bootstrap.
  * Pinned to the "${role.pin}" workspace: there is no team-switching nav — the
  * other teams are separate deployments, each opened in its own window.
  * Deploy this folder to any static host, at a domain root or a sub-path.
  *
  * Keep every team app in sync:
  *   1. run one shared relay:  node sync-server.mjs        (port 8787 / $PORT)
- *   2. point this app at it:  open with ?sync=https://relay-host/state
+ *   2. point this app at it:  open with ?sync=https://relay-host
  *      or set window.SANBS_SYNC_DEFAULT below.
  * Windows on the same origin also sync serverlessly via shared storage. */
 window.SANBS_TEAM_APP = '${role.pin}';
-window.SANBS_SYNC_DEFAULT = '';
+window.SANBS_SYNC_DEFAULT = '${syncDefault}';
 (function () {
   var params = new URLSearchParams(window.location.search);
   var sync = params.get('sync');
@@ -209,13 +209,14 @@ No build step is required — this folder is already production output.
 ## Keep every team app in sync
 1. Run one shared relay anywhere all four deployments can reach it:
    \`node sync-server.mjs\` (listens on \`0.0.0.0:8787\`, override with \`PORT\`).
-2. Point each app at it — open \`…/?sync=https://relay-host/state\`, or set
-   \`window.SANBS_SYNC_DEFAULT = 'https://relay-host/state'\` in
+2. Point each app at it — open \`…/?sync=https://relay-host\`, or set
+   \`window.SANBS_SYNC_DEFAULT = 'https://relay-host'\` in
    \`app-config.js\` before uploading.
 
-Bookings, drivers, notifications and accounts mirror across all windows and all
-deployments within ~1.5 s (client poll 1500 ms, debounced push 450 ms). Windows
-on the same origin sync without the relay via shared storage events.
+Give the relay's **base URL** — the app appends \`/state\` itself. Bookings,
+drivers, notifications and accounts mirror across all windows and all deployments
+within ~1.5 s (client poll 1500 ms, debounced push 450 ms). Windows on the same
+origin sync without the relay via shared storage events.
 
 ## Rebuild from source
 \`\`\`bash

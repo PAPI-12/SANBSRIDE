@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 120" width="760" height="120">
+  <title>palette</title>
+  <rect id="accent-#D42127" x="0" y="0" width="72" height="120" fill="#D42127"/>
+  <rect id="accentDark-#B0171D" x="76" y="0" width="72" height="120" fill="#B0171D"/>
+  <rect id="accentDeep-#7C0F13" x="152" y="0" width="72" height="120" fill="#7C0F13"/>
+  <rect id="accentBright-#FF4D53" x="228" y="0" width="72" height="120" fill="#FF4D53"/>
+  <rect id="accentRoute-#FF3B42" x="304" y="0" width="72" height="120" fill="#FF3B42"/>
+  <rect id="ink-#0A0B0D" x="380" y="0" width="72" height="120" fill="#0A0B0D"/>
+  <rect id="ink2-#181A20" x="456" y="0" width="72" height="120" fill="#181A20"/>
+  <rect id="muted-#5A606D" x="532" y="0" width="72" height="120" fill="#5A606D"/>
+  <rect id="canvas-#ECEEF2" x="608" y="0" width="72" height="120" fill="#ECEEF2"/>
+  <rect id="paper-#FFFFFF" x="684" y="0" width="72" height="120" fill="#FFFFFF"/>
+</svg>

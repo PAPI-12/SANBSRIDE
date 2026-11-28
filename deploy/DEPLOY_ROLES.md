@@ -17,6 +17,40 @@ Role metadata lives in one place — the `ROLES` table at the top of
 fails CI if a pin drifts away from `ROLE_ORDER` in `src/App.jsx`, if a role loses
 its workflow, or if a package stops being path-relative.
 
+## Run all four locally first
+
+```bash
+npm install     # repository root — also installs the app dependencies
+npm run dev     # prototype + four role-pinned team folders + sync relay
+```
+
+Then open each team in its own window:
+
+| Team | Local URL | Pin |
+| --- | --- | --- |
+| Donor | `http://localhost:5173/team/donor/` | `donor` |
+| Driver | `http://localhost:5173/team/driver/` | `driver` |
+| Centre staff | `http://localhost:5173/team/staff/` | `staff` |
+| Transport ops | `http://localhost:5173/team/ops/` | `operations` |
+
+`http://localhost:5173/team/` is a launcher page for all four, and
+`http://localhost:5173/` stays the full prototype with its workspace switcher.
+
+The team folders are generated from the real `index.html` and the same
+`app-config.js` the deployed packages use, so local behaviour matches
+production; they are served from source with hot reload, and all four windows
+share one origin so they sync live (the relay on `:8787` runs alongside for
+cross-origin testing — pass `?sync=http://localhost:8787` to use it explicitly).
+
+Useful variants: `npm run dev:donor` (one team only), `npm run dev:packages`
+(builds and serves the actual deploy folders on `:5181`–`:5184` — a rehearsal of
+what each host will serve), and `npm run relay` (relay on its own).
+
+`SANBS•RIDES/team/` is generated and git-ignored, never part of a production
+build. CI regenerates it and renders every role's workspace server-side
+(`npm run check:ssr`), so a folder that pins the wrong team — or a team that
+renders another team's workspace — fails the build.
+
 ## Build a role package locally
 
 ```bash
@@ -102,14 +136,15 @@ node deploy/sync-server.mjs        # 0.0.0.0:8787, override with PORT
 ```
 
 Then point each deployed app at it — either open it with
-`?sync=https://relay-host/state`, or set `window.SANBS_SYNC_DEFAULT` in that
+`?sync=https://relay-host`, or set `window.SANBS_SYNC_DEFAULT` in that
 role's `app-config.js` before uploading:
 
 ```js
 window.SANBS_TEAM_APP = 'donor';
-window.SANBS_SYNC_DEFAULT = 'https://relay-host/state';
+window.SANBS_SYNC_DEFAULT = 'https://relay-host';
 ```
 
+Use the relay's **base URL** in both cases — the app appends `/state` itself.
 Clients poll every 1500 ms and push debounced at 450 ms, so bookings, drivers,
 notifications and accounts mirror across every window and every deployment
 within ~1.5 s. Windows served from the same origin sync without the relay via

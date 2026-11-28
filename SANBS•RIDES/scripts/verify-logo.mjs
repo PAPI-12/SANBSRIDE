@@ -66,6 +66,23 @@ for (const rel of svgBrandFiles) {
   assert.ok(content.includes('fill-rule="evenodd"'), `${rel} declares fill-rule="evenodd"`);
 }
 
+const dropIcon = fs.readFileSync(path.join(publicDir, 'brand/sanbs-ride-icon-drop.svg'), 'utf8');
+assert.ok(dropIcon.includes(BRAND_ARTWORK.accentDotPath) && !dropIcon.includes(BRAND_ARTWORK.markPath),
+  'micro icon carries the blood drop alone — the lockup is illegible below 48 px');
+const maskIcon = fs.readFileSync(path.join(publicDir, 'brand/sanbs-ride-icon-maskable.svg'), 'utf8');
+assert.ok(maskIcon.includes(BRAND_ARTWORK.markPath) && !maskIcon.includes('rx='),
+  'maskable icon is full-bleed with the lockup inside the 80% safe zone');
+for (const [png, dim] of [['brand/icon-16.png', 16], ['brand/icon-32.png', 32], ['brand/icon-48.png', 48],
+  ['brand/icon-96.png', 96], ['brand/icon-192.png', 192], ['brand/icon-512.png', 512],
+  ['brand/icon-512-maskable.png', 512]]) {
+  assert.deepEqual(readPngDimensions(path.join(publicDir, png)), { width: dim, height: dim }, `${png} is ${dim}×${dim}`);
+}
+const manifestIcons = JSON.parse(fs.readFileSync(path.join(publicDir, 'manifest.webmanifest'), 'utf8')).icons;
+assert.ok(manifestIcons.some((i) => i.purpose === 'maskable'), 'PWA manifest ships a maskable icon');
+for (const icon of manifestIcons) {
+  assert.ok(fs.existsSync(path.join(publicDir, icon.src.replace(/^\//, ''))), `manifest icon exists: ${icon.src}`);
+}
+
 assert.equal(
   fs.readFileSync(path.join(publicDir, 'favicon.svg'), 'utf8'),
   fs.readFileSync(path.join(publicDir, 'brand/sanbs-ride-icon.svg'), 'utf8'),
@@ -113,4 +130,35 @@ for (const file of [
   assert.ok(!txt.includes('76.02 100'), `Legacy viewBox 76.02 100 removed from ${path.relative(rootDir, file)}`);
 }
 
-console.log('Brand & Logo CI verified OK: 6 SVGs, 2 PNGs, tokens.js, AuthFlow splash, Shared header.');
+/* The corporate-identity sheet is generated from this same source of truth
+   (brand-ci/build-brand-ci.mjs). If it exists, it must still embed the current
+   artwork, palette and sea — a stale brand sheet fails the brand gate. */
+const ciSheetPath = path.resolve(rootDir, '..', 'brand-ci', 'index.html');
+if (fs.existsSync(ciSheetPath)) {
+  const ci = fs.readFileSync(ciSheetPath, 'utf8');
+  assert.ok(ci.includes(BRAND_ARTWORK.markPath), 'brand-ci sheet embeds the current ride wordmark path');
+  assert.ok(ci.includes(BRAND_ARTWORK.accentDotPath), 'brand-ci sheet embeds the current blood-drop path');
+  assert.ok(ci.includes(BRAND_ARTWORK.submarkPath), 'brand-ci sheet embeds the current SANBS submark path');
+  assert.ok(ci.includes(BRAND_ARTWORK.viewBox), 'brand-ci sheet keeps the 0 0 280 180 artwork field');
+  for (const hex of ['#D42127', '#0A0B0D', '#ECEEF2']) {
+    assert.ok(ci.toLowerCase().includes(hex.toLowerCase()), `brand-ci sheet carries ${hex}`);
+  }
+  assert.ok((ci.match(/<section/g) || []).length >= 13, 'brand-ci sheet holds every section of the book');
+  assert.ok(!ci.includes('<link'), 'brand-ci sheet is self-contained (no external stylesheets)');
+  assert.ok(ci.includes('data:font/woff2;base64'), 'brand-ci sheet embeds its webfonts');
+  assert.ok(!/<section[^>]*style="[^"]*gradient/.test(ci), 'brand-ci sections carry no gradient background');
+}
+
+/* The Figma kit is generated from the same tokens; if it exists it must carry
+   the current artwork so a stale kit can never masquerade as the brand. */
+const figmaCodePath = path.resolve(rootDir, '..', 'figma', 'plugin', 'code.js');
+if (fs.existsSync(figmaCodePath)) {
+  const kit = fs.readFileSync(figmaCodePath, 'utf8');
+  assert.ok(kit.includes(BRAND_ARTWORK.markPath), 'figma kit embeds the current ride wordmark path');
+  assert.ok(kit.includes(BRAND_ARTWORK.accentDotPath), 'figma kit embeds the current blood-drop path');
+  assert.ok(kit.includes(BRAND_ARTWORK.submarkPath), 'figma kit embeds the current SANBS submark path');
+  const kitSvg = fs.readFileSync(path.resolve(rootDir, '..', 'figma', 'svg', '01-logo-lockup.svg'), 'utf8');
+  assert.ok(kitSvg.includes('fill-rule="evenodd"'), 'figma svg kit preserves even-odd counters');
+}
+
+console.log('Brand & Logo CI verified OK: 8 SVGs, 9 PNGs, icon family, tokens.js, AuthFlow splash, Shared header.');

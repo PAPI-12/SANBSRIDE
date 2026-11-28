@@ -1,0 +1,9 @@
+{
+  "name": "SANBS RIDE Identity Builder",
+  "id": "sanbs-ride-identity-builder",
+  "api": "1.0.0",
+  "main": "code.js",
+  "editorType": [
+    "figma"
+  ]
+}

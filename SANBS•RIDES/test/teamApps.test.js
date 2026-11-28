@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { ROLES, packageRole } from '../scripts/package-team-app.mjs';
+import { serveFolder, writeTeamPages } from '../../deploy/dev-teams.mjs';
 
 /* The four role team apps are deployed separately (own workflow, own host, own
    repository if required). These tests lock the contract that makes that safe:
@@ -70,6 +71,89 @@ test('npm exposes a packaging script per role', () => {
     assert.ok(scripts[`package:${role.slug}`].includes(role.slug), `package:${role.slug} must target that role`);
   }
   assert.ok(scripts['package:all'], 'missing npm script package:all');
+});
+
+test('the repository root can run every team folder locally', () => {
+  const scripts = JSON.parse(read('package.json')).scripts;
+  assert.ok(scripts.dev, 'root npm run dev must exist');
+  assert.ok(scripts.postinstall, 'root npm install must install the app dependencies');
+  assert.match(scripts.postinstall, /--install-only/, 'root postinstall must only install');
+  for (const role of ROLES) {
+    assert.ok(scripts[`dev:${role.slug}`], `missing npm run dev:${role.slug}`);
+    assert.match(scripts[`dev:${role.slug}`], new RegExp(`--role ${role.slug}`),
+      `dev:${role.slug} must start only that team`);
+  }
+  assert.ok(scripts['dev:packages'], 'missing npm run dev:packages (production rehearsal)');
+  assert.ok(scripts.relay, 'missing npm run relay');
+
+  const runner = read('deploy/dev-teams.mjs');
+  assert.match(runner, /--strictPort/, 'the dev server must fail loudly on a taken port');
+  assert.ok(exists('deploy/sync-server.mjs'), 'the local runner needs the sync relay');
+
+  const viteConfig = read('SANBS•RIDES/vite.config.js');
+  assert.match(viteConfig, /host: '0\.0\.0\.0'/, 'the dev server must be reachable off-machine');
+  assert.match(viteConfig, /allowedHosts: true/, 'the dev server must accept proxied preview hosts');
+});
+
+test('generated team folders pin their role before the app loads', () => {
+  const teamDir = fs.mkdtempSync(path.join(os.tmpdir(), 'sanbs-team-pages-'));
+  try {
+    const pages = writeTeamPages({ teamDir, relayPort: 8787 });
+    assert.equal(pages.length, ROLES.length, 'every role gets a local team folder');
+
+    for (const role of ROLES) {
+      const html = fs.readFileSync(path.join(teamDir, role.dir, 'index.html'), 'utf8');
+      const config = fs.readFileSync(path.join(teamDir, role.dir, 'app-config.js'), 'utf8');
+      assert.ok(config.includes(`window.SANBS_TEAM_APP = '${role.pin}';`), `team/${role.dir} pins ${role.pin}`);
+      assert.ok(config.includes(`http://localhost:8787`), `team/${role.dir} points at the local relay`);
+      assert.ok(
+        html.indexOf('<script src="./app-config.js"></script>') < html.indexOf('<script type="module"'),
+        `team/${role.dir} must set its pin before the app module runs`,
+      );
+      assert.ok(html.includes(`<title>${role.title} · local team app</title>`), `team/${role.dir} is titled for its role`);
+      assert.ok(html.includes('/src/main.jsx'), `team/${role.dir} runs the real source, so hot reload works`);
+    }
+
+    const launcher = fs.readFileSync(path.join(teamDir, 'index.html'), 'utf8');
+    for (const role of ROLES) {
+      assert.ok(launcher.includes(`./${role.dir}/`), `the launcher must link to team/${role.dir}`);
+    }
+    assert.match(launcher, /noindex/, 'the development launcher must never be indexed');
+    assert.match(launcher, /not part of the product/i, 'the launcher must be labelled as a dev harness');
+  } finally {
+    fs.rmSync(teamDir, { recursive: true, force: true });
+  }
+});
+
+test('the packaged-folder server never dies on a bad request', async () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'sanbs-static-'));
+  try {
+    fs.writeFileSync(path.join(dir, 'index.html'), '<h1>team app</h1>');
+    fs.mkdirSync(path.join(dir, 'assets'));
+    fs.writeFileSync(path.join(dir, 'assets', 'app.js'), 'export default 1;');
+    const server = await serveFolder(dir, 0);
+    const status = async (target) => (await fetch(`http://127.0.0.1:${server.port}${target}`)).status;
+    try {
+      assert.equal(await status('/'), 200, 'the packaged index.html is served');
+      assert.equal(await status('/assets/app.js'), 200, 'a bundled asset is served');
+      assert.equal(await status('/missing.js'), 404, 'a missing file is a clean 404');
+      assert.equal(await status('/assets/'), 404, 'a directory is not served as a file');
+      assert.equal(await status('/%2e%2e%2fpackage.json'), 403, 'path traversal is refused');
+      assert.equal(await status('/'), 200, 'the server is still alive after the bad requests');
+    } finally {
+      server.close();
+    }
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+});
+
+test('generated team folders stay out of the repository and the build', () => {
+  const ignore = read('.gitignore');
+  assert.match(ignore, /SANBS•RIDES\/team\//, 'generated team folders must be git-ignored');
+  assert.match(ignore, /team-apps\//, 'generated packages must be git-ignored');
+  assert.ok(!read('SANBS•RIDES/vite.config.js').includes('team/'),
+    'the production build must not pick up the dev team folders');
 });
 
 test('role packages are deployable from any path', { skip: distReady ? false : 'run npm run build first' }, () => {
