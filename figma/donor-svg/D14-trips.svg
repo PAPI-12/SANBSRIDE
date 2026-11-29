@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844">
+  <title>D14 · My Trips (Receipts &amp; 4 Filters)</title>
+  <defs>
+    
+  <filter id="sh-soft" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0A0B0D" flood-opacity="0.08"/></filter>
+  <filter id="sh-red" x="-15%" y="-15%" width="130%" height="145%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#D42127" flood-opacity="0.28"/></filter>
+  <filter id="sh-dock" x="-15%" y="-15%" width="130%" height="145%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#0A0B0D" flood-opacity="0.12"/></filter>
+  <filter id="sh-sheet" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="-6" stdDeviation="12" flood-color="#0A0B0D" flood-opacity="0.16"/></filter>
+  <filter id="sh-heavy" x="-20%" y="-20%" width="140%" height="145%"><feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#0A0B0D" flood-opacity="0.26"/></filter>
+
+    <clipPath id="clip-D14-root"><rect x="0" y="0" width="390" height="844" rx="34"/></clipPath>
+  </defs>
+  <g id="D14 · My Trips (Receipts &amp; 4 Filters)" clip-path="url(#clip-D14-root)">
+    <rect id="bg" x="0" y="0" width="390" height="844" fill="#FFFFFF"/>
+<g id="donor-trips-header">
+<text id="trips-eyebrow" x="20" y="33.24" fill="#D42127" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="1">HISTORY</text>
+<text id="trips-title" x="20" y="70.16" fill="#0A0B0D" font-family="Manrope, Inter, Arial, sans-serif" font-size="32" font-weight="800" letter-spacing="-1">My Trips</text>
+<rect id="count-pill-bg" x="298" y="48" width="72" height="28" rx="14" fill="#F3F4F6"/>
+<text id="count-pill-txt" x="334" y="65.56" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="middle">3 rides</text>
+</g>
+<g id="trips-filter-circles">
+<g id="filter-all">
+<circle id="disc" cx="56" cy="128" r="24" fill="#0A0B0D"/>
+<g id="icon" transform="translate(47.5 119.5) scale(0.7083)" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></g>
+<text id="lbl" x="56" y="170.12" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">All</text>
+</g>
+<g id="filter-active">
+<circle id="disc" cx="148" cy="128" r="24" fill="#F3F4F6"/>
+<g id="icon" transform="translate(139.5 119.5) scale(0.7083)" fill="none" stroke="#0A0B0D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></g>
+<text id="lbl" x="148" y="170.12" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">Active</text>
+</g>
+<g id="filter-done">
+<circle id="disc" cx="240" cy="128" r="24" fill="#F3F4F6"/>
+<g id="icon" transform="translate(231.5 119.5) scale(0.7083)" fill="none" stroke="#0A0B0D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></g>
+<text id="lbl" x="240" y="170.12" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">Done</text>
+</g>
+<g id="filter-cancelled">
+<circle id="disc" cx="332" cy="128" r="24" fill="#F3F4F6"/>
+<g id="icon" transform="translate(323.5 119.5) scale(0.7083)" fill="none" stroke="#0A0B0D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></g>
+<text id="lbl" x="332" y="170.12" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600" text-anchor="middle">Cancelled</text>
+</g>
+</g>
+<g id="trips-receipt-list">
+<g id="trip-receipt-1">
+<rect id="card-bg" x="20" y="192" width="350" height="112" rx="22" fill="#F6F7F8"/>
+<text id="card-meta" x="38" y="221.24" fill="#5A606D" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="0.7">ONE-WAY · SR-261129-008</text>
+<g id="card-chip">
+<rect id="chip-bg" x="225" y="206" width="127" height="24" rx="12" fill="#E8F1F9"/>
+<circle id="chip-dot" cx="237" cy="218" r="3.2" fill="#1B5A8F"/>
+<text id="chip-label" x="245" y="221.24" fill="#1B5A8F" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="700">Driver on the way</text>
+</g>
+<text id="card-route" x="38" y="254.08" fill="#0A0B0D" font-family="Manrope, Inter, Arial, sans-serif" font-size="16" font-weight="800">22 West Street → Sandton</text>
+<text id="card-dt" x="38" y="282.56" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400">Sun, 29 Nov · 11:15</text>
+<text id="card-fare" x="352" y="282.56" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="end">Free · SANBS</text>
+</g>
+<g id="trip-receipt-2">
+<rect id="card-bg" x="20" y="316" width="350" height="112" rx="22" fill="#F6F7F8"/>
+<text id="card-meta" x="38" y="345.24" fill="#5A606D" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="0.7">ROUND TRIP · SR-261114-005</text>
+<g id="card-chip">
+<rect id="chip-bg" x="225" y="330" width="127" height="24" rx="12" fill="#E6F4EC"/>
+<circle id="chip-dot" cx="237" cy="342" r="3.2" fill="#0F7B4F"/>
+<text id="chip-label" x="245" y="345.24" fill="#0F7B4F" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="700">Journey completed</text>
+</g>
+<text id="card-route" x="38" y="378.08" fill="#0A0B0D" font-family="Manrope, Inter, Arial, sans-serif" font-size="16" font-weight="800">22 West Street → Rosebank</text>
+<text id="card-dt" x="38" y="406.56" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400">Sat, 14 Nov · 10:00</text>
+<text id="card-fare" x="352" y="406.56" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="end">Return leg</text>
+</g>
+<g id="trip-receipt-3">
+<rect id="card-bg" x="20" y="440" width="350" height="112" rx="22" fill="#F6F7F8"/>
+<text id="card-meta" x="38" y="469.24" fill="#5A606D" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="0.7">ONE-WAY · SR-261028-002</text>
+<g id="card-chip">
+<rect id="chip-bg" x="272" y="454" width="80" height="24" rx="12" fill="#EBEDF0"/>
+<circle id="chip-dot" cx="284" cy="466" r="3.2" fill="#5A606D"/>
+<text id="chip-label" x="292" y="469.24" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="700">Cancelled</text>
+</g>
+<text id="card-route" x="38" y="502.08" fill="#0A0B0D" font-family="Manrope, Inter, Arial, sans-serif" font-size="16" font-weight="800">22 West Street → Randburg</text>
+<text id="card-dt" x="38" y="530.56" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="400">Wed, 28 Oct · 09:00</text>
+<text id="card-fare" x="352" y="530.56" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="700" text-anchor="end">Free · SANBS</text>
+</g>
+</g>
+<g id="donor-circular-dock">
+<rect id="dock-pill-bg" x="20" y="756" width="350" height="72" rx="36" fill="#FFFFFF" stroke="#ECEEF2" stroke-width="1" filter="url(#sh-dock)"/>
+<g id="dock-btn-home">
+<circle id="btn-circle" cx="60" cy="792" r="26" fill="#F2F3F5"/>
+<g id="icon-home" transform="translate(50 782) scale(0.8333)" fill="none" stroke="#0A0B0D" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></g>
+</g>
+<g id="dock-btn-journey">
+<circle id="btn-circle" cx="150" cy="792" r="26" fill="#F2F3F5"/>
+<g id="icon-journey" transform="translate(140 782) scale(0.8333)" fill="none" stroke="#0A0B0D" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></g>
+</g>
+<g id="dock-btn-trips">
+<circle id="btn-circle" cx="240" cy="792" r="26" fill="#D42127" filter="url(#sh-red)"/>
+<g id="icon-trips" transform="translate(230 782) scale(0.8333)" fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></g>
+</g>
+<g id="dock-btn-profile">
+<circle id="btn-circle" cx="330" cy="792" r="26" fill="#F2F3F5"/>
+<g id="icon-profile" transform="translate(320 782) scale(0.8333)" fill="none" stroke="#0A0B0D" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></g>
+</g>
+</g>
+  </g>
+</svg>

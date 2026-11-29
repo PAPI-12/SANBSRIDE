@@ -33,6 +33,14 @@ choose the .svg). Each imports as a frame whose layers keep their names
 because `fill-rule="evenodd"` survives the import. Route B gives geometry
 only: create the paint/text styles yourself, or run Route A once for them.
 
+## Donor App Screens (`D01–D19`)
+
+All **19 shipped Donor app screens** (Splash, Sign in, Sign up, Home welcome & live ride, Step 1/2 booking, dropdown search, confirmation, Journey tracker & live map, History & trip detail, Profile, and Modals) live in:
+
+- **Open drag-and-drop SVGs**: `figma/donor-svg/00-all-donor-screens.svg` (all 19 on one artboard) + individual files `D01-splash.svg` … `D19-modal-report-issue.svg`
+- **Editable Figma Desktop Plugin**: `figma/donor-plugin/manifest.json` (`npm run build:figma:donor`)
+- **Complete inventory**: [`figma/DONOR-SCREENS.md`](./DONOR-SCREENS.md)
+
 ## Keeping it honest
 
 - The drop stays on the i; the bowl under r+i stays (cradle + smile + base).

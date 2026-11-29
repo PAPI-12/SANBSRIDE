@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844">
+  <title>D19 · Modal · Report a Journey Issue</title>
+  <defs>
+    
+  <filter id="sh-soft" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0A0B0D" flood-opacity="0.08"/></filter>
+  <filter id="sh-red" x="-15%" y="-15%" width="130%" height="145%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#D42127" flood-opacity="0.28"/></filter>
+  <filter id="sh-dock" x="-15%" y="-15%" width="130%" height="145%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#0A0B0D" flood-opacity="0.12"/></filter>
+  <filter id="sh-sheet" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="-6" stdDeviation="12" flood-color="#0A0B0D" flood-opacity="0.16"/></filter>
+  <filter id="sh-heavy" x="-20%" y="-20%" width="140%" height="145%"><feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#0A0B0D" flood-opacity="0.26"/></filter>
+
+    <clipPath id="clip-D19-root"><rect x="0" y="0" width="390" height="844" rx="34"/></clipPath>
+    <clipPath id="clip-D19-1"><rect x="0" y="0" width="354" height="79" rx="0"/></clipPath>
+  </defs>
+  <g id="D19 · Modal · Report a Journey Issue" clip-path="url(#clip-D19-root)">
+    <rect id="backdrop-page" x="0" y="0" width="390" height="844" fill="#FFFFFF"/>
+<text id="backdrop-hint" x="195" y="75.36" fill="#D1D5DB" font-family="Manrope, Inter, Arial, sans-serif" font-size="22" font-weight="800" text-anchor="middle">How can we help?</text>
+<rect id="modal-scrim" x="0" y="0" width="390" height="844" fill="#0A0B0D" opacity="0.56"/>
+<g id="modal-report-issue">
+<rect id="modal-card" x="18" y="174" width="354" height="496" rx="24" fill="#FFFFFF" filter="url(#sh-heavy)"/>
+<text id="modal-title" x="40" y="212.72" fill="#0A0B0D" font-family="Manrope, Inter, Arial, sans-serif" font-size="19" font-weight="800">Report a journey issue</text>
+<text id="modal-sub" x="40" y="235" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="400"><tspan x="40" dy="0">Your message goes to SANBS transport support,</tspan><tspan x="40" dy="18">not your driver alone.</tspan></text>
+<circle id="modal-close-bg" cx="340" cy="210" r="17" fill="#F3F4F6"/>
+<g id="modal-close-x" transform="translate(332 202) scale(0.6667)" fill="none" stroke="#0A0B0D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></g>
+<line id="modal-hdr-line" x1="18" y1="272" x2="372" y2="272" stroke="#E6E8EC" stroke-width="1"/>
+<g id="field-category">
+<text id="field-label" x="40" y="300.56" fill="#181A20" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600">What happened?</text>
+<rect id="input-box" x="40" y="310" width="310" height="44" rx="14" fill="#F3F4F6" stroke="#D4D7DF" stroke-width="1"/>
+<text id="input-value" x="54" y="335.88" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="500">Driver unable to find me</text>
+<g id="input-right-icon" transform="translate(320 323) scale(0.7500)" fill="none" stroke="#5A606D" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></g>
+</g>
+<text id="note-label" x="40" y="380.56" fill="#181A20" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600">Add a note  optional</text>
+<rect id="note-textarea" x="40" y="390" width="310" height="88" rx="14" fill="#F3F4F6" stroke="#D4D7DF" stroke-width="1"/>
+<text id="note-placeholder" x="54" y="415.44" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400">Share what operations needs to know.</text>
+<g id="issue-private-note">
+<rect id="priv-bg" x="40" y="492" width="310" height="44" rx="14" fill="#F6F7F8"/>
+<g id="priv-shield" transform="translate(54 507) scale(0.5833)" fill="none" stroke="#0F7B4F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></g>
+<text id="priv-txt" x="76" y="517.12" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="500">Do not include health or donation details.</text>
+</g>
+<line id="modal-ftr-line" x1="18" y1="590" x2="372" y2="590" stroke="#E6E8EC" stroke-width="1"/>
+<g id="modal-ftr-clip" transform="translate(18 591)" clip-path="url(#clip-D19-1)">
+<rect id="modal-ftr-bg" x="0" y="-24" width="354" height="103" rx="24" fill="#F3F4F6"/>
+</g>
+<rect id="btn-cancel" x="78" y="608" width="92" height="44" rx="22" fill="#FFFFFF" stroke="#D4D7DF" stroke-width="1"/>
+<text id="btn-cancel-txt" x="124" y="633.88" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="600" text-anchor="middle">Cancel</text>
+<rect id="btn-send" x="180" y="608" width="170" height="44" rx="22" fill="#D42127" filter="url(#sh-red)"/>
+<g id="btn-send-ico" transform="translate(194 623) scale(0.5833)" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></g>
+<text id="btn-send-txt" x="274" y="633.88" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle">Send issue report</text>
+</g>
+  </g>
+</svg>

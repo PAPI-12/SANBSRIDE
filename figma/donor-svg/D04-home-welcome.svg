@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="1516" viewBox="0 0 390 1516">
+  <title>D04 · Home · Ready to Book (Cool Facts &amp; Checklist)</title>
+  <defs>
+    
+  <filter id="sh-soft" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0A0B0D" flood-opacity="0.08"/></filter>
+  <filter id="sh-red" x="-15%" y="-15%" width="130%" height="145%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#D42127" flood-opacity="0.28"/></filter>
+  <filter id="sh-dock" x="-15%" y="-15%" width="130%" height="145%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#0A0B0D" flood-opacity="0.12"/></filter>
+  <filter id="sh-sheet" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="-6" stdDeviation="12" flood-color="#0A0B0D" flood-opacity="0.16"/></filter>
+  <filter id="sh-heavy" x="-20%" y="-20%" width="140%" height="145%"><feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#0A0B0D" flood-opacity="0.26"/></filter>
+
+    <clipPath id="clip-D04-root"><rect x="0" y="0" width="390" height="1516" rx="34"/></clipPath>
+    <clipPath id="clip-D04-1"><rect x="0" y="0" width="350" height="184" rx="26"/></clipPath>
+    <clipPath id="clip-D04-2"><rect x="0" y="0" width="440" height="205"/></clipPath>
+  </defs>
+  <g id="D04 · Home · Ready to Book (Cool Facts &amp; Checklist)" clip-path="url(#clip-D04-root)">
+    <rect id="bg" x="0" y="0" width="390" height="1516" fill="#FFFFFF"/>
+<g id="donor-greeting-row">
+<text id="greeting-heading" x="20" y="53.92" fill="#0A0B0D" font-family="Manrope, Inter, Arial, sans-serif" font-size="34" font-weight="800" letter-spacing="-1.1"><tspan x="20" dy="0">Good</tspan><tspan x="20" dy="35">morning,</tspan><tspan x="20" dy="35">Thabo</tspan></text>
+<g id="donor-profile-initials">
+<circle id="avatar-circle" cx="346" cy="48" r="24" fill="#D42127" filter="url(#sh-red)"/>
+<text id="avatar-text" x="346" y="53.32" fill="#FFFFFF" font-family="Manrope, Inter, Arial, sans-serif" font-size="14" font-weight="800" text-anchor="middle">TM</text>
+</g>
+</g>
+<g id="donor-stealth-map-card" transform="translate(20 146)" clip-path="url(#clip-D04-1)">
+<g id="stealth-map-artwork" transform="translate(0 0) scale(0.7955 0.8976)" clip-path="url(#clip-D04-2)">
+    <rect width="440" height="205" fill="#0F1115"/>
+    <g fill="#161920" stroke="#1D212B" stroke-width="1">
+      <rect x="16" y="14" width="60" height="40" rx="6"/>
+      <rect x="96" y="14" width="68" height="40" rx="6"/>
+      <rect x="184" y="14" width="48" height="40" rx="6"/>
+      <rect x="254" y="14" width="66" height="40" rx="6"/>
+      <rect x="342" y="14" width="84" height="40" rx="6"/>
+      <rect x="16" y="76" width="60" height="48" rx="6"/>
+      <rect x="96" y="76" width="68" height="48" rx="6"/>
+      <rect x="184" y="76" width="48" height="48" rx="6"/>
+      <rect x="254" y="76" width="66" height="48" rx="6"/>
+      <rect x="342" y="76" width="84" height="48" rx="6"/>
+      <rect x="16" y="148" width="60" height="44" rx="6"/>
+      <rect x="96" y="148" width="68" height="44" rx="6"/>
+      <rect x="184" y="148" width="136" height="44" rx="6"/>
+      <rect x="342" y="148" width="84" height="44" rx="6"/>
+    </g>
+    <rect x="254" y="76" width="66" height="48" rx="6" fill="#141A18"/>
+    <g stroke="#282D38" stroke-width="7.5" fill="none" stroke-linecap="round">
+      <path d="M0 65h440M0 137h440M86 0v205M174 0v205M244 0v205M330 0v205"/>
+      <path d="M-10 190 140 0M300 212 420 0"/>
+    </g>
+    <g stroke="#1E222C" stroke-width="5" fill="none" stroke-linecap="round">
+      <path d="M0 65h440M0 137h440M86 0v205M174 0v205M244 0v205M330 0v205"/>
+      <path d="M-10 190 140 0M300 212 420 0"/>
+    </g>
+    <path d="M 64 152 C 118 148, 152 126, 216 104 S 314 66, 368 46" fill="none" stroke="#2D323E" stroke-width="5" stroke-linecap="round"/>
+    <path d="M 64 152 C 118 148, 152 126, 216 104 S 314 66, 368 46" fill="none" stroke="#FF3B42" stroke-width="10" stroke-linecap="round" opacity="0.24"/>
+    <path d="M 64 152 C 118 148, 152 126, 216 104 S 314 66, 368 46" fill="none" stroke="#FF3B42" stroke-width="3.8" stroke-linecap="round"/>
+    <circle cx="64" cy="152" r="9" fill="#FFFFFF" opacity="0.22"/>
+    <circle cx="64" cy="152" r="6" fill="#FFFFFF" stroke="#0A0B0D" stroke-width="2.2"/>
+    <circle cx="368" cy="46" r="12" fill="#FF3B42" opacity="0.24"/>
+    <circle cx="368" cy="46" r="7" fill="#FF3B42" stroke="#FFFFFF" stroke-width="2"/>
+    <circle cx="131" cy="125" r="13" fill="#FF3B42" opacity="0.22"/>
+    <circle cx="131" cy="125" r="8" fill="#FFFFFF" stroke="#FF3B42" stroke-width="2"/>
+    <circle cx="131" cy="125" r="3" fill="#FF3B42"/>
+    
+  </g>
+<g id="map-route-pill-cta">
+<rect id="pill-bg" x="250" y="136" width="86" height="34" rx="17" fill="#FFFFFF" filter="url(#sh-soft)"/>
+<text id="pill-label" x="293" y="157.44" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700" text-anchor="middle">Confirm</text>
+</g>
+</g>
+<g id="donor-cta-banner">
+<rect id="banner-bg" x="20" y="346" width="350" height="66" rx="33" fill="#D42127" filter="url(#sh-red)"/>
+<text id="banner-title" x="44" y="374.96" fill="#FFFFFF" font-family="Manrope, Inter, Arial, sans-serif" font-size="17" font-weight="800">Book a ride</text>
+<text id="banner-subtitle" x="44" y="393.56" fill="#FDE8E8" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500">Sandton · 10:00</text>
+<circle id="arrow-disc" cx="337" cy="379" r="23" fill="#0A0B0D"/>
+<g id="arrow-icon" transform="translate(328 370) scale(0.7500)" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></g>
+</g>
+<g id="donor-bento-stats">
+<rect id="tile-light-bg" x="20" y="428" width="169" height="108" rx="24" fill="#F3F4F6"/>
+<text id="tile-light-kicker" x="38" y="455.24" fill="#5A606D" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="1">DONOR TRIPS</text>
+<text id="tile-light-num" x="38" y="495.16" fill="#0A0B0D" font-family="Manrope, Inter, Arial, sans-serif" font-size="32" font-weight="800">3</text>
+<text id="tile-light-sub" x="38" y="516.56" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500">View ride history</text>
+<rect id="tile-dark-bg" x="201" y="428" width="169" height="108" rx="24" fill="#0A0B0D"/>
+<text id="tile-dark-kicker" x="219" y="455.24" fill="#9CA3AF" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="1">NEXT SLOT</text>
+<text id="tile-dark-num" x="219" y="495.16" fill="#FF4D53" font-family="Manrope, Inter, Arial, sans-serif" font-size="32" font-weight="800">10:00</text>
+<text id="tile-dark-sub" x="219" y="516.56" fill="#9CA3AF" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500">Free donor return</text>
+</g>
+<g id="donor-home-shortcuts">
+<rect id="row-1-bg" x="20" y="552" width="350" height="66" rx="20" fill="#F6F7F8"/>
+<circle id="row-1-icon-bg" cx="55" cy="585" r="19" fill="#FFFFFF"/>
+<g id="row-1-icon" transform="translate(46.5 576.5) scale(0.7083)" fill="none" stroke="#0A0B0D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></g>
+<text id="row-1-title" x="86" y="580.88" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700">My Trips</text>
+<text id="row-1-sub" x="86" y="599.12" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="400">3 logged in account</text>
+<g id="row-1-chev" transform="translate(338 577) scale(0.6667)" fill="none" stroke="#5A606D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></g>
+<rect id="row-2-bg" x="20" y="626" width="350" height="66" rx="20" fill="#F6F7F8"/>
+<circle id="row-2-icon-bg" cx="55" cy="659" r="19" fill="#FFFFFF"/>
+<g id="row-2-icon" transform="translate(46.5 650.5) scale(0.7083)" fill="none" stroke="#0A0B0D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></g>
+<text id="row-2-title" x="86" y="654.88" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700">Transport support</text>
+<text id="row-2-sub" x="86" y="673.12" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="400">Pickup updates &amp; dispatch help</text>
+<g id="row-2-chev" transform="translate(338 651) scale(0.6667)" fill="none" stroke="#5A606D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></g>
+</g>
+<g id="donor-facts-panel">
+<rect id="facts-panel-bg" x="20" y="704" width="350" height="382" rx="22" fill="#F6F7F8" stroke="#E6E8EC" stroke-width="1"/>
+<text id="facts-eyebrow" x="36" y="728.8" fill="#B0171D" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" letter-spacing="0.9">DID YOU KNOW · SANBS</text>
+<text id="facts-title" x="36" y="750.08" fill="#0A0B0D" font-family="Manrope, Inter, Arial, sans-serif" font-size="16" font-weight="800">Cool blood donation facts</text>
+<rect id="facts-pill-bg" x="290" y="727" width="64" height="24" rx="12" fill="#0A0B0D"/>
+<text id="facts-pill-label" x="322" y="742.24" fill="#FFFFFF" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" text-anchor="middle">4 facts</text>
+<g id="cool-fact-1">
+<rect id="fact-card" x="36" y="768" width="318" height="70" rx="16" fill="#FFFFFF" stroke="#E6E8EC" stroke-width="1"/>
+<circle id="fact-icon-bg" cx="63" cy="795" r="15" fill="#FDECEE"/>
+<g id="fact-icon" transform="translate(55.5 787.5) scale(0.6250)" fill="none" stroke="#B0171D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66"/><path d="m18 15-2-2"/><path d="m15 18-2-2"/></g>
+<text id="fact-title" x="89" y="791.44" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">One donation helps up to 3 lives</text>
+<text id="fact-detail" x="89" y="808.856" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="11.2" font-weight="400"><tspan x="89" dy="0">Whole blood is separated into red cells, plasma,</tspan><tspan x="89" dy="15">and platelets for different patients.</tspan></text>
+</g>
+<g id="cool-fact-2">
+<rect id="fact-card" x="36" y="846" width="318" height="70" rx="16" fill="#FFFFFF" stroke="#E6E8EC" stroke-width="1"/>
+<circle id="fact-icon-bg" cx="63" cy="873" r="15" fill="#FDECEE"/>
+<g id="fact-icon" transform="translate(55.5 865.5) scale(0.6250)" fill="none" stroke="#B0171D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/></g>
+<text id="fact-title" x="89" y="869.44" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">Your plasma bounces back fast</text>
+<text id="fact-detail" x="89" y="886.856" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="11.2" font-weight="400"><tspan x="89" dy="0">Fluid volume normally replenishes within 24–48</tspan><tspan x="89" dy="15">hours when you drink water after donating.</tspan></text>
+</g>
+<g id="cool-fact-3">
+<rect id="fact-card" x="36" y="924" width="318" height="70" rx="16" fill="#FFFFFF" stroke="#E6E8EC" stroke-width="1"/>
+<circle id="fact-icon-bg" cx="63" cy="951" r="15" fill="#FDECEE"/>
+<g id="fact-icon" transform="translate(55.5 943.5) scale(0.6250)" fill="none" stroke="#B0171D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16.5 12"/></g>
+<text id="fact-title" x="89" y="947.44" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">Under an hour door-to-door</text>
+<text id="fact-detail" x="89" y="964.856" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="11.2" font-weight="400"><tspan x="89" dy="0">Registration, health screening, donation, and</tspan><tspan x="89" dy="15">refreshments typically take 30–45 minutes.</tspan></text>
+</g>
+<g id="cool-fact-4">
+<rect id="fact-card" x="36" y="1002" width="318" height="70" rx="16" fill="#FFFFFF" stroke="#E6E8EC" stroke-width="1"/>
+<circle id="fact-icon-bg" cx="63" cy="1029" r="15" fill="#FDECEE"/>
+<g id="fact-icon" transform="translate(55.5 1021.5) scale(0.6250)" fill="none" stroke="#B0171D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></g>
+<text id="fact-title" x="89" y="1025.44" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">Donate every 56 days</text>
+<text id="fact-detail" x="89" y="1042.856" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="11.2" font-weight="400"><tspan x="89" dy="0">Healthy donors can safely give whole blood every</tspan><tspan x="89" dy="15">8 weeks to keep Gauteng blood stocks steady.</tspan></text>
+</g>
+</g>
+<g id="donor-ready-panel">
+<rect id="ready-panel-bg" x="20" y="1102" width="350" height="310" rx="20" fill="#FFFFFF" stroke="#E6E8EC" stroke-width="1" filter="url(#sh-soft)"/>
+<text id="ready-eyebrow" x="36" y="1126.8" fill="#5A606D" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" letter-spacing="0.9">BEFORE YOUR RIDE</text>
+<text id="ready-title" x="36" y="1147.2" fill="#0A0B0D" font-family="Manrope, Inter, Arial, sans-serif" font-size="15" font-weight="800">Ride-ready checklist</text>
+<g id="ready-item-1">
+<circle id="tick-circle" cx="47" cy="1178" r="11" fill="#FDECEE"/>
+<g id="tick-icon" transform="translate(40.5 1171.5) scale(0.5417)" fill="none" stroke="#D42127" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></g>
+<text id="item-title" x="68" y="1178.44" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">Hydrate well</text>
+<text id="item-sub" x="68" y="1194.12" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="400">Water the day before and the morning of your collection.</text>
+</g>
+<g id="ready-item-2">
+<circle id="tick-circle" cx="47" cy="1224" r="11" fill="#FDECEE"/>
+<g id="tick-icon" transform="translate(40.5 1217.5) scale(0.5417)" fill="none" stroke="#D42127" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></g>
+<text id="item-title" x="68" y="1224.44" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">Eat a normal meal</text>
+<text id="item-sub" x="68" y="1240.12" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="400">Two to three hours before donating — never arrive fasted.</text>
+</g>
+<g id="ready-item-3">
+<circle id="tick-circle" cx="47" cy="1270" r="11" fill="#FDECEE"/>
+<g id="tick-icon" transform="translate(40.5 1263.5) scale(0.5417)" fill="none" stroke="#D42127" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></g>
+<text id="item-title" x="68" y="1270.44" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">ID or donor card ready</text>
+<text id="item-sub" x="68" y="1286.12" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="400">Speeds up reception at the donor centre.</text>
+</g>
+<g id="ready-item-4">
+<circle id="tick-circle" cx="47" cy="1316" r="11" fill="#FDECEE"/>
+<g id="tick-icon" transform="translate(40.5 1309.5) scale(0.5417)" fill="none" stroke="#D42127" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></g>
+<text id="item-title" x="68" y="1316.44" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">Loose sleeves</text>
+<text id="item-sub" x="68" y="1332.12" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="400">Makes the collection quicker and more comfortable.</text>
+</g>
+<g id="donor-ready-impact">
+<rect id="impact-bg" x="36" y="1354" width="318" height="54" rx="14" fill="#FCF0F1"/>
+<circle id="impact-circle" cx="63" cy="1381" r="15" fill="#D42127"/>
+<g id="impact-icon" transform="translate(55 1373) scale(0.6667)" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66"/><path d="m18 15-2-2"/><path d="m15 18-2-2"/></g>
+<text id="impact-title" x="88" y="1374.44" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="800">3 free rides logged</text>
+<text id="impact-sub" x="88" y="1391.12" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="400">Every SANBS RIDE trip keeps a Gauteng slot filled.</text>
+</g>
+</g>
+<g id="donor-circular-dock">
+<rect id="dock-pill-bg" x="20" y="1428" width="350" height="72" rx="36" fill="#FFFFFF" stroke="#ECEEF2" stroke-width="1" filter="url(#sh-dock)"/>
+<g id="dock-btn-home">
+<circle id="btn-circle" cx="60" cy="1464" r="26" fill="#D42127" filter="url(#sh-red)"/>
+<g id="icon-home" transform="translate(50 1454) scale(0.8333)" fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></g>
+</g>
+<g id="dock-btn-journey">
+<circle id="btn-circle" cx="150" cy="1464" r="26" fill="#F2F3F5"/>
+<g id="icon-journey" transform="translate(140 1454) scale(0.8333)" fill="none" stroke="#0A0B0D" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></g>
+</g>
+<g id="dock-btn-trips">
+<circle id="btn-circle" cx="240" cy="1464" r="26" fill="#F2F3F5"/>
+<g id="icon-trips" transform="translate(230 1454) scale(0.8333)" fill="none" stroke="#0A0B0D" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></g>
+</g>
+<g id="dock-btn-profile">
+<circle id="btn-circle" cx="330" cy="1464" r="26" fill="#F2F3F5"/>
+<g id="icon-profile" transform="translate(320 1454) scale(0.8333)" fill="none" stroke="#0A0B0D" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></g>
+</g>
+</g>
+  </g>
+</svg>

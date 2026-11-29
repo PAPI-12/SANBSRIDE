@@ -1,9 +1,15 @@
 {
-  "name": "SANBS RIDE Donor Screens Builder",
-  "id": "sanbs-ride-donor-screens-builder",
+  "name": "SANBS RIDE · Donor App Screens (D01–D19)",
+  "id": "sanbs-ride-donor-screens",
   "api": "1.0.0",
   "main": "code.js",
   "editorType": [
     "figma"
-  ]
+  ],
+  "documentAccess": "dynamic-page",
+  "networkAccess": {
+    "allowedDomains": [
+      "none"
+    ]
+  }
 }

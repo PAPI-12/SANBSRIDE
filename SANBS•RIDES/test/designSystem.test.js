@@ -137,3 +137,37 @@ test('Donor screens keep consistent 20px alignment without desktop.css squeezing
   assert.ok(donorApp.includes('Cool blood donation facts'), 'DonorHome includes cool blood donation facts');
   assert.equal((donorApp.match(/<DonorCoolFacts\s*\/>/g) || []).length, 2, 'DonorCoolFacts appears on both pre-booking welcome and active DonorHome views');
 });
+
+test('Figma Donor deliverables cover all 19 screens with clean named SVG layers and builder plugin', () => {
+  const figmaRoot = path.resolve(rootDir, '..', 'figma');
+  const donorSvgDir = path.join(figmaRoot, 'donor-svg');
+  const donorPluginDir = path.join(figmaRoot, 'donor-plugin');
+  const svgFiles = fs.readdirSync(donorSvgDir).filter((f) => f.endsWith('.svg')).sort();
+
+  assert.equal(svgFiles.length, 20, 'figma/donor-svg contains 00-all-donor-screens.svg + D01..D19');
+  assert.ok(svgFiles.includes('00-all-donor-screens.svg'));
+  for (let i = 1; i <= 19; i += 1) {
+    const prefix = `D${String(i).padStart(2, '0')}-`;
+    assert.ok(svgFiles.some((f) => f.startsWith(prefix)), `Missing Donor SVG starting with ${prefix}`);
+  }
+
+  for (const file of svgFiles) {
+    const svg = fs.readFileSync(path.join(donorSvgDir, file), 'utf8');
+    assert.ok(svg.startsWith('<?xml version="1.0"'), `${file} has XML declaration`);
+    assert.equal((svg.match(/<svg[\s>]/g) || []).length, 1, `${file} has no nested <svg> elements for clean Figma import`);
+    if (svg.includes(BRAND_ARTWORK.markPath)) {
+      assert.ok(svg.includes('fill-rule="evenodd"'), `${file} preserves fill-rule="evenodd" on brand mark`);
+    }
+  }
+
+  const pluginManifest = JSON.parse(fs.readFileSync(path.join(donorPluginDir, 'manifest.json'), 'utf8'));
+  assert.equal(pluginManifest.main, 'code.js');
+  const pluginCode = fs.readFileSync(path.join(donorPluginDir, 'code.js'), 'utf8');
+  assert.equal((pluginCode.match(/screen\('D/g) || []).length, 19, 'Donor Figma plugin registers all 19 screens (D01..D19)');
+  assert.ok(pluginCode.includes('figma.group('), 'Donor Figma plugin uses native Figma groups');
+  assert.ok(pluginCode.includes(BRAND_ARTWORK.markPath), 'Donor Figma plugin embeds canonical markPath');
+  assert.ok(pluginCode.includes(BRAND_ARTWORK.accentDotPath), 'Donor Figma plugin embeds canonical accentDotPath');
+
+  const docs = fs.readFileSync(path.join(figmaRoot, 'DONOR-SCREENS.md'), 'utf8');
+  assert.ok(docs.includes('D01') && docs.includes('D19'), 'DONOR-SCREENS.md documents D01–D19');
+});

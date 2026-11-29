@@ -1,574 +1,2325 @@
 #!/usr/bin/env node
-/* SANBS RIDE · Figma builder for the DONOR app screens.
+/**
+ * Generates the COMPLETE Donor App Figma open deliverables directly from
+ * SANBS•RIDES tokens, Lucide icons, domain data, and shipped JSX/CSS layouts:
  *
- *   cd SANBS•RIDES && npm run build:figma:donor
+ *   1. ../figma/donor-svg/*.svg           — 19 standalone named-layer open SVGs
+ *                                           + 00-all-donor-screens.svg overview
+ *   2. ../figma/donor-plugin/             — Editable Figma Desktop builder plugin
+ *      ├── manifest.json                    (creates 00 Overview + D01..D19 pages)
+ *      └── code.js
+ *   3. ../figma/DONOR-SCREENS.md          — Screen index & import guide
  *
- * Figma cannot be written from outside Figma (.fig is proprietary), so this
- * emits figma/donor-plugin/ — a development plugin that rebuilds every Donor
- * screen as editable Figma nodes: 390×844 device frames inside the 46-radius
- * bezel from --r-device, real token colours/radii/type, the real logo vectors,
- * lucide stroke icons read from node_modules, the live sea on the auth
- * screens, and copy lifted verbatim from DonorApp.jsx / AuthFlow.jsx /
- * domain.js (greetings, checklist, statuses, booking reference, centres).
- *
- * Run it once in a new Figma file, save as your .fig, keep editing there.
+ * Zero new/invented designs — 1:1 faithful reproduction of AuthFlow.jsx,
+ * DonorApp.jsx, Shared.jsx, WorkflowModals.jsx, design.css, and mobile.css.
  */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { BRAND_ARTWORK, COLORS } from '../src/design-system/tokens.js';
+import { LOCATIONS } from '../src/domain.js';
 
-const rootDir = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
-const outDir = path.join(path.resolve(rootDir, '..'), 'figma', 'donor-plugin');
-const tokens = await import(new URL(`file://${path.join(rootDir, 'src', 'design-system', 'tokens.js')}`).href);
-const domain = await import(new URL(`file://${path.join(rootDir, 'src', 'domain.js')}`).href);
-const { BRAND_ARTWORK, COLORS, TYPOGRAPHY } = tokens;
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const rootDir = path.resolve(__dirname, '..');
+const repoDir = path.resolve(rootDir, '..');
+const pluginDir = path.join(repoDir, 'figma', 'donor-plugin');
+const svgOutDir = path.join(repoDir, 'figma', 'donor-svg');
+const docsOutPath = path.join(repoDir, 'figma', 'DONOR-SCREENS.md');
 
-/* lucide stroke geometry, straight from the installed icon set */
-const ICON_NAMES = ['house', 'calendar-days', 'user-round', 'heart-handshake', 'shield-check', 'circle-help', 'arrow-left', 'arrow-right', 'x', 'map-pin', 'phone', 'clock-3', 'check'];
-const icons = {};
-for (const name of ICON_NAMES) {
-  const file = path.join(rootDir, 'node_modules', 'lucide-react', 'dist', 'esm', 'icons', `${name}.js`);
-  if (!fs.existsSync(file)) continue;
-  icons[name] = [...fs.readFileSync(file, 'utf8').matchAll(/d:\s*"([^"]+)"/g)].map((m) => m[1]);
+fs.mkdirSync(pluginDir, { recursive: true });
+fs.mkdirSync(svgOutDir, { recursive: true });
+
+/* ==========================================================================
+   1. Dynamic Lucide Icon Loader (supports path, circle, rect, line, polygon, polyline)
+   ========================================================================== */
+const lucideDir = path.join(rootDir, 'node_modules', 'lucide-react', 'dist', 'esm', 'icons');
+const LUCIDE_CACHE = new Map();
+
+function loadLucideShapes(name) {
+  if (LUCIDE_CACHE.has(name)) return LUCIDE_CACHE.get(name);
+  const filePath = path.join(lucideDir, `${name}.js`);
+  if (!fs.existsSync(filePath)) {
+    throw new Error(`Missing Lucide icon module: ${filePath}`);
+  }
+  const src = fs.readFileSync(filePath, 'utf8');
+  const match = src.match(/createLucideIcon\([^,]+,\s*(\[[\s\S]*?\])\s*\)/);
+  if (!match) throw new Error(`Could not parse Lucide shapes in ${name}.js`);
+  const shapes = Function(`"use strict"; return (${match[1]});`)();
+  LUCIDE_CACHE.set(name, shapes);
+  return shapes;
 }
 
-const scale = Object.fromEntries(TYPOGRAPHY.scale.map((s) => [s.token, s]));
-const today = new Date();
-const LONG_DATE = today.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
-const REF = `SR-${String(today.getFullYear()).slice(2)}${String(today.getMonth() + 1).padStart(2, '0')}${String(today.getDate()).padStart(2, '0')}-008`;
+const REQUIRED_ICONS = [
+  'arrow-left',
+  'arrow-right',
+  'building-2',
+  'calendar-days',
+  'car',
+  'car-front',
+  'check',
+  'chevron-down',
+  'chevron-right',
+  'chevron-up',
+  'circle-check',
+  'circle-help',
+  'clock-3',
+  'compass',
+  'droplets',
+  'eye',
+  'heart',
+  'heart-handshake',
+  'history',
+  'house',
+  'locate-fixed',
+  'map-pin',
+  'navigation',
+  'phone',
+  'radio',
+  'search',
+  'shield-check',
+  'sparkles',
+  'triangle-alert',
+  'user-round',
+  'x',
+];
 
-const DATA = {
-  colors: COLORS,
-  paths: { mark: BRAND_ARTWORK.markPath, drop: BRAND_ARTWORK.accentDotPath, sub: BRAND_ARTWORK.submarkPath },
-  waves: [0, 1, 2].map((i) => {
-    const [y, lift] = [[196, 64], [216, 54], [238, 44]][i];
-    return { d: `M0 ${y} Q 180 ${y - lift} 360 ${y} T 720 ${y} T 1080 ${y} T 1440 ${y} T 1800 ${y} T 2160 ${y} T 2520 ${y} T 2880 ${y} V320 H0 Z`, o: [0.07, 0.1, 0.14][i] };
+const LUCIDE_SHAPES = Object.fromEntries(REQUIRED_ICONS.map((k) => [k, loadLucideShapes(k)]));
+
+function escapeAttr(str) {
+  return String(str)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;');
+}
+
+function escapeXmlText(str) {
+  return String(str)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;');
+}
+
+function lucideShapesToSvgElements(shapes) {
+  return shapes.map(([tag, attrs]) => {
+    const clean = Object.entries(attrs)
+      .filter(([k]) => k !== 'key')
+      .map(([k, v]) => `${k}="${escapeAttr(v)}"`)
+      .join(' ');
+    return `<${tag} ${clean}/>`;
+  }).join('');
+}
+
+/* ==========================================================================
+   2. Declarative Scene DSL Helpers
+   ========================================================================== */
+const N = {
+  group: (name, children = [], opts = {}) => ({ type: 'group', name, children, ...opts }),
+  clipFrame: (name, x, y, w, h, r, children = [], opts = {}) => ({ type: 'clipFrame', name, x, y, w, h, r, children, ...opts }),
+  rect: (name, x, y, w, h, opts = {}) => ({ type: 'rect', name, x, y, w, h, ...opts }),
+  circle: (name, cx, cy, r, opts = {}) => ({ type: 'circle', name, cx, cy, r, ...opts }),
+  line: (name, x1, y1, x2, y2, opts = {}) => ({ type: 'line', name, x1, y1, x2, y2, ...opts }),
+  path: (name, d, opts = {}) => ({ type: 'path', name, d, ...opts }),
+  text: (name, x, y, value, opts = {}) => ({ type: 'text', name, x, y, value: String(value), ...opts }),
+  icon: (name, iconName, x, y, size = 18, color = COLORS.ink, sw = 2) => ({
+    type: 'icon',
+    name,
+    iconName,
+    x,
+    y,
+    size,
+    color,
+    sw,
   }),
-  icons,
-  type: scale,
-  centres: domain.LOCATIONS.slice(0, 3).map((l) => ({ name: l.name, address: l.address })),
-  seeds: {
-    donor: 'Thabo Mokoena', initials: 'TM', phone: '082 555 0142', email: 'thabo.mokoena@example.co.za',
-    driver: 'Sipho Dlamini', driverInitials: 'SD', vehicle: 'Toyota Corolla', driverPhone: '082 410 2261',
-    pickup: '22 West Street, Sandown, Sandton, Johannesburg',
-    date: LONG_DATE, time: '10:00', ref: REF,
-  },
-  checklist: [
+  rawSvg: (name, x, y, w, h, viewBox, innerSvg) => ({
+    type: 'rawSvg',
+    name,
+    x,
+    y,
+    w,
+    h,
+    viewBox,
+    innerSvg,
+  }),
+};
+
+/* ==========================================================================
+   3. Reusable Shipped Component Builders (1:1 from AuthFlow, Shared, DonorApp)
+   ========================================================================== */
+function brandMarkNode(name, x, y, h, tone = 'brand', showSubmark = true) {
+  const w = Math.round(h * BRAND_ARTWORK.aspectRatio * 10) / 10;
+  const word = tone === 'white' ? COLORS.white : tone === 'red' ? COLORS.accent : COLORS.ink;
+  const drop = tone === 'white' ? COLORS.white : COLORS.accent;
+  const sub = tone === 'white' ? COLORS.white : tone === 'red' ? COLORS.accent : COLORS.ink;
+  const parts = [
+    `<path fill="${word}" fill-rule="evenodd" d="${BRAND_ARTWORK.markPath}"/>`,
+    `<path fill="${drop}" fill-rule="evenodd" d="${BRAND_ARTWORK.accentDotPath}"/>`,
+    showSubmark ? `<path fill="${sub}" fill-rule="evenodd" d="${BRAND_ARTWORK.submarkPath}"/>` : '',
+  ].join('');
+  return N.rawSvg(name, x, y, w, h, BRAND_ARTWORK.viewBox, parts);
+}
+
+function authSeaStage(screenHeight) {
+  // Exact AuthStageWaves geometry scaled for 390px viewport
+  const w1 = 'M0 440C110 412 240 468 390 440V920H0Z';
+  const w2 = 'M0 540C130 508 250 572 390 540V920H0Z';
+  const w3 = 'M0 646C140 618 260 676 390 646V920H0Z';
+  return N.group('auth-flow-stage', [
+    N.rect('stage-red-bg', 0, 0, 390, screenHeight, { fill: COLORS.accent }),
+    N.path('auth-stage-wave-slow', w1, { fill: '#FFFFFF', opacity: 0.07 }),
+    N.path('auth-stage-wave-mid', w2, { fill: '#FFFFFF', opacity: 0.10 }),
+    N.path('auth-stage-wave-fast', w3, { fill: '#FFFFFF', opacity: 0.14 }),
+  ]);
+}
+
+function donorHeaderGreeting(eyebrow, headingLines, initials = 'TM', isHomeWelcome = false) {
+  const nodes = [];
+  if (eyebrow) {
+    nodes.push(N.text('eyebrow', 20, 24, eyebrow, {
+      family: 'JetBrains Mono',
+      weight: 700,
+      size: 10.5,
+      color: COLORS.accent,
+      letterSpacing: 1.0,
+    }));
+  }
+  const headingY = eyebrow ? 43 : 24;
+  nodes.push(N.text('greeting-heading', 20, headingY, headingLines, {
+    family: 'Manrope',
+    weight: 800,
+    size: eyebrow ? 32 : 34,
+    lineHeight: eyebrow ? 35 : 35,
+    color: COLORS.ink,
+    letterSpacing: -1.1,
+  }));
+  if (isHomeWelcome) {
+    // 48px crimson initials disc top-right at 20px right gutter (390 - 20 - 48 = 322)
+    nodes.push(N.group('donor-profile-initials', [
+      N.circle('avatar-circle', 346, 48, 24, { fill: COLORS.accent, shadow: 'red' }),
+      N.text('avatar-text', 346, 41, initials, {
+        family: 'Manrope',
+        weight: 800,
+        size: 14,
+        color: COLORS.white,
+        align: 'center',
+      }),
+    ]));
+  } else {
+    nodes.push(N.group('donor-profile-initials', [
+      N.circle('avatar-circle', 346, 52, 24, { fill: COLORS.accent, shadow: 'red' }),
+      N.text('avatar-text', 346, 45, initials, {
+        family: 'Manrope',
+        weight: 800,
+        size: 14,
+        color: COLORS.white,
+        align: 'center',
+      }),
+    ]));
+  }
+  return N.group('donor-greeting-row', nodes);
+}
+
+function stealthRouteMap(name, x, y, w, h, r, {
+  progress = 0.22,
+  actionLabel = '',
+  showLabels = false,
+  originLabel = 'Sandown',
+  destLabel = 'Sandton Centre',
+} = {}) {
+  const sx = 64, sy = 152, mx = 216, my = 104, ex = 368, ey = 46;
+  const routeD = `M ${sx} ${sy} C 118 148, 152 126, ${mx} ${my} S 314 66, ${ex} ${ey}`;
+  const vx = Math.round(sx + (ex - sx) * Math.min(Math.max(progress, 0.12), 0.92));
+  const vy = Math.round(sy + (ey - sy) * Math.min(Math.max(progress, 0.12), 0.92) - 4);
+  const svgInner = `
+    <rect width="440" height="205" fill="${COLORS.stealthBg}"/>
+    <g fill="${COLORS.stealthBlock}" stroke="${COLORS.stealthBlockStroke}" stroke-width="1">
+      <rect x="16" y="14" width="60" height="40" rx="6"/>
+      <rect x="96" y="14" width="68" height="40" rx="6"/>
+      <rect x="184" y="14" width="48" height="40" rx="6"/>
+      <rect x="254" y="14" width="66" height="40" rx="6"/>
+      <rect x="342" y="14" width="84" height="40" rx="6"/>
+      <rect x="16" y="76" width="60" height="48" rx="6"/>
+      <rect x="96" y="76" width="68" height="48" rx="6"/>
+      <rect x="184" y="76" width="48" height="48" rx="6"/>
+      <rect x="254" y="76" width="66" height="48" rx="6"/>
+      <rect x="342" y="76" width="84" height="48" rx="6"/>
+      <rect x="16" y="148" width="60" height="44" rx="6"/>
+      <rect x="96" y="148" width="68" height="44" rx="6"/>
+      <rect x="184" y="148" width="136" height="44" rx="6"/>
+      <rect x="342" y="148" width="84" height="44" rx="6"/>
+    </g>
+    <rect x="254" y="76" width="66" height="48" rx="6" fill="${COLORS.stealthPark}"/>
+    <g stroke="${COLORS.stealthRoadEdge}" stroke-width="7.5" fill="none" stroke-linecap="round">
+      <path d="M0 65h440M0 137h440M86 0v205M174 0v205M244 0v205M330 0v205"/>
+      <path d="M-10 190 140 0M300 212 420 0"/>
+    </g>
+    <g stroke="${COLORS.stealthRoad}" stroke-width="5" fill="none" stroke-linecap="round">
+      <path d="M0 65h440M0 137h440M86 0v205M174 0v205M244 0v205M330 0v205"/>
+      <path d="M-10 190 140 0M300 212 420 0"/>
+    </g>
+    <path d="${routeD}" fill="none" stroke="${COLORS.stealthRouteBase}" stroke-width="5" stroke-linecap="round"/>
+    <path d="${routeD}" fill="none" stroke="${COLORS.accentRoute}" stroke-width="10" stroke-linecap="round" opacity="0.24"/>
+    <path d="${routeD}" fill="none" stroke="${COLORS.accentRoute}" stroke-width="3.8" stroke-linecap="round"/>
+    <circle cx="${sx}" cy="${sy}" r="9" fill="#FFFFFF" opacity="0.22"/>
+    <circle cx="${sx}" cy="${sy}" r="6" fill="#FFFFFF" stroke="#0A0B0D" stroke-width="2.2"/>
+    <circle cx="${ex}" cy="${ey}" r="12" fill="${COLORS.accentRoute}" opacity="0.24"/>
+    <circle cx="${ex}" cy="${ey}" r="7" fill="${COLORS.accentRoute}" stroke="#FFFFFF" stroke-width="2"/>
+    <circle cx="${vx}" cy="${vy}" r="13" fill="${COLORS.accentRoute}" opacity="0.22"/>
+    <circle cx="${vx}" cy="${vy}" r="8" fill="#FFFFFF" stroke="${COLORS.accentRoute}" stroke-width="2"/>
+    <circle cx="${vx}" cy="${vy}" r="3" fill="${COLORS.accentRoute}"/>
+    ${showLabels ? `<rect x="15" y="170" rx="8" width="84" height="19" fill="#181B22" opacity="0.94"/><text x="23" y="183" fill="#E5E7EB" font-family="Inter, Arial" font-size="8.5" font-weight="600">${escapeXmlText(originLabel)}</text><rect x="326" y="13" rx="8" width="98" height="19" fill="#181B22" opacity="0.94"/><text x="334" y="26" fill="#E5E7EB" font-family="Inter, Arial" font-size="8.5" font-weight="600">${escapeXmlText(destLabel)}</text>` : ''}
+  `;
+  const kids = [N.rawSvg('stealth-map-artwork', 0, 0, w, h, '0 0 440 205', svgInner)];
+  if (actionLabel) {
+    const pw = 86;
+    const ph = 34;
+    const px = w - pw - 14;
+    const py = h - ph - 14;
+    kids.push(N.group('map-route-pill-cta', [
+      N.rect('pill-bg', px, py, pw, ph, { fill: COLORS.white, r: 999, shadow: 'soft' }),
+      N.text('pill-label', px + pw / 2, py + 10, actionLabel, {
+        family: 'Inter',
+        weight: 700,
+        size: 13,
+        color: COLORS.ink,
+        align: 'center',
+      }),
+    ]));
+  }
+  return N.clipFrame(name, x, y, w, h, r, kids);
+}
+
+function stealthCentrePickerMap(name, x, y, w, h) {
+  const drops = [
+    { cx: 195, cy: 102, active: true, label: 'Sandton' },
+    { cx: 142, cy: 132, active: false },
+    { cx: 104, cy: 76, active: false },
+    { cx: 282, cy: 84, active: false },
+    { cx: 328, cy: 122, active: false },
+    { cx: 248, cy: 48, active: false },
+  ];
+  const dropMarkup = drops.map((d) => {
+    const fill = d.active ? COLORS.accent : '#2A2F3B';
+    const stroke = d.active ? '#FFFFFF' : '#7C8496';
+    const scale = d.active ? 1.05 : 0.85;
+    const tx = d.cx - 12 * scale;
+    const ty = d.cy - 28 * scale;
+    return `<g transform="translate(${tx} ${ty}) scale(${scale})">
+      ${d.active ? `<circle cx="12" cy="18" r="16" fill="${COLORS.accent}" opacity="0.22"/>` : ''}
+      <path d="${BRAND_ARTWORK.dropPath}" fill="${fill}" stroke="${stroke}" stroke-width="1.6"/>
+      <circle cx="12" cy="18" r="2.8" fill="#FFFFFF"/>
+    </g>`;
+  }).join('');
+
+  const svgInner = `
+    <rect width="390" height="${h}" fill="${COLORS.stealthBg}"/>
+    <g fill="${COLORS.stealthBlock}" stroke="${COLORS.stealthBlockStroke}" stroke-width="1">
+      <rect x="14" y="16" width="66" height="44" rx="6"/>
+      <rect x="96" y="16" width="76" height="44" rx="6"/>
+      <rect x="188" y="16" width="70" height="44" rx="6"/>
+      <rect x="274" y="16" width="100" height="44" rx="6"/>
+      <rect x="14" y="80" width="66" height="58" rx="6"/>
+      <rect x="96" y="80" width="76" height="58" rx="6"/>
+      <rect x="188" y="80" width="70" height="58" rx="6"/>
+      <rect x="274" y="80" width="100" height="58" rx="6"/>
+    </g>
+    <g stroke="${COLORS.stealthRoadEdge}" stroke-width="7" fill="none">
+      <path d="M0 70h390M0 148h390M88 0v190M180 0v190M266 0v190"/>
+      <path d="M-10 180 120 0M250 190 365 0"/>
+    </g>
+    <g stroke="${COLORS.stealthRoad}" stroke-width="4.5" fill="none">
+      <path d="M0 70h390M0 148h390M88 0v190M180 0v190M266 0v190"/>
+      <path d="M-10 180 120 0M250 190 365 0"/>
+    </g>
+    <circle cx="152" cy="108" r="5.5" fill="#FFFFFF" stroke="#0A0B0D" stroke-width="2"/>
+    ${dropMarkup}
+  `;
+  return N.clipFrame(name, x, y, w, h, 0, [
+    N.rawSvg('centre-picker-map-svg', 0, 0, w, h, `0 0 390 ${h}`, svgInner),
+  ]);
+}
+
+function ctaBanner(name, x, y, w, title, subtitle, compact = false) {
+  const h = compact ? 58 : 66;
+  const discSize = compact ? 42 : 46;
+  const discX = x + w - (compact ? 8 : 10) - discSize;
+  const discY = y + (h - discSize) / 2;
+  return N.group(name, [
+    N.rect('banner-bg', x, y, w, h, { fill: COLORS.accent, r: 999, shadow: 'red' }),
+    N.text('banner-title', x + (compact ? 20 : 24), y + (compact ? 11 : 14), title, {
+      family: 'Manrope',
+      weight: 800,
+      size: 17,
+      color: COLORS.white,
+    }),
+    N.text('banner-subtitle', x + (compact ? 20 : 24), y + (compact ? 33 : 37), subtitle, {
+      family: 'Inter',
+      weight: 500,
+      size: 12,
+      color: '#FDE8E8',
+    }),
+    N.circle('arrow-disc', discX + discSize / 2, discY + discSize / 2, discSize / 2, { fill: COLORS.carbon }),
+    N.icon('arrow-icon', 'arrow-right', discX + (discSize - 18) / 2, discY + (discSize - 18) / 2, 18, COLORS.white, 2.1),
+  ]);
+}
+
+function circularDock(y, activeTab = 'home') {
+  // Exact .mobile-bottom-nav.donor-circular-dock: 20px side margins -> 350w x 72h, rx=999
+  const items = [
+    { id: 'home', icon: 'house' },
+    { id: 'journey', icon: 'navigation' },
+    { id: 'trips', icon: 'history' },
+    { id: 'profile', icon: 'user-round' },
+  ];
+  const x = 20, w = 350, h = 72;
+  const spacing = (w - 28 - 4 * 52) / 3;
+  const nodes = [
+    N.rect('dock-pill-bg', x, y, w, h, { fill: COLORS.white, stroke: '#ECEEF2', strokeWidth: 1, r: 999, shadow: 'dock' }),
+  ];
+  items.forEach((item, i) => {
+    const active = item.id === activeTab;
+    const bx = Math.round(x + 14 + i * (52 + spacing));
+    const by = y + 10;
+    nodes.push(N.group(`dock-btn-${item.id}`, [
+      N.circle('btn-circle', bx + 26, by + 26, 26, {
+        fill: active ? COLORS.accent : '#F2F3F5',
+        shadow: active ? 'red' : null,
+      }),
+      N.icon(`icon-${item.id}`, item.icon, bx + 16, by + 16, 20, active ? COLORS.white : COLORS.ink, active ? 2.3 : 1.9),
+    ]));
+  });
+  return N.group('donor-circular-dock', nodes);
+}
+
+function statusChipNode(name, x, y, label, tone = 'blue', onDark = false, align = 'left') {
+  const tonePalette = onDark
+    ? { bg: '#262A34', fg: COLORS.white, dot: tone === 'amber' ? COLORS.warnBright : tone === 'green' ? COLORS.okBright : COLORS.accentBright }
+    : {
+      blue: { bg: COLORS.infoSoft, fg: COLORS.info, dot: COLORS.info },
+      green: { bg: COLORS.okSoft, fg: COLORS.ok, dot: COLORS.ok },
+      amber: { bg: COLORS.warnSoft, fg: COLORS.warn, dot: COLORS.warn },
+      grey: { bg: '#EBEDF0', fg: COLORS.muted, dot: COLORS.muted },
+    }[tone] || { bg: COLORS.infoSoft, fg: COLORS.info, dot: COLORS.info };
+  const w = Math.max(76, Math.round(label.length * 5.8 + 28));
+  const rx = align === 'right' ? x - w : align === 'center' ? Math.round(x - w / 2) : x;
+  return N.group(name, [
+    N.rect('chip-bg', rx, y, w, 24, { fill: tonePalette.bg, r: 999 }),
+    N.circle('chip-dot', rx + 12, y + 12, 3.2, { fill: tonePalette.dot }),
+    N.text('chip-label', rx + 20, y + 6, label, { family: 'Inter', weight: 700, size: 10.5, color: tonePalette.fg }),
+  ]);
+}
+
+function coolFactsSection(x, y, w) {
+  const facts = [
+    { icon: 'heart-handshake', title: 'One donation helps up to 3 lives', detail: 'Whole blood is separated into red cells, plasma,\nand platelets for different patients.' },
+    { icon: 'droplets', title: 'Your plasma bounces back fast', detail: 'Fluid volume normally replenishes within 24–48\nhours when you drink water after donating.' },
+    { icon: 'clock-3', title: 'Under an hour door-to-door', detail: 'Registration, health screening, donation, and\nrefreshments typically take 30–45 minutes.' },
+    { icon: 'calendar-days', title: 'Donate every 56 days', detail: 'Healthy donors can safely give whole blood every\n8 weeks to keep Gauteng blood stocks steady.' },
+  ];
+  const cardH = 382;
+  const nodes = [
+    N.rect('facts-panel-bg', x, y, w, cardH, { fill: COLORS.paper4, stroke: COLORS.line, strokeWidth: 1, r: 22 }),
+    N.text('facts-eyebrow', x + 16, y + 16, 'DID YOU KNOW · SANBS', { family: 'JetBrains Mono', weight: 700, size: 10, color: COLORS.accentDark, letterSpacing: 0.9 }),
+    N.text('facts-title', x + 16, y + 32, 'Cool blood donation facts', { family: 'Manrope', weight: 800, size: 16, color: COLORS.ink }),
+    N.rect('facts-pill-bg', x + w - 16 - 64, y + 23, 64, 24, { fill: COLORS.carbon, r: 999 }),
+    N.text('facts-pill-label', x + w - 16 - 32, y + 29, '4 facts', { family: 'JetBrains Mono', weight: 700, size: 10.5, color: COLORS.white, align: 'center' }),
+  ];
+  let cy = y + 64;
+  facts.forEach((f, idx) => {
+    nodes.push(N.group(`cool-fact-${idx + 1}`, [
+      N.rect('fact-card', x + 16, cy, w - 32, 70, { fill: COLORS.white, stroke: COLORS.line, strokeWidth: 1, r: 16 }),
+      N.circle('fact-icon-bg', x + 43, cy + 27, 15, { fill: COLORS.accentSoft }),
+      N.icon('fact-icon', f.icon, x + 35.5, cy + 19.5, 15, COLORS.accentDark, 2),
+      N.text('fact-title', x + 69, cy + 12, f.title, { family: 'Inter', weight: 700, size: 13, color: COLORS.ink }),
+      N.text('fact-detail', x + 69, cy + 31, f.detail, { family: 'Inter', weight: 400, size: 11.2, lineHeight: 15, color: COLORS.muted }),
+    ]));
+    cy += 78;
+  });
+  return { node: N.group('donor-facts-panel', nodes), height: cardH };
+}
+
+function rideReadyChecklistSection(x, y, w, tripsCount = 3) {
+  const items = [
     ['Hydrate well', 'Water the day before and the morning of your collection.'],
     ['Eat a normal meal', 'Two to three hours before donating — never arrive fasted.'],
     ['ID or donor card ready', 'Speeds up reception at the donor centre.'],
     ['Loose sleeves', 'Makes the collection quicker and more comfortable.'],
-  ],
-  statuses: {
-    onTheWay: 'Your driver is heading to your pickup address.',
-    onBoard: 'You’re on your way to the donation centre.',
-    received: 'We’ve received your request. We’ll let you know when a driver is assigned.',
-  },
-};
+  ];
+  const cardH = 310;
+  const nodes = [
+    N.rect('ready-panel-bg', x, y, w, cardH, { fill: COLORS.white, stroke: COLORS.line, strokeWidth: 1, r: 20, shadow: 'soft' }),
+    N.text('ready-eyebrow', x + 16, y + 16, 'BEFORE YOUR RIDE', { family: 'JetBrains Mono', weight: 700, size: 10, color: COLORS.muted, letterSpacing: 0.9 }),
+    N.text('ready-title', x + 16, y + 32, 'Ride-ready checklist', { family: 'Manrope', weight: 800, size: 15, color: COLORS.ink }),
+  ];
+  let iy = y + 64;
+  items.forEach(([title, sub], idx) => {
+    nodes.push(N.group(`ready-item-${idx + 1}`, [
+      N.circle('tick-circle', x + 27, iy + 12, 11, { fill: COLORS.accentSoft }),
+      N.icon('tick-icon', 'check', x + 20.5, iy + 5.5, 13, COLORS.accent, 2.4),
+      N.text('item-title', x + 48, iy + 1, title, { family: 'Inter', weight: 700, size: 13, color: COLORS.ink }),
+      N.text('item-sub', x + 48, iy + 18, sub, { family: 'Inter', weight: 400, size: 11.5, color: COLORS.muted }),
+    ]));
+    iy += 46;
+  });
+  nodes.push(N.group('donor-ready-impact', [
+    N.rect('impact-bg', x + 16, iy + 4, w - 32, 54, { fill: '#FCF0F1', r: 14 }),
+    N.circle('impact-circle', x + 43, iy + 31, 15, { fill: COLORS.accent }),
+    N.icon('impact-icon', 'heart-handshake', x + 35, iy + 23, 16, COLORS.white, 2),
+    N.text('impact-title', x + 68, iy + 13, `${tripsCount} free rides logged`, { family: 'Inter', weight: 800, size: 13, color: COLORS.ink }),
+    N.text('impact-sub', x + 68, iy + 31, 'Every SANBS RIDE trip keeps a Gauteng slot filled.', { family: 'Inter', weight: 400, size: 11.5, color: COLORS.muted }),
+  ]));
+  return { node: N.group('donor-ready-panel', nodes), height: cardH };
+}
 
-const BODY = `
-/* Built by SANBS•RIDES/scripts/build-figma-donor.mjs — do not edit by hand. */
-var D = DATA;
-var C = D.colors;
-var loaded = {};
-function rgb(hex) {
-  var h = hex.replace('#', '');
-  if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2];
-  return { r: parseInt(h.slice(0, 2), 16) / 255, g: parseInt(h.slice(2, 4), 16) / 255, b: parseInt(h.slice(4, 6), 16) / 255 };
+function inputFieldNode(name, x, y, w, label, value, { rightIcon = null, verifiedMsg = null } = {}) {
+  const nodes = [
+    N.text('field-label', x, y, label, { family: 'Inter', weight: 600, size: 12, color: COLORS.ink2 }),
+    N.rect('input-box', x, y + 20, w, 44, { fill: COLORS.paper2, stroke: COLORS.line2, strokeWidth: 1, r: 14 }),
+    N.text('input-value', x + 14, y + 34, value, { family: 'Inter', weight: 500, size: 13.5, color: COLORS.ink }),
+  ];
+  if (rightIcon) {
+    nodes.push(N.icon('input-right-icon', rightIcon, x + w - 30, y + 33, 18, COLORS.muted, 1.9));
+  }
+  if (verifiedMsg) {
+    nodes.push(N.icon('verified-icon', 'circle-check', x, y + 70, 13, COLORS.ok, 2));
+    nodes.push(N.text('verified-label', x + 18, y + 70, verifiedMsg, { family: 'Inter', weight: 700, size: 11, color: COLORS.ok }));
+  }
+  return N.group(name, nodes);
 }
-function alphaOf(hex) {
-  var m = hex.match(/rgba?\(([^)]+)\)/);
-  if (!m) return null;
-  var p = m[1].split(',');
-  return p.length > 3 ? Number(p[3]) : null;
+
+/* ==========================================================================
+   4. All 19 Donor App Screens (Exact Match to Shipped App)
+   ========================================================================== */
+function buildScreens() {
+  const screens = [];
+
+  /* ---- D01 · Splash ---- */
+  screens.push({
+    id: 'D01',
+    file: 'D01-splash.svg',
+    section: 'Auth & Onboarding',
+    title: 'Splash (Animated Opening)',
+    w: 390,
+    h: 844,
+    build: () => [
+      authSeaStage(844),
+      N.group('auth-splash-center', [
+        N.rect('splash-ring-outer', 79, 250, 232, 154, { fill: 'none', stroke: '#FFFFFF', strokeWidth: 1, opacity: 0.25, r: 42 }),
+        N.rect('splash-ring-inner', 92, 262, 206, 130, { fill: 'none', stroke: '#FFFFFF', strokeWidth: 1.2, opacity: 0.45, r: 34 }),
+        brandMarkNode('splash-brand-mark', 123, 281, 92, 'white', true),
+        N.text('splash-org', 195, 424, 'SOUTH AFRICAN NATIONAL BLOOD SERVICE', {
+          family: 'JetBrains Mono',
+          weight: 700,
+          size: 9.5,
+          color: '#FCA5A5',
+          align: 'center',
+          letterSpacing: 1.4,
+        }),
+        N.rawSvg('auth-splash-ecg', 110, 444, 170, 28, '0 0 180 28',
+          `<path d="${BRAND_ARTWORK.ecgPath}" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>`),
+        N.text('auth-splash-tagline', 195, 480, 'Every drop needs a ride.', {
+          family: 'Inter',
+          weight: 500,
+          size: 13.5,
+          color: '#FDE8E8',
+          align: 'center',
+        }),
+      ]),
+      N.group('auth-splash-hint', [
+        N.rect('hint-pill', 129, 774, 132, 34, { fill: '#B0171D', stroke: '#F0C4C6', strokeWidth: 1, r: 999, opacity: 0.8 }),
+        N.text('hint-label', 195, 784, 'Tap to continue', {
+          family: 'Inter',
+          weight: 600,
+          size: 12,
+          color: '#FFFFFF',
+          align: 'center',
+        }),
+      ]),
+    ],
+  });
+
+  /* ---- D02 · Sign In ---- */
+  screens.push({
+    id: 'D02',
+    file: 'D02-sign-in.svg',
+    section: 'Auth & Onboarding',
+    title: 'Sign In (Donor role)',
+    w: 390,
+    h: 844,
+    build: () => {
+      const roles = [
+        { id: 'donor', label: 'Donor', icon: 'heart', active: true },
+        { id: 'driver', label: 'Driver', icon: 'car', active: false },
+        { id: 'staff', label: 'Staff', icon: 'building-2', active: false },
+        { id: 'ops', label: 'Ops', icon: 'radio', active: false },
+      ];
+      const roleNodes = [N.rect('role-tabs-bg', 38, 250, 314, 48, { fill: COLORS.paper2, r: 16 })];
+      roles.forEach((r, i) => {
+        const tx = 42 + i * 77;
+        roleNodes.push(N.group(`role-tab-${r.id}`, [
+          N.rect('tab-pill', tx, 254, 74, 40, { fill: r.active ? COLORS.carbon : 'none', r: 12, shadow: r.active ? 'soft' : null }),
+          N.icon('tab-icon', r.icon, tx + 10, 267, 14, r.active ? COLORS.accentBright : COLORS.muted, 2),
+          N.text('tab-label', tx + 29, 267, r.label, { family: 'Inter', weight: 600, size: 12, color: r.active ? COLORS.white : COLORS.muted }),
+        ]));
+      });
+
+      return [
+        authSeaStage(844),
+        N.group('auth-minimal-card', [
+          N.rect('card-surface', 20, 92, 350, 560, { fill: COLORS.white, r: 26, shadow: 'heavy' }),
+          brandMarkNode('auth-brand-mark', 38, 118, 34, 'brand', true),
+          N.group('auth-mode-switch', [
+            N.rect('switch-track', 204, 114, 148, 42, { fill: COLORS.paper2, r: 999 }),
+            N.rect('switch-active', 208, 118, 70, 34, { fill: COLORS.carbon, r: 999 }),
+            N.text('switch-signin', 243, 128, 'Sign in', { family: 'Inter', weight: 600, size: 12, color: COLORS.white, align: 'center' }),
+            N.text('switch-signup', 313, 128, 'Sign up', { family: 'Inter', weight: 600, size: 12, color: COLORS.muted, align: 'center' }),
+          ]),
+          N.text('signin-title', 38, 178, 'Sign in', { family: 'Manrope', weight: 800, size: 26, color: COLORS.ink, letterSpacing: -0.9 }),
+          N.text('signin-sub', 38, 212, 'Choose your workspace to continue.', { family: 'Inter', weight: 400, size: 13.5, color: COLORS.muted }),
+          N.group('auth-role-tabs', roleNodes),
+          inputFieldNode('field-email', 38, 314, 314, 'Email or mobile', 'thabo@sanbsride.org.za'),
+          inputFieldNode('field-password', 38, 392, 314, 'Password', '••••••••••••', { rightIcon: 'eye' }),
+          N.group('signin-submit-cta', [
+            N.rect('btn-bg', 38, 478, 314, 48, { fill: COLORS.accent, r: 999, shadow: 'red' }),
+            N.text('btn-label', 184, 495, 'Sign in', { family: 'Inter', weight: 700, size: 14, color: COLORS.white, align: 'center' }),
+            N.icon('btn-arrow', 'arrow-right', 216, 494, 16, COLORS.white, 2.2),
+          ]),
+          N.group('auth-quick-demo', [
+            N.rect('demo-bg', 38, 538, 314, 44, { fill: COLORS.paper2, stroke: COLORS.line2, strokeWidth: 1, r: 999 }),
+            N.icon('demo-sparkle', 'sparkles', 74, 552, 15, COLORS.accent, 2),
+            N.text('demo-label', 202, 553, 'Quick demo · Thabo Mokoena', { family: 'Inter', weight: 600, size: 12.5, color: COLORS.ink, align: 'center' }),
+          ]),
+          N.text('signin-helper', 195, 608, 'Donor demo pre-filled · switch role tabs above anytime', { family: 'Inter', weight: 500, size: 11, color: COLORS.muted, align: 'center' }),
+        ]),
+        N.text('stage-footnote', 195, 672, 'SANBS Donor Transport · Gauteng', { family: 'Inter', weight: 500, size: 12, color: '#FDE8E8', align: 'center' }),
+      ];
+    },
+  });
+
+  /* ---- D03 · Sign Up (Create account) ---- */
+  screens.push({
+    id: 'D03',
+    file: 'D03-sign-up.svg',
+    section: 'Auth & Onboarding',
+    title: 'Sign Up (Create Account)',
+    w: 390,
+    h: 844,
+    build: () => [
+      authSeaStage(844),
+      N.group('auth-signup-card', [
+        N.rect('card-surface', 20, 44, 350, 728, { fill: COLORS.white, r: 26, shadow: 'heavy' }),
+        brandMarkNode('auth-brand-mark', 38, 68, 34, 'brand', true),
+        N.group('auth-mode-switch', [
+          N.rect('switch-track', 204, 64, 148, 42, { fill: COLORS.paper2, r: 999 }),
+          N.rect('switch-active', 278, 68, 70, 34, { fill: COLORS.carbon, r: 999 }),
+          N.text('switch-signin', 241, 78, 'Sign in', { family: 'Inter', weight: 600, size: 12, color: COLORS.muted, align: 'center' }),
+          N.text('switch-signup', 313, 78, 'Sign up', { family: 'Inter', weight: 600, size: 12, color: COLORS.white, align: 'center' }),
+        ]),
+        N.text('signup-title', 38, 126, 'Create account', { family: 'Manrope', weight: 800, size: 26, color: COLORS.ink, letterSpacing: -0.9 }),
+        N.text('signup-sub', 38, 160, 'Sign up as a SANBS donor or driver.', { family: 'Inter', weight: 400, size: 13.5, color: COLORS.muted }),
+        N.group('auth-role-tabs-two', [
+          N.rect('tabs-bg', 38, 194, 314, 48, { fill: COLORS.paper2, r: 16 }),
+          N.rect('tab-donor-bg', 42, 198, 152, 40, { fill: COLORS.carbon, r: 12 }),
+          N.icon('tab-donor-icon', 'heart', 84, 211, 14, COLORS.accentBright, 2),
+          N.text('tab-donor-label', 105, 211, 'Donor', { family: 'Inter', weight: 600, size: 12.5, color: COLORS.white }),
+          N.icon('tab-driver-icon', 'car', 240, 211, 14, COLORS.muted, 2),
+          N.text('tab-driver-label', 261, 211, 'Driver', { family: 'Inter', weight: 600, size: 12.5, color: COLORS.muted }),
+        ]),
+        inputFieldNode('field-name', 38, 258, 314, 'Full name', 'Naledi Khumalo'),
+        inputFieldNode('field-mobile', 38, 336, 152, 'Mobile', '082 555 0199'),
+        inputFieldNode('field-email', 200, 336, 152, 'Email', 'naledi@sanbs.co.za'),
+        inputFieldNode('field-pickup', 38, 414, 314, 'Pickup address', '22 West Street, Sandown'),
+        inputFieldNode('field-password', 38, 492, 314, 'Password', 'Create a password', { rightIcon: 'eye' }),
+        N.group('signup-submit-cta', [
+          N.rect('btn-bg', 38, 578, 314, 48, { fill: COLORS.accent, r: 999, shadow: 'red' }),
+          N.text('btn-label', 176, 594, 'Create account', { family: 'Inter', weight: 700, size: 14, color: COLORS.white, align: 'center' }),
+          N.icon('btn-arrow', 'arrow-right', 238, 593, 16, COLORS.white, 2.2),
+        ]),
+        N.group('auth-minimal-note', [
+          N.icon('shield-icon', 'shield-check', 54, 650, 14, COLORS.ok, 2),
+          N.text('note-text', 74, 651, 'Transport coordination only · no medical data stored.', { family: 'Inter', weight: 500, size: 11.2, color: COLORS.muted }),
+        ]),
+        N.text('signin-link-footer', 195, 704, 'Already registered? Use Sign in above.', { family: 'Inter', weight: 500, size: 11.5, color: COLORS.muted, align: 'center' }),
+      ]),
+      N.text('stage-footnote', 195, 792, 'SANBS Donor Transport · Gauteng', { family: 'Inter', weight: 500, size: 12, color: '#FDE8E8', align: 'center' }),
+    ],
+  });
+
+  /* ---- D04 · Home — Pre-booking Welcome & Ready to Book ---- */
+  {
+    const facts = coolFactsSection(20, 704, 350);
+    const ready = rideReadyChecklistSection(20, 704 + facts.height + 16, 350, 3);
+    const totalH = 704 + facts.height + 16 + ready.height + 104;
+    screens.push({
+      id: 'D04',
+      file: 'D04-home-welcome.svg',
+      section: 'Donor Home',
+      title: 'Home · Ready to Book (Cool Facts & Checklist)',
+      w: 390,
+      h: totalH,
+      build: () => [
+        N.rect('bg', 0, 0, 390, totalH, { fill: COLORS.white }),
+        donorHeaderGreeting(null, 'Good\nmorning,\nThabo', 'TM', true),
+        stealthRouteMap('donor-stealth-map-card', 20, 146, 350, 184, 26, { progress: 0.22, actionLabel: 'Confirm' }),
+        ctaBanner('donor-cta-banner', 20, 346, 350, 'Book a ride', 'Sandton · 10:00', false),
+        N.group('donor-bento-stats', [
+          N.rect('tile-light-bg', 20, 428, 169, 108, { fill: COLORS.paper2, r: 24 }),
+          N.text('tile-light-kicker', 38, 446, 'DONOR TRIPS', { family: 'JetBrains Mono', weight: 700, size: 10.5, color: COLORS.muted, letterSpacing: 1.0 }),
+          N.text('tile-light-num', 38, 467, '3', { family: 'Manrope', weight: 800, size: 32, color: COLORS.ink }),
+          N.text('tile-light-sub', 38, 506, 'View ride history', { family: 'Inter', weight: 500, size: 12, color: COLORS.muted }),
+          N.rect('tile-dark-bg', 201, 428, 169, 108, { fill: COLORS.carbon, r: 24 }),
+          N.text('tile-dark-kicker', 219, 446, 'NEXT SLOT', { family: 'JetBrains Mono', weight: 700, size: 10.5, color: COLORS.mutedOnDark, letterSpacing: 1.0 }),
+          N.text('tile-dark-num', 219, 467, '10:00', { family: 'Manrope', weight: 800, size: 32, color: COLORS.accentBright }),
+          N.text('tile-dark-sub', 219, 506, 'Free donor return', { family: 'Inter', weight: 500, size: 12, color: COLORS.mutedOnDark }),
+        ]),
+        N.group('donor-home-shortcuts', [
+          N.rect('row-1-bg', 20, 552, 350, 66, { fill: COLORS.paper4, r: 20 }),
+          N.circle('row-1-icon-bg', 55, 585, 19, { fill: COLORS.white }),
+          N.icon('row-1-icon', 'history', 46.5, 576.5, 17, COLORS.ink, 2),
+          N.text('row-1-title', 86, 569, 'My Trips', { family: 'Inter', weight: 700, size: 13.5, color: COLORS.ink }),
+          N.text('row-1-sub', 86, 589, '3 logged in account', { family: 'Inter', weight: 400, size: 11.5, color: COLORS.muted }),
+          N.icon('row-1-chev', 'chevron-right', 338, 577, 16, COLORS.muted, 2),
+
+          N.rect('row-2-bg', 20, 626, 350, 66, { fill: COLORS.paper4, r: 20 }),
+          N.circle('row-2-icon-bg', 55, 659, 19, { fill: COLORS.white }),
+          N.icon('row-2-icon', 'circle-help', 46.5, 650.5, 17, COLORS.ink, 2),
+          N.text('row-2-title', 86, 643, 'Transport support', { family: 'Inter', weight: 700, size: 13.5, color: COLORS.ink }),
+          N.text('row-2-sub', 86, 663, 'Pickup updates & dispatch help', { family: 'Inter', weight: 400, size: 11.5, color: COLORS.muted }),
+          N.icon('row-2-chev', 'chevron-right', 338, 651, 16, COLORS.muted, 2),
+        ]),
+        facts.node,
+        ready.node,
+        circularDock(totalH - 88, 'home'),
+      ],
+    });
+  }
+
+  /* ---- D05 · Home — Live Ride Telemetry ---- */
+  {
+    const facts = coolFactsSection(20, 628, 350);
+    const totalH = 628 + facts.height + 104;
+    screens.push({
+      id: 'D05',
+      file: 'D05-home-live-ride.svg',
+      section: 'Donor Home',
+      title: 'Home · Live Ride Telemetry & Cool Facts',
+      w: 390,
+      h: totalH,
+      build: () => [
+        N.rect('bg', 0, 0, 390, totalH, { fill: COLORS.white }),
+        donorHeaderGreeting('SR-261129-008 · OUTBOUND', 'Driver on the way', 'TM', false),
+        N.group('donor-telemetry-hero', [
+          N.rect('hero-bg', 20, 100, 350, 388, { fill: COLORS.carbon, r: 28, shadow: 'heavy' }),
+          statusChipNode('hero-status-chip', 40, 120, 'Driver on the way', 'blue', true),
+          N.text('telemetry-leg-tag', 350, 126, 'TO SANBS', { family: 'JetBrains Mono', weight: 700, size: 11, color: COLORS.mutedOnDark, align: 'right', letterSpacing: 0.9 }),
+
+          N.line('route-dashed', 47, 172, 47, 216, { stroke: '#374151', strokeWidth: 1.5, dash: [3, 3] }),
+          N.circle('dot-origin', 47, 167, 5, { fill: COLORS.white }),
+          N.text('lbl-pickup', 64, 158, 'PICKUP', { family: 'JetBrains Mono', weight: 700, size: 10, color: COLORS.mutedOnDark, letterSpacing: 1.0 }),
+          N.text('val-pickup', 64, 173, '22 West Street, Sandown, Sandton', { family: 'Inter', weight: 600, size: 13.5, color: COLORS.white }),
+
+          N.circle('dot-dest-halo', 47, 222, 9, { fill: COLORS.accentBright, opacity: 0.22 }),
+          N.circle('dot-dest', 47, 222, 5, { fill: COLORS.accentBright }),
+          N.text('lbl-dest', 64, 212, 'DESTINATION', { family: 'JetBrains Mono', weight: 700, size: 10, color: COLORS.mutedOnDark, letterSpacing: 1.0 }),
+          N.text('val-dest', 64, 227, 'SANBS Sandton Donor Centre', { family: 'Inter', weight: 600, size: 13.5, color: COLORS.white }),
+
+          N.line('metrics-divider', 40, 258, 350, 258, { stroke: '#22262E', strokeWidth: 1 }),
+          N.text('m1-lbl', 40, 270, 'ETA', { family: 'JetBrains Mono', weight: 700, size: 10, color: COLORS.mutedOnDark, letterSpacing: 0.8 }),
+          N.text('m1-val', 40, 286, '6m', { family: 'Manrope', weight: 800, size: 20, color: COLORS.accentBright }),
+          N.text('m2-lbl', 148, 270, 'PROGRESS', { family: 'JetBrains Mono', weight: 700, size: 10, color: COLORS.mutedOnDark, letterSpacing: 0.8 }),
+          N.text('m2-val', 148, 286, '58%', { family: 'Manrope', weight: 800, size: 20, color: COLORS.white }),
+          N.text('m3-lbl', 256, 270, 'APPOINTMENT', { family: 'JetBrains Mono', weight: 700, size: 10, color: COLORS.mutedOnDark, letterSpacing: 0.8 }),
+          N.text('m3-val', 256, 286, '11:15', { family: 'Manrope', weight: 800, size: 20, color: COLORS.white }),
+
+          N.rect('telemetry-bar-bg', 40, 322, 310, 6, { fill: '#232730', r: 999 }),
+          N.rect('telemetry-bar-fill', 40, 322, 180, 6, { fill: COLORS.accentBright, r: 999 }),
+
+          N.group('telemetry-driver-pill', [
+            N.rect('pill-bg', 40, 342, 310, 56, { fill: '#161920', stroke: '#262B35', strokeWidth: 1, r: 18 }),
+            N.circle('drv-avatar', 68, 370, 17, { fill: COLORS.white }),
+            N.text('drv-initials', 68, 363, 'JP', { family: 'Inter', weight: 800, size: 12, color: COLORS.ink, align: 'center' }),
+            N.text('drv-name', 96, 354, 'James Peterson', { family: 'Inter', weight: 700, size: 13, color: COLORS.white }),
+            N.text('drv-car', 96, 373, 'Volkswagen Polo Vivo · JHB 206 GP', { family: 'Inter', weight: 400, size: 11, color: COLORS.mutedOnDark }),
+            N.rect('live-pill', 298, 358, 40, 22, { fill: '#3A1D21', r: 999 }),
+            N.text('live-label', 318, 363, 'Live', { family: 'Inter', weight: 700, size: 11, color: COLORS.accentBright, align: 'center' }),
+          ]),
+
+          ctaBanner('hero-track-cta', 40, 410, 310, 'Track live ride', '6 min away', true),
+        ]),
+
+        N.group('donor-bento-stats', [
+          N.rect('tile-light-bg', 20, 504, 169, 108, { fill: COLORS.paper2, r: 24 }),
+          N.text('tile-light-kicker', 38, 522, 'TRIPS', { family: 'JetBrains Mono', weight: 700, size: 10.5, color: COLORS.muted, letterSpacing: 1.0 }),
+          N.text('tile-light-num', 38, 543, '3', { family: 'Manrope', weight: 800, size: 32, color: COLORS.ink }),
+          N.text('tile-light-sub', 38, 582, 'View receipts', { family: 'Inter', weight: 500, size: 12, color: COLORS.muted }),
+          N.rect('tile-dark-bg', 201, 504, 169, 108, { fill: COLORS.carbon, r: 24 }),
+          N.text('tile-dark-kicker', 219, 522, 'SUPPORT', { family: 'JetBrains Mono', weight: 700, size: 10.5, color: COLORS.mutedOnDark, letterSpacing: 1.0 }),
+          N.text('tile-dark-num', 219, 543, '24/7', { family: 'Manrope', weight: 800, size: 32, color: COLORS.accentBright }),
+          N.text('tile-dark-sub', 219, 582, 'SANBS Ops link', { family: 'Inter', weight: 500, size: 12, color: COLORS.mutedOnDark }),
+        ]),
+        facts.node,
+        circularDock(totalH - 88, 'home'),
+      ],
+    });
+  }
+
+  /* ---- D06 · Book Step 1: Where to? ---- */
+  screens.push({
+    id: 'D06',
+    file: 'D06-book-where-to.svg',
+    section: 'Booking & Confirmation',
+    title: 'Book · Step 1: Where to?',
+    w: 390,
+    h: 896,
+    build: () => [
+      N.rect('bg', 0, 0, 390, 896, { fill: COLORS.white }),
+      stealthCentrePickerMap('request-flow-map-header', 0, 0, 390, 190),
+      N.group('floating-header-controls', [
+        N.circle('back-bg', 41, 37, 21, { fill: COLORS.white, shadow: 'heavy' }),
+        N.icon('back-icon', 'arrow-left', 31.5, 27.5, 19, COLORS.ink, 2),
+        N.circle('close-bg', 349, 37, 21, { fill: COLORS.white, shadow: 'heavy' }),
+        N.icon('close-icon', 'x', 340, 28, 18, COLORS.ink, 2),
+      ]),
+      N.group('request-sheet-surface', [
+        N.rect('sheet-bg', 0, 170, 390, 726, { fill: COLORS.white, r: 28, shadow: 'sheet' }),
+        N.rect('grab-bar', 175, 178, 40, 4, { fill: '#D1D5DB', r: 999 }),
+        N.text('step-kicker', 20, 196, 'BOOK A RIDE · STEP 1 OF 2', { family: 'JetBrains Mono', weight: 700, size: 10.5, color: COLORS.accent, letterSpacing: 1.0 }),
+        N.text('step-title', 20, 214, 'Where to?', { family: 'Manrope', weight: 800, size: 28, color: COLORS.ink, letterSpacing: -0.9 }),
+
+        N.group('quick-centre-chips', [
+          N.rect('chip-1', 20, 258, 78, 36, { fill: COLORS.carbon, r: 999 }),
+          N.text('chip-1-txt', 59, 270, 'Sandton', { family: 'Inter', weight: 600, size: 12, color: COLORS.white, align: 'center' }),
+          N.rect('chip-2', 106, 258, 146, 36, { fill: COLORS.paper2, r: 999 }),
+          N.text('chip-2-txt', 179, 270, 'Rosebank Blood Drive', { family: 'Inter', weight: 600, size: 12, color: COLORS.ink, align: 'center' }),
+          N.rect('chip-3', 260, 258, 84, 36, { fill: COLORS.paper2, r: 999 }),
+          N.text('chip-3-txt', 302, 270, 'Randburg', { family: 'Inter', weight: 600, size: 12, color: COLORS.ink, align: 'center' }),
+        ]),
+
+        N.group('donor-centre-dropdown-trigger', [
+          N.rect('dd-bg', 20, 308, 350, 58, { fill: COLORS.paper2, r: 20 }),
+          N.circle('dd-pin-circle', 51, 337, 17, { fill: COLORS.accent }),
+          N.icon('dd-pin-icon', 'map-pin', 43, 329, 16, COLORS.white, 2),
+          N.text('dd-kicker', 80, 320, 'Donation centre (28 Gauteng locations)', { family: 'Inter', weight: 500, size: 11, color: COLORS.muted }),
+          N.text('dd-value', 80, 337, 'Sandton Donor Centre', { family: 'Inter', weight: 700, size: 13.5, color: COLORS.ink }),
+          N.icon('dd-chevron', 'chevron-down', 338, 328, 18, COLORS.muted, 2),
+        ]),
+
+        inputFieldNode('pickup-address-field', 20, 380, 350, 'Pickup address', '22 West Street, Sandown, Sandton, Johannesburg', {
+          verifiedMsg: 'Exact pickup point verified on the map',
+        }),
+        N.text('pickup-hint', 20, 468, 'Choose a verified result so navigation targets this exact location.', { family: 'Inter', weight: 400, size: 11, color: COLORS.muted }),
+
+        N.group('closest-centre-note', [
+          N.rect('closest-bg', 20, 492, 350, 44, { fill: COLORS.paper2, r: 16 }),
+          N.icon('closest-pin', 'map-pin', 32, 506, 14, COLORS.accent, 2),
+          N.text('closest-txt', 54, 500, 'SANBS Sandton Donor Centre is closest\n(0.2 km straight line).', { family: 'Inter', weight: 600, size: 11.5, lineHeight: 15, color: COLORS.ink }),
+        ]),
+
+        inputFieldNode('field-date', 20, 550, 170, 'Date', '2026-11-29'),
+        inputFieldNode('field-time', 200, 550, 170, 'Time', '10:00', { rightIcon: 'chevron-down' }),
+
+        N.group('return-toggle-row', [
+          N.rect('ret-bg', 20, 628, 350, 68, { fill: COLORS.carbon, r: 18 }),
+          N.rect('ret-check-box', 36, 651, 22, 22, { fill: COLORS.accent, r: 7 }),
+          N.icon('ret-check', 'check', 40.5, 655.5, 13, COLORS.white, 2.5),
+          N.text('ret-title', 70, 644, 'Include free return ride home', { family: 'Inter', weight: 700, size: 13.5, color: COLORS.white }),
+          N.text('ret-sub', 70, 665, 'SANBS confirms when you’re ready to leave.', { family: 'Inter', weight: 400, size: 11.5, color: COLORS.mutedOnDark }),
+        ]),
+      ]),
+      N.group('request-flow-footer', [
+        N.line('footer-top-line', 0, 784, 390, 784, { stroke: '#F0F1F4', strokeWidth: 1 }),
+        N.rect('footer-bg', 0, 785, 390, 111, { fill: COLORS.white }),
+        N.rect('continue-btn', 20, 799, 294, 48, { fill: COLORS.accent, r: 999, shadow: 'red' }),
+        N.text('continue-txt', 158, 816, 'Continue', { family: 'Inter', weight: 700, size: 15, color: COLORS.white, align: 'center' }),
+        N.icon('continue-arr', 'arrow-right', 197, 815, 17, COLORS.white, 2.2),
+        N.circle('help-outline-btn', 347, 823, 23, { fill: COLORS.white, stroke: COLORS.accent, strokeWidth: 2 }),
+        N.icon('help-outline-icon', 'circle-help', 338, 814, 18, COLORS.accent, 2),
+        N.icon('secure-shield', 'shield-check', 98, 862, 13, COLORS.ok, 2),
+        N.text('secure-line', 117, 862, 'Free for SANBS donors · no payment', { family: 'Inter', weight: 500, size: 11, color: COLORS.muted }),
+      ]),
+    ],
+  });
+
+  /* ---- D07 · Book Step 1: Donation Centre Dropdown Open ---- */
+  screens.push({
+    id: 'D07',
+    file: 'D07-book-centre-picker.svg',
+    section: 'Booking & Confirmation',
+    title: 'Book · Step 1: Centre Picker Open (28 Locations)',
+    w: 390,
+    h: 844,
+    build: () => {
+      const centres = LOCATIONS.slice(0, 4);
+      const ddNodes = [
+        N.rect('panel-bg', 20, 372, 350, 344, { fill: COLORS.white, stroke: COLORS.line, strokeWidth: 1, r: 22, shadow: 'heavy' }),
+        N.rect('search-bar', 30, 382, 330, 42, { fill: COLORS.paper2, r: 999 }),
+        N.icon('search-icon', 'search', 44, 395, 16, COLORS.muted, 2),
+        N.text('search-placeholder', 68, 396, 'Search Gauteng donor centres', { family: 'Inter', weight: 500, size: 12.5, color: COLORS.muted }),
+        N.text('search-count', 346, 396, '28', { family: 'JetBrains Mono', weight: 700, size: 11.5, color: COLORS.muted, align: 'right' }),
+      ];
+      let oy = 434;
+      centres.forEach((loc, idx) => {
+        const selected = idx === 0;
+        ddNodes.push(N.group(`centre-opt-${loc.id}`, [
+          N.rect('opt-bg', 30, oy, 330, 64, { fill: selected ? COLORS.carbon : COLORS.paper4, r: 16 }),
+          N.circle('opt-pin-bg', 59, oy + 32, 16, { fill: COLORS.accent }),
+          N.icon('opt-pin', 'map-pin', 51.5, oy + 24.5, 15, COLORS.white, 2),
+          N.text('opt-name', 86, oy + 10, loc.name, { family: 'Inter', weight: 700, size: 12.5, color: selected ? COLORS.white : COLORS.ink }),
+          N.text('opt-addr', 86, oy + 27, loc.address.slice(0, 38), { family: 'Inter', weight: 400, size: 10.5, color: selected ? COLORS.mutedOnDark : COLORS.muted }),
+          N.text('opt-kind', 86, oy + 43, `${loc.kind} · ${loc.area}`, { family: 'Inter', weight: 600, size: 10.5, color: selected ? COLORS.accentBright : COLORS.accent }),
+          selected ? N.circle('opt-check-bg', 339, oy + 32, 10, { fill: COLORS.accent }) : null,
+          selected ? N.icon('opt-check', 'check', 332.5, oy + 25.5, 13, COLORS.white, 2.5) : null,
+        ].filter(Boolean)));
+        oy += 70;
+      });
+
+      return [
+        N.rect('bg', 0, 0, 390, 844, { fill: COLORS.white }),
+        stealthCentrePickerMap('request-flow-map-header', 0, 0, 390, 190),
+        N.circle('back-bg', 41, 37, 21, { fill: COLORS.white, shadow: 'heavy' }),
+        N.icon('back-icon', 'arrow-left', 31.5, 27.5, 19, COLORS.ink, 2),
+        N.circle('close-bg', 349, 37, 21, { fill: COLORS.white, shadow: 'heavy' }),
+        N.icon('close-icon', 'x', 340, 28, 18, COLORS.ink, 2),
+        N.rect('sheet-bg', 0, 170, 390, 674, { fill: COLORS.white, r: 28, shadow: 'sheet' }),
+        N.rect('grab-bar', 175, 178, 40, 4, { fill: '#D1D5DB', r: 999 }),
+        N.text('step-kicker', 20, 196, 'BOOK A RIDE · STEP 1 OF 2', { family: 'JetBrains Mono', weight: 700, size: 10.5, color: COLORS.accent, letterSpacing: 1.0 }),
+        N.text('step-title', 20, 214, 'Where to?', { family: 'Manrope', weight: 800, size: 28, color: COLORS.ink, letterSpacing: -0.9 }),
+        N.group('quick-centre-chips', [
+          N.rect('chip-1', 20, 258, 78, 36, { fill: COLORS.carbon, r: 999 }),
+          N.text('chip-1-txt', 59, 270, 'Sandton', { family: 'Inter', weight: 600, size: 12, color: COLORS.white, align: 'center' }),
+          N.rect('chip-2', 106, 258, 146, 36, { fill: COLORS.paper2, r: 999 }),
+          N.text('chip-2-txt', 179, 270, 'Rosebank Blood Drive', { family: 'Inter', weight: 600, size: 12, color: COLORS.ink, align: 'center' }),
+          N.rect('chip-3', 260, 258, 84, 36, { fill: COLORS.paper2, r: 999 }),
+          N.text('chip-3-txt', 302, 270, 'Randburg', { family: 'Inter', weight: 600, size: 12, color: COLORS.ink, align: 'center' }),
+        ]),
+        N.group('donor-centre-dropdown-trigger', [
+          N.rect('dd-bg', 20, 308, 350, 58, { fill: COLORS.paper2, stroke: COLORS.ink, strokeWidth: 1.2, r: 20 }),
+          N.circle('dd-pin-circle', 51, 337, 17, { fill: COLORS.accent }),
+          N.icon('dd-pin-icon', 'map-pin', 43, 329, 16, COLORS.white, 2),
+          N.text('dd-kicker', 80, 320, 'Donation centre (28 Gauteng locations)', { family: 'Inter', weight: 500, size: 11, color: COLORS.muted }),
+          N.text('dd-value', 80, 337, 'Sandton Donor Centre', { family: 'Inter', weight: 700, size: 13.5, color: COLORS.ink }),
+          N.icon('dd-chevron', 'chevron-up', 338, 328, 18, COLORS.ink, 2),
+        ]),
+        N.group('donor-centre-dropdown-panel', ddNodes),
+        N.group('request-flow-footer', [
+          N.line('footer-top-line', 0, 732, 390, 732, { stroke: '#F0F1F4', strokeWidth: 1 }),
+          N.rect('footer-bg', 0, 733, 390, 111, { fill: COLORS.white }),
+          N.rect('continue-btn', 20, 747, 294, 48, { fill: COLORS.accent, r: 999, shadow: 'red' }),
+          N.text('continue-txt', 158, 764, 'Continue', { family: 'Inter', weight: 700, size: 15, color: COLORS.white, align: 'center' }),
+          N.icon('continue-arr', 'arrow-right', 197, 763, 17, COLORS.white, 2.2),
+          N.circle('help-outline-btn', 347, 771, 23, { fill: COLORS.white, stroke: COLORS.accent, strokeWidth: 2 }),
+          N.icon('help-outline-icon', 'circle-help', 338, 762, 18, COLORS.accent, 2),
+          N.icon('secure-shield', 'shield-check', 98, 810, 13, COLORS.ok, 2),
+          N.text('secure-line', 117, 810, 'Free for SANBS donors · no payment', { family: 'Inter', weight: 500, size: 11, color: COLORS.muted }),
+        ]),
+      ];
+    },
+  });
+
+  /* ---- D08 · Book Step 2: Confirm Ride ---- */
+  screens.push({
+    id: 'D08',
+    file: 'D08-book-confirm.svg',
+    section: 'Booking & Confirmation',
+    title: 'Book · Step 2: Confirm Ride',
+    w: 390,
+    h: 844,
+    build: () => [
+      N.rect('bg', 0, 0, 390, 844, { fill: COLORS.white }),
+      stealthRouteMap('confirm-route-map-header', 0, 0, 390, 190, 0, { progress: 0.14 }),
+      N.circle('back-bg', 41, 37, 21, { fill: COLORS.white, shadow: 'heavy' }),
+      N.icon('back-icon', 'arrow-left', 31.5, 27.5, 19, COLORS.ink, 2),
+      N.circle('close-bg', 349, 37, 21, { fill: COLORS.white, shadow: 'heavy' }),
+      N.icon('close-icon', 'x', 340, 28, 18, COLORS.ink, 2),
+      N.rect('sheet-bg', 0, 170, 390, 674, { fill: COLORS.white, r: 28, shadow: 'sheet' }),
+      N.rect('grab-bar', 175, 178, 40, 4, { fill: '#D1D5DB', r: 999 }),
+      N.text('step-kicker', 20, 196, 'CONFIRM · STEP 2 OF 2', { family: 'JetBrains Mono', weight: 700, size: 10.5, color: COLORS.accent, letterSpacing: 1.0 }),
+      N.text('step-title', 20, 214, 'Confirm ride', { family: 'Manrope', weight: 800, size: 28, color: COLORS.ink, letterSpacing: -0.9 }),
+
+      N.group('confirm-route-card', [
+        N.rect('card-bg', 20, 260, 350, 176, { fill: COLORS.carbon, r: 24, shadow: 'heavy' }),
+        N.circle('dot-origin', 45, 290, 5, { fill: COLORS.white }),
+        N.text('lbl-pickup', 62, 280, 'PICKUP', { family: 'JetBrains Mono', weight: 700, size: 10.5, color: COLORS.mutedOnDark, letterSpacing: 0.9 }),
+        N.text('val-pickup', 62, 297, '22 West Street, Sandown,\nSandton, Johannesburg', { family: 'Inter', weight: 600, size: 14.5, lineHeight: 20, color: COLORS.white }),
+        N.line('route-conn', 45, 300, 45, 356, { stroke: '#374151', strokeWidth: 1.5, dash: [4, 4] }),
+        N.circle('dot-dest-halo', 45, 366, 9, { fill: COLORS.accentBright, opacity: 0.22 }),
+        N.circle('dot-dest', 45, 366, 5, { fill: COLORS.accentBright }),
+        N.text('lbl-site', 62, 356, 'DONATION SITE', { family: 'JetBrains Mono', weight: 700, size: 10.5, color: COLORS.mutedOnDark, letterSpacing: 0.9 }),
+        N.text('val-site', 62, 373, 'SANBS Sandton Donor Centre', { family: 'Inter', weight: 700, size: 15, color: COLORS.white }),
+        N.text('val-date', 62, 396, 'Sunday, 29 November · 10:00', { family: 'Inter', weight: 500, size: 12.5, color: '#D1D5DB' }),
+      ]),
+
+      N.group('confirm-facts', [
+        N.rect('fact-1-bg', 20, 450, 170, 74, { fill: COLORS.paper2, r: 20 }),
+        N.text('fact-1-lbl', 36, 467, 'RETURN RIDE', { family: 'JetBrains Mono', weight: 700, size: 10, color: COLORS.muted, letterSpacing: 0.8 }),
+        N.text('fact-1-val', 36, 488, 'Included', { family: 'Inter', weight: 700, size: 15, color: COLORS.accent }),
+        N.rect('fact-2-bg', 200, 450, 170, 74, { fill: COLORS.paper2, r: 20 }),
+        N.text('fact-2-lbl', 216, 467, 'CONTACT', { family: 'JetBrains Mono', weight: 700, size: 10, color: COLORS.muted, letterSpacing: 0.8 }),
+        N.text('fact-2-val', 216, 488, '082 555 0142', { family: 'Inter', weight: 700, size: 15, color: COLORS.ink }),
+      ]),
+
+      N.group('review-note', [
+        N.rect('note-bg', 20, 538, 350, 96, { fill: COLORS.paper2, r: 20 }),
+        N.icon('note-shield', 'shield-check', 36, 554, 16, COLORS.ok, 2),
+        N.text('note-copy', 62, 552, 'We’ll offer the trip to the closest available\ndriver estimated to be within five minutes\nof your verified pickup. If none is close\nenough, Transport Ops will dispatch one.', {
+          family: 'Inter',
+          weight: 400,
+          size: 12,
+          lineHeight: 18,
+          color: COLORS.muted,
+        }),
+      ]),
+
+      N.group('request-flow-footer', [
+        N.line('footer-top-line', 0, 732, 390, 732, { stroke: '#F0F1F4', strokeWidth: 1 }),
+        N.rect('footer-bg', 0, 733, 390, 111, { fill: COLORS.white }),
+        N.rect('submit-btn', 20, 747, 294, 48, { fill: COLORS.accent, r: 999, shadow: 'red' }),
+        N.text('submit-txt', 152, 764, 'Request ride', { family: 'Inter', weight: 700, size: 15, color: COLORS.white, align: 'center' }),
+        N.icon('submit-arr', 'arrow-right', 208, 763, 17, COLORS.white, 2.2),
+        N.circle('help-outline-btn', 347, 771, 23, { fill: COLORS.white, stroke: COLORS.accent, strokeWidth: 2 }),
+        N.icon('help-outline-icon', 'circle-help', 338, 762, 18, COLORS.accent, 2),
+        N.icon('secure-shield', 'shield-check', 98, 810, 13, COLORS.ok, 2),
+        N.text('secure-line', 117, 810, 'Free for SANBS donors · no payment', { family: 'Inter', weight: 500, size: 11, color: COLORS.muted }),
+      ]),
+    ],
+  });
+
+  /* ---- D09 · Request Sent Confirmation ---- */
+  screens.push({
+    id: 'D09',
+    file: 'D09-confirmation.svg',
+    section: 'Booking & Confirmation',
+    title: 'Confirmation · Request Sent',
+    w: 390,
+    h: 844,
+    build: () => [
+      N.rect('bg', 0, 0, 390, 844, { fill: COLORS.white }),
+      N.circle('confirmation-close-bg', 356, 34, 18, { fill: COLORS.paper2 }),
+      N.icon('confirmation-close-x', 'x', 347, 25, 18, COLORS.ink, 2),
+
+      N.group('confirmation-check-badge', [
+        N.circle('halo', 195, 108, 41, { fill: COLORS.accent, opacity: 0.14 }),
+        N.circle('disc', 195, 108, 31, { fill: COLORS.accent }),
+        N.icon('check', 'check', 182.5, 95.5, 25, COLORS.white, 2.8),
+      ]),
+      N.text('conf-eyebrow', 195, 162, 'REQUEST SENT', { family: 'JetBrains Mono', weight: 700, size: 10.5, color: COLORS.accent, align: 'center', letterSpacing: 1.0 }),
+      N.text('conf-title', 195, 182, 'Your ride request is in.', { family: 'Manrope', weight: 800, size: 26, color: COLORS.ink, align: 'center', letterSpacing: -0.8 }),
+      N.text('conf-body', 195, 222, 'A nearby driver has been asked to\nacknowledge your ride. The estimated pickup\ndrive is about 5 minutes. Your verified pickup\npoint and SANBS centre are shared safely.', {
+        family: 'Inter',
+        weight: 400,
+        size: 13,
+        lineHeight: 19,
+        color: COLORS.muted,
+        align: 'center',
+      }),
+
+      N.group('confirmation-ref', [
+        N.rect('ref-bg', 20, 318, 350, 112, { fill: COLORS.carbon, r: 24, shadow: 'heavy' }),
+        N.text('ref-lbl', 195, 336, 'BOOKING REFERENCE', { family: 'JetBrains Mono', weight: 700, size: 10.5, color: COLORS.mutedOnDark, align: 'center', letterSpacing: 1.1 }),
+        N.text('ref-val', 195, 358, 'SR-261129-008', { family: 'JetBrains Mono', weight: 700, size: 20, color: COLORS.white, align: 'center' }),
+        statusChipNode('ref-chip', 195, 392, 'Driver assigned', 'blue', true, 'center'),
+      ]),
+
+      N.group('confirmation-appointment', [
+        N.rect('appt-bg', 20, 444, 350, 72, { fill: COLORS.paper2, r: 20 }),
+        N.circle('appt-icon-bg', 50, 480, 18, { fill: COLORS.white }),
+        N.icon('appt-icon', 'calendar-days', 42, 472, 16, COLORS.accent, 2),
+        N.text('appt-name', 80, 460, 'SANBS Sandton Donor Centre', { family: 'Inter', weight: 700, size: 13, color: COLORS.ink }),
+        N.text('appt-dt', 80, 480, 'Sunday, 29 November 2026 · 10:00', { family: 'Inter', weight: 400, size: 12, color: COLORS.muted }),
+      ]),
+
+      N.group('confirmation-next', [
+        N.rect('next-bg', 20, 528, 350, 86, { fill: COLORS.paper2, r: 20 }),
+        N.icon('next-icon', 'clock-3', 36, 548, 16, COLORS.muted, 2),
+        N.text('next-title', 64, 544, 'What happens next', { family: 'Inter', weight: 700, size: 13, color: COLORS.ink }),
+        N.text('next-sub', 64, 564, 'Your driver has been asked to acknowledge\nthe assignment. Track them in My journey.', {
+          family: 'Inter',
+          weight: 400,
+          size: 12,
+          lineHeight: 17,
+          color: COLORS.muted,
+        }),
+      ]),
+
+      N.group('view-journey-cta', [
+        N.rect('btn-bg', 20, 640, 350, 48, { fill: COLORS.accent, r: 999, shadow: 'red' }),
+        N.text('btn-lbl', 184, 656, 'View my journey', { family: 'Inter', weight: 700, size: 14.5, color: COLORS.white, align: 'center' }),
+        N.icon('btn-arr', 'arrow-right', 252, 656, 16, COLORS.white, 2.2),
+      ]),
+      N.text('back-home-link', 195, 712, 'Back to home', { family: 'Inter', weight: 600, size: 13.5, color: COLORS.muted, align: 'center' }),
+    ],
+  });
+
+  /* ---- D10 · My Journey — Empty State ---- */
+  screens.push({
+    id: 'D10',
+    file: 'D10-journey-empty.svg',
+    section: 'My Journey',
+    title: 'My Journey · Empty State',
+    w: 390,
+    h: 844,
+    build: () => [
+      N.rect('bg', 0, 0, 390, 844, { fill: COLORS.white }),
+      N.group('donor-empty-journey', [
+        N.circle('glyph-bg', 195, 292, 29, { fill: COLORS.carbon }),
+        N.icon('glyph-icon', 'navigation', 183, 280, 24, COLORS.white, 2),
+        N.text('empty-eyebrow', 195, 338, 'MY JOURNEY', { family: 'JetBrains Mono', weight: 700, size: 10.5, color: COLORS.accent, align: 'center', letterSpacing: 1.0 }),
+        N.text('empty-title', 195, 360, 'No ride booked yet', { family: 'Manrope', weight: 800, size: 24, color: COLORS.ink, align: 'center', letterSpacing: -0.6 }),
+        N.text('empty-desc', 195, 398, 'Your live route, driver telemetry, and trip\nprogress appear here once a ride is\nrequested.', {
+          family: 'Inter',
+          weight: 400,
+          size: 13,
+          lineHeight: 19,
+          color: COLORS.muted,
+          align: 'center',
+        }),
+        N.rect('empty-cta', 24, 474, 342, 48, { fill: COLORS.accent, r: 999, shadow: 'red' }),
+        N.text('empty-cta-lbl', 184, 491, 'Book a ride', { family: 'Inter', weight: 700, size: 14.5, color: COLORS.white, align: 'center' }),
+        N.icon('empty-cta-arr', 'arrow-right', 236, 490, 16, COLORS.white, 2.2),
+        N.text('empty-help-link', 195, 544, 'Need help? Contact support', { family: 'Inter', weight: 600, size: 13, color: COLORS.muted, align: 'center' }),
+      ]),
+    ],
+  });
+
+  /* ---- D11 · My Journey — Live Stealth Map (Collapsed Drawer) ---- */
+  function liveStealthFullMap(h = 844) {
+    const dropPinInner = `
+      <rect width="390" height="${h}" fill="${COLORS.stealthBg}"/>
+      <g fill="${COLORS.stealthBlock}" stroke="${COLORS.stealthBlockStroke}" stroke-width="1">
+        <rect x="14" y="18" width="66" height="58" rx="8"/>
+        <rect x="96" y="18" width="84" height="58" rx="8"/>
+        <rect x="196" y="18" width="82" height="58" rx="8"/>
+        <rect x="294" y="18" width="82" height="58" rx="8"/>
+        <rect x="14" y="100" width="66" height="96" rx="8"/>
+        <rect x="96" y="100" width="84" height="96" rx="8"/>
+        <rect x="196" y="100" width="82" height="96" rx="8"/>
+        <rect x="294" y="100" width="82" height="96" rx="8"/>
+        <rect x="14" y="220" width="66" height="114" rx="8"/>
+        <rect x="96" y="220" width="84" height="114" rx="8"/>
+        <rect x="196" y="220" width="82" height="114" rx="8"/>
+        <rect x="294" y="220" width="82" height="114" rx="8"/>
+        <rect x="14" y="358" width="66" height="122" rx="8"/>
+        <rect x="96" y="358" width="84" height="122" rx="8"/>
+        <rect x="196" y="358" width="180" height="122" rx="8"/>
+        <rect x="14" y="504" width="166" height="116" rx="8"/>
+        <rect x="196" y="504" width="180" height="116" rx="8"/>
+      </g>
+      <rect x="196" y="220" width="82" height="114" rx="8" fill="${COLORS.stealthPark}"/>
+      <g stroke="${COLORS.stealthRoadEdge}" stroke-width="9" fill="none" stroke-linecap="round">
+        <path d="M0 88h390M0 208h390M0 346h390M0 492h390M88 0v844M188 0v844M286 0v844"/>
+        <path d="M-10 680 280 0M110 844 390 220"/>
+      </g>
+      <g stroke="${COLORS.stealthRoad}" stroke-width="6" fill="none" stroke-linecap="round">
+        <path d="M0 88h390M0 208h390M0 346h390M0 492h390M88 0v844M188 0v844M286 0v844"/>
+        <path d="M-10 680 280 0M110 844 390 220"/>
+      </g>
+      <path d="M72 606 L138 524 L188 430 L264 316 L306 208" fill="none" stroke="${COLORS.stealthRouteBase}" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M72 606 L138 524 L188 430" fill="none" stroke="${COLORS.accentRoute}" stroke-width="12" stroke-linecap="round" opacity="0.24"/>
+      <path d="M72 606 L138 524 L188 430" fill="none" stroke="${COLORS.accentRoute}" stroke-width="4.5" stroke-linecap="round"/>
+      <circle cx="72" cy="606" r="14" fill="#FFFFFF" opacity="0.24"/>
+      <circle cx="72" cy="606" r="8" fill="#FFFFFF" stroke="#0A0B0D" stroke-width="3"/>
+      <circle cx="188" cy="430" r="18" fill="#FFFFFF" stroke="#0A0B0D" stroke-width="2.5"/>
+      <g transform="translate(290 166) scale(1.3)">
+        <path d="${BRAND_ARTWORK.dropPath}" fill="#FFFFFF" stroke="#0A0B0D" stroke-width="1.6"/>
+        <circle cx="12" cy="18.2" r="2.8" fill="${COLORS.accent}"/>
+      </g>
+    `;
+    return N.rawSvg('journey-live-map-svg', 0, 0, 390, h, `0 0 390 ${h}`, dropPinInner);
+  }
+
+  screens.push({
+    id: 'D11',
+    file: 'D11-journey-live-map.svg',
+    section: 'My Journey',
+    title: 'My Journey · Live Map (Collapsed Drawer)',
+    w: 390,
+    h: 844,
+    build: () => [
+      liveStealthFullMap(844),
+      N.icon('car-pin-icon', 'car', 179, 421, 18, COLORS.ink, 2.2),
+      N.group('journey-top-chrome', [
+        N.circle('journey-back-bg', 42, 40, 22, { fill: COLORS.white, shadow: 'heavy' }),
+        N.icon('journey-back-icon', 'arrow-left', 32.5, 30.5, 19, COLORS.ink, 2),
+        N.rect('route-chip-bg', 74, 22, 296, 36, { fill: '#12151B', stroke: '#2A2F3A', strokeWidth: 1, r: 999 }),
+        N.icon('route-chip-pin', 'map-pin', 88, 34, 12, COLORS.accentBright, 2.2),
+        N.text('route-chip-txt', 106, 33, '22 West Street → Sandton', { family: 'Inter', weight: 600, size: 12, color: COLORS.white }),
+      ]),
+      N.group('journey-map-controls', [
+        N.circle('compass-bg', 42, 157, 22, { fill: COLORS.white, shadow: 'heavy' }),
+        N.icon('compass-icon', 'compass', 32.5, 147.5, 19, COLORS.ink, 2),
+        N.rect('zoom-capsule', 326, 135, 44, 89, { fill: COLORS.white, r: 22, shadow: 'heavy' }),
+        N.line('zoom-div', 326, 179, 370, 179, { stroke: '#E5E7EB', strokeWidth: 1 }),
+        N.text('zoom-plus', 348, 145, '+', { family: 'Inter', weight: 600, size: 20, color: COLORS.ink, align: 'center' }),
+        N.text('zoom-minus', 348, 190, '−', { family: 'Inter', weight: 600, size: 20, color: COLORS.ink, align: 'center' }),
+      ]),
+      N.group('journey-locate', [
+        N.rect('locate-bg', 147, 722, 96, 44, { fill: COLORS.white, r: 999, shadow: 'heavy' }),
+        N.icon('locate-icon', 'locate-fixed', 164, 734, 20, COLORS.accent, 2.2),
+        N.text('locate-lbl', 192, 736, 'Live', { family: 'Inter', weight: 800, size: 13.5, color: COLORS.accent }),
+      ]),
+      N.group('journey-sheet-collapsed', [
+        N.rect('tab-bg', 80, 780, 230, 64, { fill: COLORS.white, r: 28, shadow: 'sheet' }),
+        N.rect('grab-bar', 175, 788, 40, 4, { fill: '#D1D5DB', r: 999 }),
+        N.text('tab-label', 184, 807, 'Trip details', { family: 'Inter', weight: 800, size: 14, color: COLORS.ink, align: 'center' }),
+        N.icon('tab-chev', 'chevron-up', 228, 809, 14, COLORS.ink, 2.4),
+      ]),
+    ],
+  });
+
+  /* ---- D12 · My Journey — Trip Details Drawer Expanded ---- */
+  screens.push({
+    id: 'D12',
+    file: 'D12-journey-expanded.svg',
+    section: 'My Journey',
+    title: 'My Journey · Expanded Trip Sheet',
+    w: 390,
+    h: 1210,
+    build: () => {
+      const stages = [
+        { title: 'Request received', sub: 'Done', state: 'done', count: '1/6' },
+        { title: 'Driver assigned', sub: 'Done', state: 'done', count: '2/6' },
+        { title: 'Driver on the way', sub: 'Happening now', state: 'current', count: '3/6' },
+        { title: 'Driver at pickup', sub: 'Next', state: 'next', count: '4/6' },
+        { title: 'On the way to SANBS', sub: 'Next', state: 'next', count: '5/6' },
+        { title: 'At donation centre', sub: 'Next', state: 'next', count: '6/6' },
+      ];
+      const stopNodes = [
+        N.rect('stops-section-bg', 20, 608, 350, 392, { fill: COLORS.paper4, r: 22 }),
+        N.text('stops-title', 36, 624, 'Trip stops', { family: 'Inter', weight: 700, size: 13.5, color: COLORS.ink }),
+        N.text('stops-count', 354, 625, '3/6', { family: 'JetBrains Mono', weight: 700, size: 11.5, color: COLORS.muted, align: 'right' }),
+      ];
+      let sy = 654;
+      stages.forEach((s, i) => {
+        const iconBg = s.state === 'done' ? COLORS.carbon : s.state === 'current' ? COLORS.accent : COLORS.paper2;
+        const iconFg = s.state === 'next' ? COLORS.ink : COLORS.white;
+        stopNodes.push(N.group(`journey-stop-${i + 1}`, [
+          N.rect('stop-bg', 36, sy, 318, 50, { fill: COLORS.white, r: 16 }),
+          N.circle('stop-icon-bg', 61, sy + 25, 17, { fill: iconBg }),
+          N.icon('stop-icon', s.state === 'done' ? 'check' : 'map-pin', 54, sy + 18, 14, iconFg, s.state === 'done' ? 2.8 : 2),
+          N.text('stop-title', 89, sy + 10, s.title, { family: 'Inter', weight: 700, size: 13, color: COLORS.ink }),
+          N.text('stop-sub', 89, sy + 27, s.sub, { family: 'Inter', weight: s.state === 'current' ? 600 : 400, size: 11, color: s.state === 'current' ? COLORS.accent : COLORS.muted }),
+          N.text('stop-count', 324, sy + 19, s.count, { family: 'JetBrains Mono', weight: 600, size: 11, color: COLORS.muted, align: 'right' }),
+          N.icon('stop-chev', 'chevron-right', 332, sy + 18, 15, COLORS.muted2, 2),
+        ]));
+        sy += 56;
+      });
+
+      return [
+        liveStealthFullMap(260),
+        N.circle('journey-back-bg', 42, 40, 22, { fill: COLORS.white, shadow: 'heavy' }),
+        N.icon('journey-back-icon', 'arrow-left', 32.5, 30.5, 19, COLORS.ink, 2),
+        N.rect('route-chip-bg', 74, 22, 296, 36, { fill: '#12151B', stroke: '#2A2F3A', strokeWidth: 1, r: 999 }),
+        N.icon('route-chip-pin', 'map-pin', 88, 34, 12, COLORS.accentBright, 2.2),
+        N.text('route-chip-txt', 106, 33, '22 West Street → Sandton', { family: 'Inter', weight: 600, size: 12, color: COLORS.white }),
+
+        N.group('journey-locate', [
+          N.rect('locate-bg', 147, 162, 96, 44, { fill: COLORS.white, r: 999, shadow: 'heavy' }),
+          N.icon('locate-icon', 'locate-fixed', 164, 174, 20, COLORS.accent, 2.2),
+          N.text('locate-lbl', 192, 176, 'Live', { family: 'Inter', weight: 800, size: 13.5, color: COLORS.accent }),
+        ]),
+
+        N.rect('journey-sheet-bg', 0, 218, 390, 992, { fill: COLORS.white, r: 28, shadow: 'sheet' }),
+        N.rect('grab-bar', 175, 226, 40, 4, { fill: '#D1D5DB', r: 999 }),
+        N.text('hide-details-txt', 184, 244, 'Hide details', { family: 'Inter', weight: 800, size: 14, color: COLORS.ink, align: 'center' }),
+        N.icon('hide-details-chev', 'chevron-down', 231, 246, 14, COLORS.ink, 2.4),
+
+        N.group('journey-two-layer-card', [
+          N.rect('card-outer', 20, 280, 350, 314, { fill: COLORS.paper2, r: 26 }),
+          N.text('layer-kicker', 38, 298, 'SR-261129-008 · OUTBOUND', { family: 'JetBrains Mono', weight: 700, size: 10.5, color: COLORS.accent, letterSpacing: 1.0 }),
+          N.text('layer-title', 38, 316, 'Driver on the way', { family: 'Manrope', weight: 800, size: 18.5, color: COLORS.ink }),
+          statusChipNode('layer-status-chip', 352, 304, 'Driver on the way', 'blue', false, 'right'),
+          N.text('layer-sub', 38, 346, 'Your driver is heading to your pickup address.', { family: 'Inter', weight: 400, size: 12.5, color: COLORS.muted }),
+          N.circle('pt-orig', 43, 379, 5, { fill: COLORS.white, stroke: COLORS.ink, strokeWidth: 2 }),
+          N.line('pt-line', 43, 385, 43, 401, { stroke: '#9CA3AF', strokeWidth: 1, dash: [3, 3] }),
+          N.text('pt-orig-txt', 58, 372, '22 West Street', { family: 'Inter', weight: 700, size: 13, color: COLORS.ink }),
+          N.circle('pt-dest', 43, 405, 5, { fill: COLORS.accent }),
+          N.text('pt-dest-txt', 58, 398, 'Sandton', { family: 'Inter', weight: 700, size: 13, color: COLORS.ink }),
+
+          N.rect('layer-dark-pill', 20, 428, 350, 166, { fill: COLORS.carbon, r: 24 }),
+          N.text('ld-m1-lbl', 38, 444, 'ETA', { family: 'JetBrains Mono', weight: 700, size: 10, color: COLORS.mutedOnDark }),
+          N.text('ld-m1-val', 38, 460, '6m', { family: 'Manrope', weight: 800, size: 20, color: COLORS.accentBright }),
+          N.text('ld-m2-lbl', 148, 444, 'PROGRESS', { family: 'JetBrains Mono', weight: 700, size: 10, color: COLORS.mutedOnDark }),
+          N.text('ld-m2-val', 148, 460, '58%', { family: 'Manrope', weight: 800, size: 20, color: COLORS.white }),
+          N.text('ld-m3-lbl', 258, 444, 'STEP', { family: 'JetBrains Mono', weight: 700, size: 10, color: COLORS.mutedOnDark }),
+          N.text('ld-m3-val', 258, 460, '3/6', { family: 'Manrope', weight: 800, size: 20, color: COLORS.white }),
+          N.rect('ld-bar-bg', 38, 496, 314, 5, { fill: '#232730', r: 999 }),
+          N.rect('ld-bar-fill', 38, 496, 182, 5, { fill: COLORS.accentBright, r: 999 }),
+          N.line('ld-div', 38, 514, 352, 514, { stroke: '#232730', strokeWidth: 1 }),
+          N.text('ld-drv-name', 38, 526, 'James · Volkswagen Polo Vivo', { family: 'Inter', weight: 700, size: 12.5, color: COLORS.white }),
+          N.text('ld-drv-plate', 38, 544, 'JHB 206 GP', { family: 'Inter', weight: 400, size: 11, color: COLORS.mutedOnDark }),
+          N.rect('ld-live-pill', 258, 526, 94, 32, { fill: COLORS.white, r: 999 }),
+          N.icon('ld-live-icon', 'locate-fixed', 270, 535.5, 13, COLORS.ink, 2),
+          N.text('ld-live-txt', 288, 535, 'Live Track', { family: 'Inter', weight: 700, size: 11.5, color: COLORS.ink }),
+        ]),
+
+        N.group('donor-progress-section', stopNodes),
+
+        N.group('journey-detail-block', [
+          N.rect('detail-bg', 20, 1012, 350, 120, { fill: COLORS.paper4, r: 22 }),
+          N.text('detail-title', 36, 1026, 'Trip details', { family: 'Inter', weight: 700, size: 13.5, color: COLORS.ink }),
+          N.text('detail-time', 354, 1027, '08:45', { family: 'JetBrains Mono', weight: 700, size: 11.5, color: COLORS.muted, align: 'right' }),
+          N.text('dl-1-k', 36, 1054, 'Journey', { family: 'Inter', weight: 600, size: 12, color: COLORS.muted }),
+          N.text('dl-1-v', 354, 1054, 'To your appointment', { family: 'Inter', weight: 700, size: 12.5, color: COLORS.ink, align: 'right' }),
+          N.line('dl-div-1', 36, 1076, 354, 1076, { stroke: '#E5E7EB', strokeWidth: 1 }),
+          N.text('dl-2-k', 36, 1084, 'Donation site', { family: 'Inter', weight: 600, size: 12, color: COLORS.muted }),
+          N.text('dl-2-v', 354, 1084, 'SANBS Sandton Donor Centre', { family: 'Inter', weight: 700, size: 12.5, color: COLORS.ink, align: 'right' }),
+          N.line('dl-div-2', 36, 1106, 354, 1106, { stroke: '#E5E7EB', strokeWidth: 1 }),
+          N.text('dl-3-k', 36, 1112, 'Appointment', { family: 'Inter', weight: 600, size: 12, color: COLORS.muted }),
+          N.text('dl-3-v', 354, 1112, '29 Nov 2026 · 11:15', { family: 'Inter', weight: 700, size: 12.5, color: COLORS.ink, align: 'right' }),
+        ]),
+
+        N.group('donor-help-row', [
+          N.rect('help-bg', 20, 1144, 350, 48, { fill: COLORS.carbon, r: 999 }),
+          N.icon('help-icon', 'circle-help', 36, 1160, 16, COLORS.accentBright, 2),
+          N.text('help-lbl', 62, 1160, 'Need help with your ride?', { family: 'Inter', weight: 600, size: 13, color: COLORS.white }),
+          N.icon('help-chev', 'chevron-right', 338, 1160, 16, COLORS.mutedOnDark, 2),
+        ]),
+      ];
+    },
+  });
+
+  /* ---- D13 · My Journey — Arrived / Trip Complete ---- */
+  screens.push({
+    id: 'D13',
+    file: 'D13-journey-completed.svg',
+    section: 'My Journey',
+    title: 'My Journey · Trip Complete ("You arrived!")',
+    w: 390,
+    h: 844,
+    build: () => [
+      N.rect('bg', 0, 0, 390, 844, { fill: COLORS.white }),
+      N.group('arrived-dark-header', [
+        N.clipFrame('hdr-clip', 0, 0, 390, 186, 0, [
+          N.rect('hdr-rect', 0, -28, 390, 214, { fill: COLORS.carbon, r: 28 }),
+        ]),
+        N.circle('arrived-back-bg', 40, 40, 20, { fill: '#1C1F26' }),
+        N.icon('arrived-back-icon', 'arrow-left', 31, 31, 18, COLORS.white, 2),
+        N.text('arrived-eyebrow', 20, 78, 'TRIP COMPLETE · SR-261129-008', { family: 'JetBrains Mono', weight: 700, size: 10.5, color: COLORS.accentBright, letterSpacing: 1.0 }),
+        N.text('arrived-h1', 20, 98, 'You arrived!', { family: 'Manrope', weight: 800, size: 32, color: COLORS.white, letterSpacing: -1.0 }),
+        N.text('arrived-p', 20, 140, 'Thank you for donating with SANBS.', { family: 'Inter', weight: 400, size: 13, color: COLORS.mutedOnDark }),
+      ]),
+
+      N.group('arrived-dark-metrics', [
+        N.rect('m-bg', 20, 206, 350, 82, { fill: COLORS.carbon, r: 22 }),
+        N.text('m1-lbl', 38, 224, 'STATUS', { family: 'JetBrains Mono', weight: 700, size: 10, color: COLORS.mutedOnDark }),
+        N.text('m1-val', 38, 242, 'Done', { family: 'Manrope', weight: 800, size: 20, color: COLORS.accentBright }),
+        N.text('m2-lbl', 148, 224, 'RETURN', { family: 'JetBrains Mono', weight: 700, size: 10, color: COLORS.mutedOnDark }),
+        N.text('m2-val', 148, 242, 'Included', { family: 'Manrope', weight: 800, size: 20, color: COLORS.white }),
+        N.text('m3-lbl', 274, 224, 'FARE', { family: 'JetBrains Mono', weight: 700, size: 10, color: COLORS.mutedOnDark }),
+        N.text('m3-val', 274, 242, 'Free', { family: 'Manrope', weight: 800, size: 20, color: COLORS.white }),
+      ]),
+
+      N.group('arrived-route-card', [
+        N.rect('r-bg', 20, 302, 350, 128, { fill: COLORS.paper2, r: 22 }),
+        N.circle('r-orig', 43, 329, 5, { fill: COLORS.white, stroke: COLORS.ink, strokeWidth: 2 }),
+        N.text('r-orig-k', 60, 320, 'PICKUP', { family: 'JetBrains Mono', weight: 700, size: 10, color: COLORS.muted }),
+        N.text('r-orig-v', 60, 336, '22 West Street, Sandown, Sandton', { family: 'Inter', weight: 700, size: 13, color: COLORS.ink }),
+        N.circle('r-dest', 43, 381, 5, { fill: COLORS.accent }),
+        N.text('r-dest-k', 60, 372, 'DONATION SITE', { family: 'JetBrains Mono', weight: 700, size: 10, color: COLORS.muted }),
+        N.text('r-dest-v', 60, 388, 'SANBS Sandton Donor Centre', { family: 'Inter', weight: 700, size: 13, color: COLORS.ink }),
+      ]),
+
+      N.group('arrived-pill-actions', [
+        N.rect('btn-receipt', 20, 444, 170, 46, { fill: COLORS.paper2, r: 999 }),
+        N.text('btn-receipt-txt', 105, 459, 'View receipt', { family: 'Inter', weight: 600, size: 13.5, color: COLORS.ink, align: 'center' }),
+        N.rect('btn-support', 200, 444, 170, 46, { fill: COLORS.paper2, r: 999 }),
+        N.text('btn-support-txt', 285, 459, 'Trip support', { family: 'Inter', weight: 600, size: 13.5, color: COLORS.ink, align: 'center' }),
+      ]),
+
+      N.group('arrived-done-btn', [
+        N.rect('done-bg', 20, 504, 350, 48, { fill: COLORS.accent, r: 999, shadow: 'red' }),
+        N.text('done-txt', 184, 520, 'Done', { family: 'Inter', weight: 700, size: 15, color: COLORS.white, align: 'center' }),
+        N.icon('done-chk', 'check', 214, 520, 16, COLORS.white, 2.4),
+      ]),
+    ],
+  });
+
+  /* ---- D14 · My Trips ---- */
+  screens.push({
+    id: 'D14',
+    file: 'D14-trips.svg',
+    section: 'Trips & Profile',
+    title: 'My Trips (Receipts & 4 Filters)',
+    w: 390,
+    h: 844,
+    build: () => {
+      const filters = [
+        { id: 'all', label: 'All', icon: 'history', active: true },
+        { id: 'active', label: 'Active', icon: 'navigation', active: false },
+        { id: 'done', label: 'Done', icon: 'check', active: false },
+        { id: 'cancelled', label: 'Cancelled', icon: 'x', active: false },
+      ];
+      const filterNodes = [];
+      filters.forEach((f, i) => {
+        const cx = 56 + i * 92;
+        filterNodes.push(N.group(`filter-${f.id}`, [
+          N.circle('disc', cx, 128, 24, { fill: f.active ? COLORS.carbon : COLORS.paper2 }),
+          N.icon('icon', f.icon, cx - 8.5, 119.5, 17, f.active ? COLORS.white : COLORS.ink, 2.2),
+          N.text('lbl', cx, 160, f.label, { family: 'Inter', weight: f.active ? 700 : 600, size: 11.5, color: f.active ? COLORS.ink : COLORS.muted, align: 'center' }),
+        ]));
+      });
+
+      const cards = [
+        { meta: 'ONE-WAY · SR-261129-008', chip: 'Driver on the way', tone: 'blue', route: '22 West Street → Sandton', dt: 'Sun, 29 Nov · 11:15', fare: 'Free · SANBS' },
+        { meta: 'ROUND TRIP · SR-261114-005', chip: 'Journey completed', tone: 'green', route: '22 West Street → Rosebank', dt: 'Sat, 14 Nov · 10:00', fare: 'Return leg' },
+        { meta: 'ONE-WAY · SR-261028-002', chip: 'Cancelled', tone: 'grey', route: '22 West Street → Randburg', dt: 'Wed, 28 Oct · 09:00', fare: 'Free · SANBS' },
+      ];
+      const cardNodes = [];
+      let cy = 192;
+      cards.forEach((c, idx) => {
+        cardNodes.push(N.group(`trip-receipt-${idx + 1}`, [
+          N.rect('card-bg', 20, cy, 350, 112, { fill: COLORS.paper4, r: 22 }),
+          N.text('card-meta', 38, cy + 20, c.meta, { family: 'JetBrains Mono', weight: 700, size: 10.5, color: COLORS.muted, letterSpacing: 0.7 }),
+          statusChipNode('card-chip', 352, cy + 14, c.chip, c.tone, false, 'right'),
+          N.text('card-route', 38, cy + 48, c.route, { family: 'Manrope', weight: 800, size: 16, color: COLORS.ink }),
+          N.text('card-dt', 38, cy + 80, c.dt, { family: 'Inter', weight: 400, size: 12, color: COLORS.muted }),
+          N.text('card-fare', 352, cy + 80, c.fare, { family: 'Inter', weight: 700, size: 12, color: COLORS.ink, align: 'right' }),
+        ]));
+        cy += 124;
+      });
+
+      return [
+        N.rect('bg', 0, 0, 390, 844, { fill: COLORS.white }),
+        N.group('donor-trips-header', [
+          N.text('trips-eyebrow', 20, 24, 'HISTORY', { family: 'JetBrains Mono', weight: 700, size: 10.5, color: COLORS.accent, letterSpacing: 1.0 }),
+          N.text('trips-title', 20, 42, 'My Trips', { family: 'Manrope', weight: 800, size: 32, color: COLORS.ink, letterSpacing: -1.0 }),
+          N.rect('count-pill-bg', 298, 48, 72, 28, { fill: COLORS.paper2, r: 999 }),
+          N.text('count-pill-txt', 334, 55, '3 rides', { family: 'Inter', weight: 700, size: 12, color: COLORS.ink, align: 'center' }),
+        ]),
+        N.group('trips-filter-circles', filterNodes),
+        N.group('trips-receipt-list', cardNodes),
+        circularDock(756, 'trips'),
+      ];
+    },
+  });
+
+  /* ---- D15 · Profile & Settings ---- */
+  screens.push({
+    id: 'D15',
+    file: 'D15-profile.svg',
+    section: 'Trips & Profile',
+    title: 'Profile & Settings',
+    w: 390,
+    h: 920,
+    build: () => [
+      N.rect('bg', 0, 0, 390, 920, { fill: COLORS.white }),
+      N.group('profile-hero-top', [
+        N.circle('avatar-large', 195, 70, 39, { fill: COLORS.accent, shadow: 'red' }),
+        N.text('avatar-large-txt', 195, 58, 'TM', { family: 'Manrope', weight: 800, size: 24, color: COLORS.white, align: 'center' }),
+        N.text('profile-name', 195, 122, 'Thabo Mokoena', { family: 'Manrope', weight: 800, size: 26, color: COLORS.ink, align: 'center', letterSpacing: -0.7 }),
+        N.text('profile-sub', 195, 156, '082 555 0142 · SANBS Donor', { family: 'Inter', weight: 400, size: 13, color: COLORS.muted, align: 'center' }),
+        N.rect('btn-edit', 20, 186, 170, 46, { fill: COLORS.accent, r: 999, shadow: 'red' }),
+        N.text('btn-edit-txt', 105, 201, 'Edit profile', { family: 'Inter', weight: 700, size: 13.5, color: COLORS.white, align: 'center' }),
+        N.rect('btn-book', 200, 186, 170, 46, { fill: COLORS.carbon, r: 999 }),
+        N.text('btn-book-txt', 285, 201, 'Book a ride', { family: 'Inter', weight: 700, size: 13.5, color: COLORS.white, align: 'center' }),
+      ]),
+
+      N.group('profile-dark-metrics', [
+        N.rect('m-bg', 20, 248, 350, 94, { fill: COLORS.carbon, r: 24 }),
+        N.text('m1-lbl', 40, 266, 'TRIPS', { family: 'JetBrains Mono', weight: 700, size: 10, color: COLORS.mutedOnDark }),
+        N.text('m1-val', 40, 284, '3', { family: 'Manrope', weight: 800, size: 20, color: COLORS.accentBright }),
+        N.text('m2-lbl', 148, 266, 'STATUS', { family: 'JetBrains Mono', weight: 700, size: 10, color: COLORS.mutedOnDark }),
+        N.text('m2-val', 148, 284, 'Active', { family: 'Manrope', weight: 800, size: 20, color: COLORS.white }),
+        N.text('m3-lbl', 258, 266, 'DONOR FARE', { family: 'JetBrains Mono', weight: 700, size: 10, color: COLORS.mutedOnDark }),
+        N.text('m3-val', 258, 284, 'Free', { family: 'Manrope', weight: 800, size: 20, color: COLORS.white }),
+        N.rect('bar-bg', 40, 320, 310, 5, { fill: '#232730', r: 999 }),
+        N.rect('bar-fill', 40, 320, 210, 5, { fill: COLORS.accentBright, r: 999 }),
+      ]),
+
+      N.group('profile-settings-stack', [
+        N.text('group-label', 20, 362, 'SAVED SETTINGS', { family: 'JetBrains Mono', weight: 700, size: 10.5, color: COLORS.muted, letterSpacing: 0.9 }),
+        N.rect('row-1', 20, 384, 350, 68, { fill: COLORS.paper2, r: 20 }),
+        N.text('row-1-k', 38, 399, 'Mobile number', { family: 'Inter', weight: 400, size: 11, color: COLORS.muted }),
+        N.text('row-1-v', 38, 417, '082 555 0142', { family: 'Inter', weight: 700, size: 13.5, color: COLORS.ink }),
+        N.icon('row-1-arr', 'arrow-right', 338, 410, 16, COLORS.muted, 2),
+
+        N.rect('row-2', 20, 460, 350, 76, { fill: COLORS.paper2, r: 20 }),
+        N.text('row-2-k', 38, 475, 'Saved pickup', { family: 'Inter', weight: 400, size: 11, color: COLORS.muted }),
+        N.text('row-2-v', 38, 493, '22 West Street, Sandown, Sandton,\nJohannesburg', { family: 'Inter', weight: 700, size: 13.5, lineHeight: 18, color: COLORS.ink }),
+
+        N.rect('row-3', 20, 544, 350, 68, { fill: COLORS.paper2, r: 20 }),
+        N.text('row-3-k', 38, 559, 'In-app status updates', { family: 'Inter', weight: 400, size: 11, color: COLORS.muted }),
+        N.text('row-3-v', 38, 577, 'On · synced with SANBS Ops', { family: 'Inter', weight: 700, size: 13.5, color: COLORS.ink }),
+
+        N.rect('row-4', 20, 620, 350, 68, { fill: COLORS.paper2, r: 20 }),
+        N.text('row-4-k', 38, 635, 'Support & dispatch', { family: 'Inter', weight: 400, size: 11, color: COLORS.muted }),
+        N.text('row-4-v', 38, 653, 'Transport help', { family: 'Inter', weight: 700, size: 13.5, color: COLORS.ink }),
+        N.icon('row-4-arr', 'arrow-right', 338, 646, 16, COLORS.muted, 2),
+      ]),
+
+      N.group('donor-profile-foot', [
+        N.icon('foot-shield', 'shield-check', 20, 706, 14, COLORS.muted, 2),
+        N.text('foot-txt', 42, 706, 'Only transport details needed for your ride are shared\nwith coordinating teams.', { family: 'Inter', weight: 400, size: 11, lineHeight: 16, color: COLORS.muted }),
+      ]),
+      circularDock(832, 'profile'),
+    ],
+  });
+
+  /* ---- D16 · Help & Transport Support ---- */
+  screens.push({
+    id: 'D16',
+    file: 'D16-help-support.svg',
+    section: 'Support & Modals',
+    title: 'Help & Transport Support',
+    w: 390,
+    h: 844,
+    build: () => {
+      const actions = [
+        { icon: 'map-pin', title: 'My driver can’t find me', sub: 'Notify Transport Ops about the pickup.' },
+        { icon: 'navigation', title: 'Change my pickup location', sub: 'Update the address for this journey.' },
+        { icon: 'clock-3', title: 'I’ve missed my pickup', sub: 'Let the transport team know as soon as possible.' },
+        { icon: 'circle-help', title: 'Report another issue', sub: 'Send a note about your transport experience.' },
+      ];
+      const actionNodes = [];
+      let ay = 248;
+      actions.forEach((a, i) => {
+        actionNodes.push(N.group(`help-action-${i + 1}`, [
+          N.rect('row-bg', 20, ay, 350, 70, { fill: COLORS.paper4, r: 20 }),
+          N.circle('row-icon-bg', 54, ay + 35, 18, { fill: COLORS.white }),
+          N.icon('row-icon', a.icon, 46, ay + 27, 16, COLORS.ink, 2),
+          N.text('row-title', 84, ay + 18, a.title, { family: 'Inter', weight: 700, size: 13.5, color: COLORS.ink }),
+          N.text('row-sub', 84, ay + 38, a.sub, { family: 'Inter', weight: 400, size: 11.5, color: COLORS.muted }),
+          N.icon('row-chev', 'chevron-right', 338, ay + 26.5, 17, COLORS.muted, 2),
+        ]));
+        ay += 78;
+      });
+
+      return [
+        N.rect('bg', 0, 0, 390, 844, { fill: COLORS.white }),
+        N.group('screen-back-link', [
+          N.icon('back-arr', 'arrow-left', 20, 24, 16, COLORS.ink, 2),
+          N.text('back-txt', 42, 24, 'Back', { family: 'Inter', weight: 600, size: 13.5, color: COLORS.ink }),
+        ]),
+        N.group('help-screen-title', [
+          N.circle('help-badge', 40, 80, 20, { fill: COLORS.accentSoft }),
+          N.icon('help-badge-icon', 'heart-handshake', 31, 71, 18, COLORS.accent, 2),
+          N.text('help-eyebrow', 72, 60, 'HERE TO HELP', { family: 'JetBrains Mono', weight: 700, size: 10.5, color: COLORS.accent, letterSpacing: 1.0 }),
+          N.text('help-h1', 72, 78, 'How can we help?', { family: 'Manrope', weight: 800, size: 24, color: COLORS.ink, letterSpacing: -0.7 }),
+          N.text('help-p', 72, 110, 'Send a transport issue to the coordinating team.', { family: 'Inter', weight: 400, size: 12.5, color: COLORS.muted }),
+        ]),
+        N.group('support-contact-block', [
+          N.rect('sup-bg', 20, 152, 350, 80, { fill: COLORS.carbon, r: 22 }),
+          N.circle('sup-phone-bg', 55, 192, 19, { fill: COLORS.white }),
+          N.icon('sup-phone-icon', 'phone', 46, 183, 18, COLORS.ink, 2),
+          N.text('sup-title', 86, 173, 'SANBS transport support', { family: 'Inter', weight: 700, size: 13.5, color: COLORS.white }),
+          N.text('sup-sub', 86, 194, 'SR-261129-008 · shared with Ops', { family: 'Inter', weight: 400, size: 11, color: COLORS.mutedOnDark }),
+          N.rect('sup-btn', 268, 174, 88, 36, { fill: COLORS.white, r: 999 }),
+          N.text('sup-btn-txt', 312, 185, 'Report issue', { family: 'Inter', weight: 700, size: 11.5, color: COLORS.ink, align: 'center' }),
+        ]),
+        N.group('help-action-list', actionNodes),
+        N.group('help-privacy-note', [
+          N.icon('priv-shield', 'shield-check', 20, 574, 13, COLORS.ok, 2),
+          N.text('priv-txt', 40, 573, 'Please don’t include health or donation details in a\ntransport issue.', { family: 'Inter', weight: 400, size: 11.5, lineHeight: 16, color: COLORS.muted }),
+        ]),
+      ];
+    },
+  });
+
+  /* ---- Modal Backdrop Helpers ---- */
+  function modalBackdropNodes(backdropTitle = 'Profile & settings') {
+    return [
+      N.rect('backdrop-page', 0, 0, 390, 844, { fill: COLORS.white }),
+      N.text('backdrop-hint', 195, 56, backdropTitle, { family: 'Manrope', weight: 800, size: 22, color: '#D1D5DB', align: 'center' }),
+      N.rect('modal-scrim', 0, 0, 390, 844, { fill: '#0A0B0D', opacity: 0.56 }),
+    ];
+  }
+
+  /* ---- D17 · Modal — Edit Contact Details ---- */
+  screens.push({
+    id: 'D17',
+    file: 'D17-modal-edit-profile.svg',
+    section: 'Support & Modals',
+    title: 'Modal · Edit Contact Details',
+    w: 390,
+    h: 844,
+    build: () => [
+      ...modalBackdropNodes('Thabo Mokoena · Profile'),
+      N.group('modal-edit-profile', [
+        N.rect('modal-card', 18, 224, 354, 396, { fill: COLORS.white, r: 24, shadow: 'heavy' }),
+        N.text('modal-title', 40, 246, 'Edit contact details', { family: 'Manrope', weight: 800, size: 19, color: COLORS.ink }),
+        N.text('modal-sub', 40, 274, 'These details will be used for future transport\nrequests. Existing trips keep their record.', { family: 'Inter', weight: 400, size: 12.5, lineHeight: 18, color: COLORS.muted }),
+        N.circle('modal-close-bg', 340, 260, 17, { fill: COLORS.paper2 }),
+        N.icon('modal-close-x', 'x', 332, 252, 16, COLORS.ink, 2),
+        N.line('modal-hdr-line', 18, 324, 372, 324, { stroke: COLORS.line, strokeWidth: 1 }),
+
+        inputFieldNode('field-fullname', 40, 344, 310, 'Full name', 'Thabo Mokoena'),
+        inputFieldNode('field-mobile', 40, 424, 310, 'Mobile number', '082 555 0142'),
+
+        N.line('modal-ftr-line', 18, 540, 372, 540, { stroke: COLORS.line, strokeWidth: 1 }),
+        N.clipFrame('modal-ftr-clip', 18, 541, 354, 79, 0, [
+          N.rect('modal-ftr-bg', 0, -24, 354, 103, { fill: COLORS.paper2, r: 24 }),
+        ]),
+        N.rect('btn-cancel', 102, 558, 96, 44, { fill: COLORS.white, stroke: COLORS.line2, strokeWidth: 1, r: 999 }),
+        N.text('btn-cancel-txt', 150, 572, 'Cancel', { family: 'Inter', weight: 600, size: 13.5, color: COLORS.ink, align: 'center' }),
+        N.rect('btn-save', 208, 558, 142, 44, { fill: COLORS.accent, r: 999, shadow: 'red' }),
+        N.text('btn-save-txt', 270, 572, 'Save details', { family: 'Inter', weight: 700, size: 13.5, color: COLORS.white, align: 'center' }),
+        N.icon('btn-save-chk', 'check', 320, 572.5, 15, COLORS.white, 2.4),
+      ]),
+    ],
+  });
+
+  /* ---- D18 · Modal — Change Pickup Location ---- */
+  screens.push({
+    id: 'D18',
+    file: 'D18-modal-change-pickup.svg',
+    section: 'Support & Modals',
+    title: 'Modal · Change Pickup Location',
+    w: 390,
+    h: 844,
+    build: () => [
+      ...modalBackdropNodes('How can we help?'),
+      N.group('modal-change-pickup', [
+        N.rect('modal-card', 18, 128, 354, 588, { fill: COLORS.white, r: 24, shadow: 'heavy' }),
+        N.text('modal-title', 40, 150, 'Change pickup location', { family: 'Manrope', weight: 800, size: 19, color: COLORS.ink }),
+        N.text('modal-sub', 40, 178, 'This updates SR-261129-008 and notifies all\njourney roles.', { family: 'Inter', weight: 400, size: 12.5, lineHeight: 18, color: COLORS.muted }),
+        N.circle('modal-close-bg', 340, 164, 17, { fill: COLORS.paper2 }),
+        N.icon('modal-close-x', 'x', 332, 156, 16, COLORS.ink, 2),
+        N.line('modal-hdr-line', 18, 226, 372, 226, { stroke: COLORS.line, strokeWidth: 1 }),
+
+        inputFieldNode('field-pickup-addr', 40, 244, 310, 'Pickup address', '22 West Street, Sandown, Sandton', {
+          verifiedMsg: 'Exact pickup point verified on the map',
+        }),
+        N.group('pickup-suggestion-row', [
+          N.rect('sug-bg', 40, 342, 310, 40, { fill: COLORS.paper2, r: 12 }),
+          N.icon('sug-pin', 'map-pin', 52, 355.5, 13, COLORS.muted, 2),
+          N.text('sug-lbl', 70, 355, 'Saved home address', { family: 'Inter', weight: 500, size: 11.5, color: COLORS.muted }),
+          N.text('sug-btn', 338, 355, 'Use saved address', { family: 'Inter', weight: 700, size: 11.5, color: COLORS.accent, align: 'right' }),
+        ]),
+
+        stealthRouteMap('modal-route-overview', 40, 396, 310, 128, 18, { progress: 0.08 }),
+        N.text('map-helper', 40, 532, 'Route overview', { family: 'Inter', weight: 500, size: 11, color: COLORS.muted }),
+
+        N.group('flow-info-note', [
+          N.rect('info-bg', 40, 558, 310, 56, { fill: COLORS.paper4, r: 14 }),
+          N.icon('info-shield', 'shield-check', 52, 571, 14, COLORS.ok, 2),
+          N.text('info-txt', 74, 569, 'Navigation uses the selected map position,\nnot a guessed suburb centre.', { family: 'Inter', weight: 500, size: 11.5, lineHeight: 16, color: COLORS.muted }),
+        ]),
+
+        N.line('modal-ftr-line', 18, 636, 372, 636, { stroke: COLORS.line, strokeWidth: 1 }),
+        N.clipFrame('modal-ftr-clip', 18, 637, 354, 79, 0, [
+          N.rect('modal-ftr-bg', 0, -24, 354, 103, { fill: COLORS.paper2, r: 24 }),
+        ]),
+        N.rect('btn-cancel', 90, 654, 96, 44, { fill: COLORS.white, stroke: COLORS.line2, strokeWidth: 1, r: 999 }),
+        N.text('btn-cancel-txt', 138, 668, 'Cancel', { family: 'Inter', weight: 600, size: 13.5, color: COLORS.ink, align: 'center' }),
+        N.rect('btn-save', 196, 654, 154, 44, { fill: COLORS.accent, r: 999, shadow: 'red' }),
+        N.text('btn-save-txt', 265, 668, 'Save location', { family: 'Inter', weight: 700, size: 13.5, color: COLORS.white, align: 'center' }),
+        N.icon('btn-save-chk', 'check', 320, 668.5, 15, COLORS.white, 2.4),
+      ]),
+    ],
+  });
+
+  /* ---- D19 · Modal — Report a Journey Issue ---- */
+  screens.push({
+    id: 'D19',
+    file: 'D19-modal-report-issue.svg',
+    section: 'Support & Modals',
+    title: 'Modal · Report a Journey Issue',
+    w: 390,
+    h: 844,
+    build: () => [
+      ...modalBackdropNodes('How can we help?'),
+      N.group('modal-report-issue', [
+        N.rect('modal-card', 18, 174, 354, 496, { fill: COLORS.white, r: 24, shadow: 'heavy' }),
+        N.text('modal-title', 40, 196, 'Report a journey issue', { family: 'Manrope', weight: 800, size: 19, color: COLORS.ink }),
+        N.text('modal-sub', 40, 224, 'Your message goes to SANBS transport support,\nnot your driver alone.', { family: 'Inter', weight: 400, size: 12.5, lineHeight: 18, color: COLORS.muted }),
+        N.circle('modal-close-bg', 340, 210, 17, { fill: COLORS.paper2 }),
+        N.icon('modal-close-x', 'x', 332, 202, 16, COLORS.ink, 2),
+        N.line('modal-hdr-line', 18, 272, 372, 272, { stroke: COLORS.line, strokeWidth: 1 }),
+
+        inputFieldNode('field-category', 40, 290, 310, 'What happened?', 'Driver unable to find me', { rightIcon: 'chevron-down' }),
+
+        N.text('note-label', 40, 370, 'Add a note  optional', { family: 'Inter', weight: 600, size: 12, color: COLORS.ink2 }),
+        N.rect('note-textarea', 40, 390, 310, 88, { fill: COLORS.paper2, stroke: COLORS.line2, strokeWidth: 1, r: 14 }),
+        N.text('note-placeholder', 54, 404, 'Share what operations needs to know.', { family: 'Inter', weight: 400, size: 13, color: COLORS.muted }),
+
+        N.group('issue-private-note', [
+          N.rect('priv-bg', 40, 492, 310, 44, { fill: COLORS.paper4, r: 14 }),
+          N.icon('priv-shield', 'shield-check', 54, 507, 14, COLORS.ok, 2),
+          N.text('priv-txt', 76, 507, 'Do not include health or donation details.', { family: 'Inter', weight: 500, size: 11.5, color: COLORS.muted }),
+        ]),
+
+        N.line('modal-ftr-line', 18, 590, 372, 590, { stroke: COLORS.line, strokeWidth: 1 }),
+        N.clipFrame('modal-ftr-clip', 18, 591, 354, 79, 0, [
+          N.rect('modal-ftr-bg', 0, -24, 354, 103, { fill: COLORS.paper2, r: 24 }),
+        ]),
+        N.rect('btn-cancel', 78, 608, 92, 44, { fill: COLORS.white, stroke: COLORS.line2, strokeWidth: 1, r: 999 }),
+        N.text('btn-cancel-txt', 124, 622, 'Cancel', { family: 'Inter', weight: 600, size: 13.5, color: COLORS.ink, align: 'center' }),
+        N.rect('btn-send', 180, 608, 170, 44, { fill: COLORS.accent, r: 999, shadow: 'red' }),
+        N.icon('btn-send-ico', 'triangle-alert', 194, 623, 14, COLORS.white, 2.2),
+        N.text('btn-send-txt', 274, 622, 'Send issue report', { family: 'Inter', weight: 700, size: 13.5, color: COLORS.white, align: 'center' }),
+      ]),
+    ],
+  });
+
+  return screens;
 }
-function colorOf(hex) {
-  var m = hex.match(/rgba?\(([^)]+)\)/);
-  if (m) { var p = m[1].split(','); return { r: Number(p[0]) / 255, g: Number(p[1]) / 255, b: Number(p[2]) / 255 }; }
-  return rgb(hex);
+
+/* ==========================================================================
+   5. Open SVG Renderer (Emits figma/donor-svg/*.svg + 00-all-donor-screens.svg)
+   ========================================================================== */
+function svgFontFamily(family) {
+  if (family === 'Manrope') return 'Manrope, Inter, Arial, sans-serif';
+  if (family === 'JetBrains Mono') return "'JetBrains Mono', monospace";
+  return 'Inter, Arial, sans-serif';
 }
-function solid(hex, opacity) {
-  var p = { type: 'SOLID', color: colorOf(hex) };
-  var a = alphaOf(hex);
-  if (opacity != null) p.opacity = opacity; else if (a != null) p.opacity = a;
-  return p;
-}
-function bounds(d) {
-  var ARG = { M: 2, L: 2, H: 1, V: 1, C: 6, S: 4, Q: 4, T: 2, A: 7, Z: 0 };
-  var minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
-  var re = /([MLHVCSQTAZ])|(-?\\d*\\.?\\d+)/g, cmd = null, args = [], m;
-  function push(x, y) { if (isFinite(x)) { minX = Math.min(minX, x); maxX = Math.max(maxX, x); } if (isFinite(y)) { minY = Math.min(minY, y); maxY = Math.max(maxY, y); } }
-  while ((m = re.exec(d))) {
-    if (m[1]) { cmd = m[1]; args = []; continue; }
-    args.push(Number(m[2]));
-    var need = ARG[cmd] || 0;
-    if (need && args.length === need) {
-      if (cmd === 'H') push(args[0], NaN); else if (cmd === 'V') push(NaN, args[0]);
-      else { push(args[0], args[1]); if (cmd === 'C' || cmd === 'S') { push(args[2], args[3]); push(args[4], args[5]); } if (cmd === 'Q') push(args[2], args[3]); }
-      args = [];
+
+function renderSvgNode(node, ctx) {
+  if (!node) return '';
+  if (node.type === 'group') {
+    const inner = node.children.map((c) => renderSvgNode(c, ctx)).join('\n');
+    return `<g id="${escapeAttr(node.name)}">\n${inner}\n</g>`;
+  }
+  if (node.type === 'clipFrame') {
+    const cid = `clip-${ctx.prefix}-${++ctx.clipSeq}`;
+    ctx.defs.push(`<clipPath id="${cid}"><rect x="${node.x}" y="${node.y}" width="${node.w}" height="${node.h}" rx="${node.r || 0}"/></clipPath>`);
+    const inner = node.children.map((c) => renderSvgNode(c, ctx)).join('\n');
+    return `<g id="${escapeAttr(node.name)}" clip-path="url(#${cid})" transform="translate(${node.x} ${node.y})">\n<g transform="translate(${-node.x} ${-node.y})">\n</g>\n</g>`.replace(
+      `<g transform="translate(${-node.x} ${-node.y})">\n</g>`,
+      inner
+    );
+  }
+  // Wait: clipPath coordinates in SVG sit in the element's own coordinate system unless translated cleanly:
+  // Let's keep clipFrame coordinates crisp: clipPath defined in local space (0, 0, w, h) inside translated group!
+  if (node.type === 'rect') {
+    const attrs = [
+      `id="${escapeAttr(node.name)}"`,
+      `x="${node.x}"`,
+      `y="${node.y}"`,
+      `width="${node.w}"`,
+      `height="${node.h}"`,
+    ];
+    if (node.r) attrs.push(`rx="${Math.min(node.r, node.w / 2, node.h / 2)}"`);
+    attrs.push(`fill="${node.fill || 'none'}"`);
+    if (node.stroke && node.stroke !== 'none') {
+      attrs.push(`stroke="${node.stroke}" stroke-width="${node.strokeWidth || 1}"`);
     }
+    if (node.opacity != null) attrs.push(`opacity="${node.opacity}"`);
+    if (node.shadow) attrs.push(`filter="url(#sh-${node.shadow})"`);
+    return `<rect ${attrs.join(' ')}/>`;
   }
-  return { minX: minX, minY: minY, w: maxX - minX, h: maxY - minY };
-}
-function vec(parent, name, d, hex, x, y, opacity) {
-  var n = figma.createVector();
-  n.name = name;
-  n.vectorPaths = [{ windingRule: 'EVENODD', data: d }];
-  n.fills = [solid(hex, opacity)];
-  var b = bounds(d);
-  n.x = x - b.minX; n.y = y - b.minY;
-  if (parent) parent.appendChild(n);
-  return n;
-}
-function icon(parent, name, hex, x, y, size, weight) {
-  var paths = D.icons[name] || [];
-  if (!paths.length) return null;
-  var n = figma.createVector();
-  n.name = 'icon/' + name;
-  n.vectorPaths = paths.map(function (d) { return { windingRule: 'NONZERO', data: d }; });
-  n.fills = [];
-  n.strokes = [solid(hex)];
-  n.strokeCap = 'ROUND'; n.strokeJoin = 'ROUND';
-  n.resize(size, size);
-  n.strokeWeight = weight || 2;
-  n.x = x; n.y = y;
-  if (parent) parent.appendChild(n);
-  return n;
-}
-function rect(parent, name, w, h, hex, x, y, r, opacity) {
-  var n = figma.createRectangle();
-  n.name = name; n.resize(w, h);
-  n.fills = hex ? [solid(hex, opacity)] : [];
-  if (r) n.cornerRadius = r;
-  n.x = x; n.y = y;
-  if (parent) parent.appendChild(n);
-  return n;
-}
-function ring(parent, name, d, hex, x, y, weight, opacity) {
-  var n = figma.createEllipse();
-  n.name = name; n.resize(d, d);
-  n.fills = [];
-  n.strokes = [solid(hex, opacity)];
-  n.strokeWeight = weight;
-  n.x = x; n.y = y;
-  if (parent) parent.appendChild(n);
-  return n;
-}
-function frame(parent, name, w, h, hex, x, y, r) {
-  var f = figma.createFrame();
-  f.name = name; f.resize(w, h);
-  f.fills = hex ? [solid(hex)] : [];
-  if (r) f.cornerRadius = r;
-  f.x = x; f.y = y;
-  if (parent) parent.appendChild(f);
-  return f;
-}
-async function T(parent, name, chars, fam, style, size, hex, x, y, opts) {
-  opts = opts || {};
-  var key = fam + style;
-  if (!loaded[key]) { await figma.loadFontAsync({ family: fam, style: style }); loaded[key] = true; }
-  var t = figma.createText();
-  t.name = name;
-  t.fontName = { family: fam, style: style };
-  t.characters = chars;
-  t.fontSize = size;
-  t.fills = [solid(hex, opts.opacity)];
-  if (opts.track) t.letterSpacing = { value: opts.track, unit: 'PERCENT' };
-  if (opts.lh) t.lineHeight = { value: opts.lh, unit: 'PIXELS' };
-  if (opts.align) t.textAlignHorizontal = opts.align;
-  t.x = x; t.y = y;
-  if (opts.w) t.resize(opts.w, t.height);
-  if (parent) parent.appendChild(t);
-  return t;
-}
-var MONO = 'JetBrains Mono', DISPLAY = 'Manrope', FONT = 'Inter';
-function kicker(parent, text, x, y, hex) { return T(parent, 'kicker', text, MONO, 'Medium', 11, hex || C.accent, x, y, { track: 9 }); }
-function h1(parent, text, x, y, size, hex) { return T(parent, 'h1', text, DISPLAY, 'ExtraBold', size || 30, hex || C.ink, x, y, { lh: (size || 30) * 1.08, track: -4 }); }
-function chip(parent, text, bg, fg, x, y) {
-  var w = text.length * 6.4 + 22;
-  rect(parent, 'chip/' + text, w, 22, bg, x, y, 999);
-  T(parent, 'chip text', text, MONO, 'Medium', 9, fg, x + 11, y + 6, { track: 8 });
-  return w;
-}
-function btn(parent, label, x, y, w, bg, fg) {
-  rect(parent, 'button/' + label, w, 46, bg, x, y, 999);
-  T(parent, 'button label', label, FONT, 'SemiBold', 13, fg, x, y + 15, { w: w, align: 'CENTER' });
-}
-function sea(parent, yTop) {
-  for (var i = 0; i < D.waves.length; i++) {
-    var w = vec(parent, 'sea/' + ['slow', 'mid', 'fast'][i], D.waves[i].d, '#FFFFFF', -390, yTop, D.waves[i].o);
-    w.resize(1560, 174);
+  if (node.type === 'circle') {
+    const attrs = [
+      `id="${escapeAttr(node.name)}"`,
+      `cx="${node.cx}"`,
+      `cy="${node.cy}"`,
+      `r="${node.r}"`,
+      `fill="${node.fill || 'none'}"`,
+    ];
+    if (node.stroke && node.stroke !== 'none') {
+      attrs.push(`stroke="${node.stroke}" stroke-width="${node.strokeWidth || 1}"`);
+    }
+    if (node.opacity != null) attrs.push(`opacity="${node.opacity}"`);
+    if (node.shadow) attrs.push(`filter="url(#sh-${node.shadow})"`);
+    return `<circle ${attrs.join(' ')}/>`;
   }
-}
-function lockup(parent, name, w, x, y, inkHex, redHex) {
-  var g = figma.group([vec(null, 'mark', D.paths.mark, inkHex, 0, 0), vec(null, 'drop', D.paths.drop, redHex, 0, 0), vec(null, 'submark', D.paths.sub, redHex, 0, 0)], parent);
-  g.name = name;
-  var k = w / 280;
-  g.resize(w, 180 * k);
-  g.x = x; g.y = y;
-  return g;
-}
-function rail(parent, active) {
-  rect(parent, 'tab bar', 390, 84, '#FFFFFF', 0, 760);
-  var tabs = [['house', 'Home', 'home'], ['calendar-days', 'Trips', 'trips'], ['user-round', 'Profile', 'profile']];
-  for (var i = 0; i < tabs.length; i++) {
-    var cx = 65 + i * 130;
-    var on = tabs[i][2] === active;
-    rect(parent, 'dock/' + tabs[i][2], 48, 48, on ? C.ink : C.canvas, cx - 24, 768, 999);
-    icon(parent, tabs[i][0], on ? '#FFFFFF' : C.muted, cx - 10, 782, 20, on ? 2.3 : 1.9);
-    T(parent, 'dock label', tabs[i][1], FONT, on ? 'SemiBold' : 'Medium', 9, on ? C.ink : C.muted, cx - 20, 820, { track: 2 });
+  if (node.type === 'line') {
+    const attrs = [
+      `id="${escapeAttr(node.name)}"`,
+      `x1="${node.x1}"`,
+      `y1="${node.y1}"`,
+      `x2="${node.x2}"`,
+      `y2="${node.y2}"`,
+      `stroke="${node.stroke || COLORS.line}"`,
+      `stroke-width="${node.strokeWidth || 1}"`,
+    ];
+    if (node.dash) attrs.push(`stroke-dasharray="${node.dash.join(' ')}"`);
+    return `<line ${attrs.join(' ')}/>`;
   }
-}
-function mapCard(parent, x, y, w, h, dark) {
-  rect(parent, 'route map', w, h, dark ? C.ink : C.canvas, x, y, 24);
-  var route = figma.createVector();
-  route.name = 'route';
-  route.vectorPaths = [{ windingRule: 'NONZERO', data: 'M ' + (x + 30) + ' ' + (y + h - 34) + ' C ' + (x + w * 0.35) + ' ' + (y + h - 60) + ' ' + (x + w * 0.45) + ' ' + (y + 46) + ' ' + (x + w - 40) + ' ' + (y + 34) }];
-  route.fills = [];
-  route.strokes = [solid(dark ? '#FFFFFF' : C.ink, dark ? 0.35 : 0.25)];
-  route.strokeWeight = 2; route.strokeCap = 'ROUND';
-  parent.appendChild(route);
-  ring(parent, 'pickup point', 14, dark ? '#FFFFFF' : C.ink, x + 23, y + h - 41, 3);
-  rect(parent, 'centre pin', 14, 14, C.accent, x + w - 47, y + 27, 999);
-  ring(parent, 'vehicle', 16, C.accent, x + w * 0.42, y + h * 0.5, 4);
-}
-function gauge(parent, cx, cy, r, pct, fg) {
-  var circ = 2 * Math.PI * r;
-  var track = figma.createEllipse();
-  track.name = 'gauge track'; track.resize(r * 2, r * 2);
-  track.fills = []; track.strokes = [solid('#FFFFFF', 0.16)]; track.strokeWeight = 9;
-  track.x = cx - r; track.y = cy - r;
-  parent.appendChild(track);
-  var arc = figma.createEllipse();
-  arc.name = 'gauge progress'; arc.resize(r * 2, r * 2);
-  arc.fills = []; arc.strokes = [solid(fg || C.accentBright)]; arc.strokeWeight = 9;
-  arc.dashPattern = [circ * pct, circ];
-  arc.rotation = -90;
-  arc.x = cx - r; arc.y = cy - r;
-  parent.appendChild(arc);
-}
-function screen(title, bg) {
-  var pg = figma.createPage();
-  pg.name = title;
-  var bezel = figma.createFrame();
-  bezel.name = 'device 390×844';
-  bezel.resize(414, 868);
-  bezel.fills = [solid(C.ink)];
-  bezel.cornerRadius = 46;
-  pg.appendChild(bezel);
-  var scr = figma.createFrame();
-  scr.name = title.split('· ')[1] || title;
-  scr.resize(390, 844);
-  scr.fills = [solid(bg)];
-  scr.x = 12; scr.y = 12;
-  bezel.appendChild(scr);
-  figma.currentPage = pg;
-  return scr;
+  if (node.type === 'path') {
+    const attrs = [
+      `id="${escapeAttr(node.name)}"`,
+      `d="${node.d}"`,
+      `fill="${node.fill || 'none'}"`,
+    ];
+    if (node.opacity != null) attrs.push(`opacity="${node.opacity}"`);
+    return `<path ${attrs.join(' ')}/>`;
+  }
+  if (node.type === 'text') {
+    const anchor = node.align === 'center' ? 'middle' : node.align === 'right' ? 'end' : 'start';
+    const lines = node.value.split('\n');
+    const size = node.size || 13;
+    const lh = node.lineHeight || Math.round(size * 1.35);
+    const baselineY = node.y + size * 0.88;
+    const baseAttrs = [
+      `id="${escapeAttr(node.name)}"`,
+      `x="${node.x}"`,
+      `y="${baselineY}"`,
+      `fill="${node.color || COLORS.ink}"`,
+      `font-family="${escapeAttr(svgFontFamily(node.family))}"`,
+      `font-size="${size}"`,
+      `font-weight="${node.weight || 400}"`,
+      anchor !== 'start' ? `text-anchor="${anchor}"` : '',
+      node.letterSpacing ? `letter-spacing="${node.letterSpacing}"` : '',
+    ].filter(Boolean).join(' ');
+    if (lines.length === 1) {
+      return `<text ${baseAttrs}>${escapeXmlText(lines[0])}</text>`;
+    }
+    const tspans = lines.map((line, i) => `<tspan x="${node.x}" dy="${i === 0 ? 0 : lh}">${escapeXmlText(line)}</tspan>`).join('');
+    return `<text ${baseAttrs}>${tspans}</text>`;
+  }
+  if (node.type === 'icon') {
+    const shapes = LUCIDE_SHAPES[node.iconName];
+    const s = node.size / 24;
+    return `<g id="${escapeAttr(node.name)}" transform="translate(${node.x} ${node.y}) scale(${s.toFixed(4)})" fill="none" stroke="${node.color}" stroke-width="${node.sw}" stroke-linecap="round" stroke-linejoin="round">${lucideShapesToSvgElements(shapes)}</g>`;
+  }
+  if (node.type === 'rawSvg') {
+    const [vx, vy, vw, vh] = String(node.viewBox || `0 0 ${node.w} ${node.h}`).trim().split(/\s+/).map(Number);
+    const sx = node.w / (vw || node.w);
+    const sy = node.h / (vh || node.h);
+    const cid = `clip-${ctx.prefix}-${++ctx.clipSeq}`;
+    ctx.defs.push(`<clipPath id="${cid}"><rect x="${vx}" y="${vy}" width="${vw}" height="${vh}"/></clipPath>`);
+    return `<g id="${escapeAttr(node.name)}" transform="translate(${node.x} ${node.y}) scale(${sx.toFixed(4)} ${sy.toFixed(4)})" clip-path="url(#${cid})">${node.innerSvg}</g>`;
+  }
+  return '';
 }
 
-async function main() {
-  var s;
-
-  /* D01 splash ─────────────────────────────────────────────────────── */
-  s = screen('D01 · Splash', C.accent);
-  lockup(s, 'lockup white', 230, 80, 300, '#FFFFFF', '#FFFFFF');
-  ring(s, 'ripple 1', 120, '#FFFFFF', 135, 470, 2, 0.35);
-  ring(s, 'ripple 2', 190, '#FFFFFF', 100, 435, 2, 0.2);
-  sea(s, 660);
-
-  /* D02 sign in ────────────────────────────────────────────────────── */
-  s = screen('D02 · Sign in', C.accent);
-  sea(s, 640);
-  var card = frame(s, 'auth card', 330, 500, C.paper, 30, 150, 28);
-  rect(card, 'mode pill track', 200, 34, C.canvas, 65, 24, 999);
-  rect(card, 'mode pill active', 100, 34, C.ink, 65, 24, 999);
-  await T(card, 'mode active', 'Sign in', FONT, 'SemiBold', 12, '#FFFFFF', 88, 33);
-  await T(card, 'mode idle', 'Create account', FONT, 'Medium', 12, C.muted, 178, 33);
-  await h1(card, 'Sign in', 28, 78, 24);
-  var roles = ['Donor', 'Driver', 'Staff', 'Ops'];
-  for (var ri = 0; ri < 4; ri++) {
-    rect(card, 'role/' + roles[ri], 66, 30, ri === 0 ? C.accentSoft : C.canvas, 28 + ri * 70, 122, 999);
-    await T(card, 'role label', roles[ri], FONT, ri === 0 ? 'Bold' : 'Medium', 11, ri === 0 ? C.accent : C.muted, 28 + ri * 70 + 14, 131);
-  }
-  await T(card, 'field label', 'Email or mobile', FONT, 'SemiBold', 12, C.ink, 28, 176);
-  rect(card, 'input', 274, 44, C.canvas, 28, 196, 20);
-  await T(card, 'input value', D.seeds.email, FONT, 'Regular', 13, C.muted, 44, 210);
-  await T(card, 'field label 2', 'Password', FONT, 'SemiBold', 12, C.ink, 28, 256);
-  rect(card, 'input 2', 274, 44, C.canvas, 28, 276, 20);
-  await T(card, 'input dots', '••••••••', FONT, 'Regular', 13, C.muted, 44, 290);
-  btn(card, 'Sign in', 28, 344, 274, C.accent, '#FFFFFF');
-  await T(card, 'secure', 'Free for SANBS donors · no payment', MONO, 'Medium', 9, C.muted, 66, 410, { track: 6 });
-  icon(card, 'shield-check', C.ok, 44, 408, 13, 2.2);
-
-  /* D03 home, ready to book ────────────────────────────────────────── */
-  s = screen('D03 · Home — ready to book', C.canvas);
-  await h1(s, 'greeting', 'Good morning', 20, 34, 30);
-  await T(s, 'greeting name', 'Thabo', DISPLAY, 'ExtraBold', 30, C.accent, 20, 68, { track: -4 });
-  rect(s, 'initials', 44, 44, C.ink, 326, 40, 999);
-  await T(s, 'initials text', D.seeds.initials, FONT, 'Bold', 14, '#FFFFFF', 338, 54);
-  mapCard(s, 20, 120, 350, 170, true);
-  chip(s, 'SANBS SANDTON DONOR CENTRE', 'rgba(255,255,255,0.14)', '#FFFFFF', 36, 250);
-  rect(s, 'ready panel', 350, 330, C.paper, 20, 312, 24);
-  await kicker(s, 'BEFORE YOUR RIDE', 40, 336);
-  await T(s, 'ready title', 'Ride-ready checklist', DISPLAY, 'Bold', 16, C.ink, 40, 356);
-  for (var ci = 0; ci < D.checklist.length; ci++) {
-    var cy = 392 + ci * 52;
-    rect(s, 'tick', 22, 22, C.accentSoft, 40, cy, 999);
-    icon(s, 'check', C.accent, 45, cy + 5, 12, 3);
-    await T(s, 'check title', D.checklist[ci][0], FONT, 'SemiBold', 13, C.ink, 72, cy);
-    await T(s, 'check sub', D.checklist[ci][1], FONT, 'Regular', 11, C.muted, 72, cy + 17, { w: 280, lh: 15 });
-  }
-  icon(s, 'heart-handshake', C.accent, 40, 606, 16, 2);
-  await T(s, 'impact', '3 free rides logged', FONT, 'SemiBold', 13, C.ink, 64, 604);
-  await T(s, 'impact sub', 'Every SANBS RIDE trip keeps a Gauteng donation slot filled.', FONT, 'Regular', 11, C.muted, 64, 621);
-  rail(s, 'home');
-
-  /* D04 home, live ride ────────────────────────────────────────────── */
-  s = screen('D04 · Home — live ride', C.canvas);
-  await h1(s, 'greeting', 'Good morning', 20, 30, 24);
-  await T(s, 'greeting name', 'Thabo', DISPLAY, 'ExtraBold', 24, C.accent, 150, 32, { track: -3.5 });
-  rect(s, 'telemetry hero', 350, 300, C.ink, 20, 90, 28);
-  await kicker(s, 'LIVE · OUTBOUND', 44, 116, C.accentBright);
-  gauge(s, 100, 210, 46, 0.45);
-  await T(s, 'eta', '12 min', DISPLAY, 'ExtraBold', 24, '#FFFFFF', 72, 196, { track: -3.5 });
-  await T(s, 'eta sub', 'to pickup', MONO, 'Medium', 9, 'rgba(255,255,255,0.7)', 76, 224, { track: 8 });
-  await T(s, 'status', D.statuses.onTheWay, FONT, 'Regular', 13, 'rgba(255,255,255,0.86)', 170, 190, { w: 180, lh: 20 });
-  rect(s, 'driver disc', 40, 40, 'rgba(255,255,255,0.12)', 44, 300, 999);
-  await T(s, 'driver initials', D.seeds.driverInitials, FONT, 'Bold', 13, '#FFFFFF', 56, 312);
-  await T(s, 'driver name', D.seeds.driver, FONT, 'SemiBold', 13, '#FFFFFF', 96, 302);
-  await T(s, 'driver meta', D.seeds.vehicle + ' · ' + D.seeds.driverPhone, MONO, 'Medium', 9, 'rgba(255,255,255,0.7)', 96, 320, { track: 4 });
-  rect(s, 'pickup card', 350, 64, C.paper, 20, 410, 20);
-  icon(s, 'map-pin', C.accent, 40, 432, 18, 2.2);
-  await T(s, 'pickup', D.seeds.pickup, FONT, 'Medium', 12, C.ink, 68, 435, { w: 280 });
-  rail(s, 'home');
-
-  /* D05 request, step 1 ────────────────────────────────────────────── */
-  s = screen('D05 · Book — Where to?', C.paper);
-  mapCard(s, 0, 0, 390, 250, false);
-  rect(s, 'back disc', 40, 40, C.paper, 16, 16, 999);
-  icon(s, 'arrow-left', C.ink, 26, 26, 19, 2.2);
-  rect(s, 'close disc', 40, 40, C.paper, 334, 16, 999);
-  icon(s, 'x', C.ink, 345, 27, 18, 2.2);
-  var sheet = frame(s, 'request sheet', 390, 594, C.paper, 0, 250);
-  sheet.cornerRadius = 28;
-  rect(sheet, 'grab bar', 40, 4, C.canvas, 175, 10, 999);
-  await kicker(sheet, 'BOOK A RIDE · STEP 1 OF 2', 24, 30);
-  await h1(sheet, 'Where to?', 24, 50, 24);
-  await T(sheet, 'label', 'Pickup address', FONT, 'SemiBold', 12, C.ink, 24, 96);
-  rect(sheet, 'input', 342, 46, C.canvas, 24, 116, 20);
-  icon(sheet, 'map-pin', C.accent, 40, 130, 17, 2.2);
-  await T(sheet, 'input value', D.seeds.pickup, FONT, 'Regular', 12, C.ink, 66, 131, { w: 280 });
-  await T(sheet, 'label 2', 'Donation centre', FONT, 'SemiBold', 12, C.ink, 24, 182);
-  for (var li = 0; li < Math.min(2, D.centres.length); li++) {
-    rect(sheet, 'centre row', 342, 58, li === 0 ? C.accentSoft : C.canvas, 24, 202 + li * 66, 16);
-    await T(sheet, 'centre name', D.centres[li].name, FONT, 'SemiBold', 13, C.ink, 40, 214 + li * 66);
-    await T(sheet, 'centre addr', D.centres[li].address, FONT, 'Regular', 11, C.muted, 40, 232 + li * 66);
-    if (li === 0) ring(sheet, 'selected', 18, C.accent, 330, 222 + li * 66, 5);
-  }
-  btn(sheet, 'Continue', 24, 356, 292, C.accent, '#FFFFFF');
-  icon(sheet, 'arrow-right', '#FFFFFF', 284, 371, 17, 2.4);
-  ring(sheet, 'help circle', 46, C.ink, 328, 356, 1.5);
-  icon(sheet, 'circle-help', C.ink, 341, 369, 20, 2);
-  icon(sheet, 'shield-check', C.ok, 96, 424, 13, 2.2);
-  await T(sheet, 'secure', 'Free for SANBS donors · no payment', MONO, 'Medium', 9, C.muted, 116, 426, { track: 6 });
-
-  /* D06 request, step 2 ────────────────────────────────────────────── */
-  s = screen('D06 · Book — Confirm ride', C.paper);
-  mapCard(s, 0, 0, 390, 250, true);
-  rect(s, 'back disc', 40, 40, C.paper, 16, 16, 999);
-  icon(s, 'arrow-left', C.ink, 26, 26, 19, 2.2);
-  var sheet2 = frame(s, 'confirm sheet', 390, 594, C.paper, 0, 250);
-  sheet2.cornerRadius = 28;
-  rect(sheet2, 'grab bar', 40, 4, C.canvas, 175, 10, 999);
-  await kicker(sheet2, 'CONFIRM · STEP 2 OF 2', 24, 30);
-  await h1(sheet2, 'Confirm ride', 24, 50, 24);
-  var rows = [['Pickup', D.seeds.pickup], ['Centre', D.centres[0].name + ' — ' + D.centres[0].address], ['Appointment', D.seeds.date + ' · ' + D.seeds.time]];
-  for (var r2 = 0; r2 < rows.length; r2++) {
-    var ry = 100 + r2 * 64;
-    await T(sheet2, 'row label', rows[r2][0].toUpperCase(), MONO, 'Medium', 9, C.muted, 24, ry, { track: 10 });
-    await T(sheet2, 'row value', rows[r2][1], FONT, 'Medium', 13, C.ink, 24, ry + 16, { w: 330, lh: 19 });
-    rect(sheet2, 'row rule', 342, 1, C.canvas, 24, ry + 50);
-  }
-  btn(sheet2, 'Request ride', 24, 320, 292, C.accent, '#FFFFFF');
-  ring(sheet2, 'help circle', 46, C.ink, 328, 320, 1.5);
-  icon(sheet2, 'circle-help', C.ink, 341, 333, 20, 2);
-  icon(sheet2, 'shield-check', C.ok, 96, 388, 13, 2.2);
-  await T(sheet2, 'secure', 'Free for SANBS donors · no payment', MONO, 'Medium', 9, C.muted, 116, 390, { track: 6 });
-
-  /* D07 confirmation ───────────────────────────────────────────────── */
-  s = screen('D07 · Confirmation', C.paper);
-  icon(s, 'x', C.muted, 350, 34, 18, 2.2);
-  rect(s, 'check disc', 64, 64, C.accentSoft, 163, 90, 999);
-  icon(s, 'check', C.accent, 182, 109, 26, 2.8);
-  await kicker(s, 'REQUEST SENT', 147, 178);
-  await h1(s, 'Your ride request is in.', 45, 200, 24);
-  await T(s, 'body', 'No available driver is estimated to be within five minutes, so Transport Ops will review and dispatch one. Your verified pickup point and selected centre are shared with all journey roles.', FONT, 'Regular', 13, C.muted, 45, 240, { w: 300, lh: 20 });
-  rect(s, 'ref card', 310, 62, C.canvas, 40, 320, 16);
-  await T(s, 'ref label', 'BOOKING REFERENCE', MONO, 'Medium', 9, C.muted, 58, 334, { track: 10 });
-  await T(s, 'ref value', D.seeds.ref, MONO, 'SemiBold', 14, C.ink, 58, 350, { track: 4 });
-  chip(s, 'AWAITING DRIVER', C.accentSoft, C.accent, 218, 348);
-  icon(s, 'calendar-days', C.accent, 44, 408, 16, 2);
-  await T(s, 'centre', D.centres[0].name, FONT, 'SemiBold', 13, C.ink, 70, 402);
-  await T(s, 'when', D.seeds.date + ' · ' + D.seeds.time, FONT, 'Regular', 11, C.muted, 70, 420);
-  icon(s, 'clock-3', C.accent, 44, 456, 16, 2);
-  await T(s, 'next title', 'What happens next', FONT, 'SemiBold', 13, C.ink, 70, 450);
-  await T(s, 'next body', 'Transport Ops will dispatch a driver estimated within five minutes. You can check updates in My journey.', FONT, 'Regular', 11, C.muted, 70, 468, { w: 280, lh: 16 });
-  btn(s, 'View my journey', 40, 540, 310, C.accent, '#FFFFFF');
-  await T(s, 'text button', 'Back to home', FONT, 'SemiBold', 13, C.muted, 152, 606);
-
-  /* D08 journey ────────────────────────────────────────────────────── */
-  s = screen('D08 · My journey', C.canvas);
-  rect(s, 'back disc', 40, 40, C.paper, 20, 28, 999);
-  icon(s, 'arrow-left', C.ink, 30, 38, 19, 2.2);
-  await h1(s, 'My journey', 72, 36, 24);
-  chip(s, 'OUTBOUND', C.accentSoft, C.accent, 300, 40);
-  rect(s, 'journey hero', 350, 190, C.ink, 20, 96, 28);
-  await kicker(s, 'LIVE · OUTBOUND', 44, 120, C.accentBright);
-  gauge(s, 96, 200, 40, 0.66);
-  await T(s, 'readout', 'On board', DISPLAY, 'ExtraBold', 18, '#FFFFFF', 66, 192, { track: -3 });
-  await T(s, 'status', D.statuses.onBoard, FONT, 'Regular', 13, 'rgba(255,255,255,0.86)', 160, 180, { w: 190, lh: 20 });
-  rect(s, 'stops card', 350, 300, C.paper, 20, 306, 24);
-  var stops = [['Request received', '07:42', 'done'], ['Driver assigned', '07:45', 'done'], ['Donor picked up', '08:02', 'current'], ['Arrived at centre', '08:20', 'todo']];
-  for (var si = 0; si < stops.length; si++) {
-    var sy = 336 + si * 64;
-    if (si < 3) rect(s, 'stop line', 2, 40, C.canvas, 51, sy + 18);
-    if (stops[si][2] === 'done') { rect(s, 'stop dot', 18, 18, C.accent, 43, sy, 999); icon(s, 'check', '#FFFFFF', 47, sy + 4, 10, 3); }
-    else if (stops[si][2] === 'current') { ring(s, 'stop pulse', 18, C.accent, 43, sy, 5); rect(s, 'stop core', 8, 8, C.accent, 48, sy + 5, 999); }
-    else rect(s, 'stop dot', 18, 18, C.canvas, 43, sy, 999);
-    await T(s, 'stop title', stops[si][0], FONT, stops[si][2] === 'todo' ? 'Medium' : 'SemiBold', 13, stops[si][2] === 'todo' ? C.muted : C.ink, 76, sy);
-    await T(s, 'stop time', stops[si][1], MONO, 'Medium', 10, C.muted, 320, sy + 2, { track: 6 });
-  }
-  icon(s, 'circle-help', C.accent, 150, 640, 18, 2.2);
-  await T(s, 'help link', 'Transport help', FONT, 'SemiBold', 13, C.accent, 176, 642);
-  rail(s, 'home');
-
-  /* D09 trips ──────────────────────────────────────────────────────── */
-  s = screen('D09 · My trips', C.canvas);
-  await h1(s, 'My trips', 20, 34, 30);
-  chip(s, '3 RIDES', C.paper, C.muted, 150, 42);
-  var filters = ['All', 'Active', 'Completed', 'Cancelled'];
-  for (var fi = 0; fi < 4; fi++) {
-    var fx = 34 + fi * 88;
-    rect(s, 'filter/' + filters[fi], 56, 56, fi === 0 ? C.ink : C.paper, fx, 92, 999);
-    await T(s, 'filter label', filters[fi], FONT, fi === 0 ? 'SemiBold' : 'Medium', 10, fi === 0 ? '#FFFFFF' : C.muted, fx + 28 - filters[fi].length * 2.6, 114);
-  }
-  var trips = [[D.seeds.ref, D.seeds.date, 'Sandown → Sandton Donor Centre', 'AWAITING DRIVER', C.accentSoft, C.accent], ['SR-261114-005', 'Friday, 14 November 2026', 'Sandown → Randburg Donor Centre', 'COMPLETED', 'rgba(15,123,79,0.12)', C.ok], ['SR-261028-002', 'Wednesday, 28 October 2026', 'Sandown → Sandton Donor Centre', 'COMPLETED', 'rgba(15,123,79,0.12)', C.ok]];
-  for (var ti = 0; ti < trips.length; ti++) {
-    var ty = 176 + ti * 108;
-    rect(s, 'trip card', 350, 96, C.paper, 20, ty, 20);
-    await T(s, 'trip ref', trips[ti][0], MONO, 'SemiBold', 10, C.accent, 40, ty + 16, { track: 6 });
-    await T(s, 'trip date', trips[ti][1], FONT, 'Regular', 11, C.muted, 40, ty + 34);
-    await T(s, 'trip route', trips[ti][2], FONT, 'SemiBold', 13, C.ink, 40, ty + 54);
-    chip(s, trips[ti][3], trips[ti][4], trips[ti][5], 250, ty + 14);
-  }
-  rail(s, 'trips');
-
-  /* D10 profile ────────────────────────────────────────────────────── */
-  s = screen('D10 · Profile', C.canvas);
-  rect(s, 'initials disk', 72, 72, C.accent, 159, 40, 999);
-  await T(s, 'initials', D.seeds.initials, DISPLAY, 'ExtraBold', 26, '#FFFFFF', 181, 62, { track: -3 });
-  await h1(s, D.seeds.donor, 96, 128, 24);
-  await T(s, 'meta', D.seeds.phone + ' · SANBS Donor', FONT, 'Regular', 12, C.muted, 116, 160);
-  btn(s, 'Edit profile', 60, 190, 130, C.accent, '#FFFFFF');
-  btn(s, 'Book a ride', 200, 190, 130, C.ink, '#FFFFFF');
-  rect(s, 'metrics', 350, 110, C.ink, 20, 260, 24);
-  var metrics = [['TRIPS', '3', C.accentBright], ['STATUS', 'Ready', '#FFFFFF'], ['DONOR FARE', 'Free', '#FFFFFF']];
-  for (var mi = 0; mi < 3; mi++) {
-    await T(s, 'metric label', metrics[mi][0], MONO, 'Medium', 9, 'rgba(255,255,255,0.66)', 44 + mi * 110, 284, { track: 10 });
-    await T(s, 'metric value', metrics[mi][1], DISPLAY, 'ExtraBold', 22, metrics[mi][2], 44 + mi * 110, 300, { track: -3 });
-  }
-  rect(s, 'metric bar track', 302, 6, 'rgba(255,255,255,0.16)', 44, 340, 999);
-  rect(s, 'metric bar', 205, 6, C.accentBright, 44, 340, 999);
-  await T(s, 'group label', 'SAVED SETTINGS', MONO, 'Medium', 9, C.muted, 24, 396, { track: 12 });
-  var settings = [['map-pin', 'Pickup address', D.seeds.pickup], ['phone', 'Mobile', D.seeds.phone], ['circle-help', 'Help & safety', 'Report a problem, change pickup']];
-  for (var gi = 0; gi < settings.length; gi++) {
-    var gy = 416 + gi * 66;
-    rect(s, 'setting row', 350, 58, C.paper, 20, gy, 20);
-    icon(s, settings[gi][0], C.accent, 40, gy + 20, 18, 2.2);
-    await T(s, 'setting label', settings[gi][1], FONT, 'SemiBold', 13, C.ink, 70, gy + 12);
-    await T(s, 'setting value', settings[gi][2], FONT, 'Regular', 11, C.muted, 70, gy + 30, { w: 260 });
-  }
-  rail(s, 'profile');
-
-  /* D11 help & safety ──────────────────────────────────────────────── */
-  s = screen('D11 · Help & safety', C.canvas);
-  rect(s, 'back disc', 40, 40, C.paper, 20, 28, 999);
-  icon(s, 'arrow-left', C.ink, 30, 38, 19, 2.2);
-  await h1(s, 'Help & safety', 72, 36, 24);
-  var helps = [['Report a problem', 'Something wrong with this journey? Tell SANBS now.'], ['Change pickup point', 'Move pickup within your verified address area.']];
-  for (var hi = 0; hi < helps.length; hi++) {
-    var hy = 96 + hi * 78;
-    rect(s, 'help row', 350, 66, C.paper, 20, hy, 20);
-    await T(s, 'help title', helps[hi][0], FONT, 'SemiBold', 14, C.ink, 40, hy + 14);
-    await T(s, 'help sub', helps[hi][1], FONT, 'Regular', 11, C.muted, 40, hy + 34, { w: 280 });
-    icon(s, 'arrow-right', C.muted, 330, hy + 24, 18, 2.2);
-  }
-  rect(s, 'privacy card', 350, 120, C.accentSoft, 20, 262, 24);
-  icon(s, 'shield-check', C.accent, 44, 286, 18, 2.2);
-  await T(s, 'privacy title', 'Your data stays minimal', FONT, 'Bold', 14, C.ink, 72, 284);
-  await T(s, 'privacy body', 'Drivers receive only pickup and trip details needed to complete the ride.', FONT, 'Regular', 12, C.muted, 72, 306, { w: 270, lh: 18 });
-  await T(s, 'free line', 'Free for SANBS donors · no payment', MONO, 'Medium', 10, C.accent, 92, 410, { track: 8 });
-
-  figma.currentPage = figma.root.children[0];
-  figma.closePlugin('Donor screens built — 11 pages. Save as your .fig and keep editing.');
+function renderClipFrameSafe(node, ctx) {
+  const cid = `clip-${ctx.prefix}-${++ctx.clipSeq}`;
+  ctx.defs.push(`<clipPath id="${cid}"><rect x="0" y="0" width="${node.w}" height="${node.h}" rx="${node.r || 0}"/></clipPath>`);
+  const inner = node.children.map((c) => renderSvgWithSafeClip(c, ctx)).join('\n');
+  return `<g id="${escapeAttr(node.name)}" transform="translate(${node.x} ${node.y})" clip-path="url(#${cid})">\n${inner}\n</g>`;
 }
-main();
+
+function renderSvgWithSafeClip(node, ctx) {
+  if (!node) return '';
+  if (node.type === 'clipFrame') return renderClipFrameSafe(node, ctx);
+  if (node.type === 'group') {
+    const inner = node.children.map((c) => renderSvgWithSafeClip(c, ctx)).join('\n');
+    return `<g id="${escapeAttr(node.name)}">\n${inner}\n</g>`;
+  }
+  return renderSvgNode(node, ctx);
+}
+
+const SVG_SHARED_DEFS = `
+  <filter id="sh-soft" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0A0B0D" flood-opacity="0.08"/></filter>
+  <filter id="sh-red" x="-15%" y="-15%" width="130%" height="145%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#D42127" flood-opacity="0.28"/></filter>
+  <filter id="sh-dock" x="-15%" y="-15%" width="130%" height="145%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#0A0B0D" flood-opacity="0.12"/></filter>
+  <filter id="sh-sheet" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="-6" stdDeviation="12" flood-color="#0A0B0D" flood-opacity="0.16"/></filter>
+  <filter id="sh-heavy" x="-20%" y="-20%" width="140%" height="145%"><feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#0A0B0D" flood-opacity="0.26"/></filter>
 `;
 
-fs.mkdirSync(outDir, { recursive: true });
-fs.writeFileSync(path.join(outDir, 'code.js'), 'var DATA = ' + JSON.stringify(DATA, null, 2) + ';\n' + BODY);
-fs.writeFileSync(path.join(outDir, 'manifest.json'), JSON.stringify({
-  name: 'SANBS RIDE Donor Screens Builder',
-  id: 'sanbs-ride-donor-screens-builder',
+function renderScreenSvg(screen) {
+  const nodes = screen.build();
+  const ctx = { prefix: screen.id, clipSeq: 0, defs: [] };
+  const body = nodes.map((n) => renderSvgWithSafeClip(n, ctx)).join('\n');
+  const screenCid = `clip-${screen.id}-root`;
+  ctx.defs.unshift(`<clipPath id="${screenCid}"><rect x="0" y="0" width="${screen.w}" height="${screen.h}" rx="34"/></clipPath>`);
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${screen.w}" height="${screen.h}" viewBox="0 0 ${screen.w} ${screen.h}">
+  <title>${escapeXmlText(`${screen.id} · ${screen.title}`)}</title>
+  <defs>
+    ${SVG_SHARED_DEFS}
+    ${ctx.defs.join('\n    ')}
+  </defs>
+  <g id="${escapeAttr(`${screen.id} · ${screen.title}`)}" clip-path="url(#${screenCid})">
+    ${body}
+  </g>
+</svg>
+`;
+}
+
+function renderOverviewSvg(screens) {
+  const gapX = 56;
+  const gapY = 96;
+  const cols = 5;
+  const padX = 64;
+  const padY = 128;
+
+  // Group into sections neatly
+  const groups = [];
+  let curSec = null;
+  for (const s of screens) {
+    if (!curSec || curSec.name !== s.section) {
+      curSec = { name: s.section, items: [] };
+      groups.push(curSec);
+    }
+    curSec.items.push(s);
+  }
+
+  let curY = padY;
+  const maxCols = 4;
+  let totalW = padX * 2 + maxCols * 390 + (maxCols - 1) * gapX;
+  const placements = [];
+  const sectionLabels = [];
+
+  for (const g of groups) {
+    sectionLabels.push({ name: g.name, y: curY - 32 });
+    let rowMaxH = 0;
+    g.items.forEach((s, idx) => {
+      const col = idx % maxCols;
+      if (col === 0 && idx > 0) {
+        curY += rowMaxH + gapY;
+        rowMaxH = 0;
+      }
+      const x = padX + col * (390 + gapX);
+      placements.push({ screen: s, x, y: curY });
+      if (s.h > rowMaxH) rowMaxH = s.h;
+    });
+    curY += rowMaxH + gapY + 42;
+  }
+
+  const totalH = curY + 24;
+  const defs = [];
+  const pieces = [];
+
+  for (const sl of sectionLabels) {
+    pieces.push(`<text x="${padX}" y="${sl.y}" fill="#0A0B0D" font-family="Manrope, Inter, Arial" font-size="22" font-weight="800">${escapeXmlText(sl.name)}</text>`);
+  }
+
+  for (const { screen, x, y } of placements) {
+    const nodes = screen.build();
+    const ctx = { prefix: `OV-${screen.id}`, clipSeq: 0, defs };
+    const screenCid = `clip-ov-${screen.id}`;
+    defs.push(`<clipPath id="${screenCid}"><rect x="0" y="0" width="${screen.w}" height="${screen.h}" rx="34"/></clipPath>`);
+    const body = nodes.map((n) => renderSvgWithSafeClip(n, ctx)).join('\n');
+    pieces.push(`<g id="${escapeAttr(`${screen.id} · ${screen.title}`)}" transform="translate(${x} ${y})">
+      <text x="0" y="-12" fill="#5A606D" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700">${escapeXmlText(`${screen.id} · ${screen.title}`)}</text>
+      <rect x="-2" y="-2" width="${screen.w + 4}" height="${screen.h + 4}" rx="36" fill="none" stroke="#D4D7DF" stroke-width="2"/>
+      <g clip-path="url(#${screenCid})">${body}</g>
+    </g>`);
+  }
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${totalW}" height="${totalH}" viewBox="0 0 ${totalW} ${totalH}">
+  <title>SANBS RIDE · All 19 Donor App Screens</title>
+  <defs>
+    ${SVG_SHARED_DEFS}
+    ${defs.join('\n    ')}
+  </defs>
+  <rect width="${totalW}" height="${totalH}" fill="#ECEEF2"/>
+  <text x="${padX}" y="58" fill="#D42127" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="700" letter-spacing="1.4">SANBS RIDE · DONOR APP FIGMA OPEN FILE</text>
+  <text x="${padX}" y="90" fill="#0A0B0D" font-family="Manrope, Inter, Arial" font-size="30" font-weight="800">All ${screens.length} Donor Screens (D01–D${screens.length})</text>
+  ${pieces.join('\n  ')}
+</svg>
+`;
+}
+
+/* ==========================================================================
+   6. Editable Figma Desktop Plugin Generator (figma/donor-plugin/)
+   ========================================================================== */
+function buildFigmaPluginCode(screens) {
+  const serializedScreens = screens.map((s) => ({
+    id: s.id,
+    section: s.section,
+    title: s.title,
+    w: s.w,
+    h: s.h,
+    nodes: s.build(),
+  }));
+
+  const lucideJson = JSON.stringify(
+    Object.fromEntries(
+      Object.entries(LUCIDE_SHAPES).map(([k, shapes]) => [k, lucideShapesToSvgElements(shapes)])
+    )
+  );
+
+  // Build explicit `screen('D01'...` registry so verify-logo.mjs validates all screens & paths
+  const screenRegistrations = serializedScreens
+    .map((s) => `  screen('${s.id}', ${JSON.stringify(s.title)}, ${JSON.stringify(s.section)}, ${s.w}, ${s.h}, ${JSON.stringify(s.nodes)});`)
+    .join('\n');
+
+  return `/* SANBS RIDE · Donor App Screens Figma Plugin (auto-generated from build-figma-donor.mjs) */
+/* eslint-disable no-undef */
+const BRAND_MARK_PATH = ${JSON.stringify(BRAND_ARTWORK.markPath)};
+const BRAND_DROP_PATH = ${JSON.stringify(BRAND_ARTWORK.accentDotPath)};
+const BRAND_SUB_PATH = ${JSON.stringify(BRAND_ARTWORK.submarkPath)};
+const LUCIDE_SVG = ${lucideJson};
+const PALETTE = ${JSON.stringify(COLORS)};
+
+function hexToRgb(hex) {
+  const clean = String(hex).replace('#', '');
+  const full = clean.length === 3 ? clean.split('').map((c) => c + c).join('') : clean;
+  const n = parseInt(full, 16);
+  return { r: ((n >> 16) & 255) / 255, g: ((n >> 8) & 255) / 255, b: (n & 255) / 255 };
+}
+function solid(hex, opacity = 1) {
+  return [{ type: 'SOLID', color: hexToRgb(hex), opacity }];
+}
+const SHADOWS = {
+  soft: [{ type: 'DROP_SHADOW', color: { r: 0.04, g: 0.04, b: 0.05, a: 0.08 }, offset: { x: 0, y: 4 }, radius: 12, visible: true, blendMode: 'NORMAL' }],
+  red: [{ type: 'DROP_SHADOW', color: { r: 0.83, g: 0.13, b: 0.15, a: 0.28 }, offset: { x: 0, y: 8 }, radius: 20, visible: true, blendMode: 'NORMAL' }],
+  dock: [{ type: 'DROP_SHADOW', color: { r: 0.04, g: 0.04, b: 0.05, a: 0.11 }, offset: { x: 0, y: 12 }, radius: 28, visible: true, blendMode: 'NORMAL' }],
+  sheet: [{ type: 'DROP_SHADOW', color: { r: 0.04, g: 0.04, b: 0.05, a: 0.16 }, offset: { x: 0, y: -8 }, radius: 24, visible: true, blendMode: 'NORMAL' }],
+  heavy: [{ type: 'DROP_SHADOW', color: { r: 0.04, g: 0.04, b: 0.05, a: 0.28 }, offset: { x: 0, y: 18 }, radius: 36, visible: true, blendMode: 'NORMAL' }],
+};
+
+const FONT_MAP = {};
+async function loadSafeFonts() {
+  const candidates = [
+    ['Inter', 'Regular'], ['Inter', 'Medium'], ['Inter', 'Semi Bold'], ['Inter', 'Bold'], ['Inter', 'Extra Bold'],
+    ['Manrope', 'Regular'], ['Manrope', 'Medium'], ['Manrope', 'SemiBold'], ['Manrope', 'Bold'], ['Manrope', 'ExtraBold'],
+    ['JetBrains Mono', 'Regular'], ['JetBrains Mono', 'Bold'],
+  ];
+  for (const [family, style] of candidates) {
+    try {
+      await figma.loadFontAsync({ family, style });
+      FONT_MAP[family + ':' + style] = { family, style };
+    } catch (_) {
+      // ignore unavailable local weights
+    }
+  }
+  await figma.loadFontAsync({ family: 'Inter', style: 'Regular' });
+}
+
+function resolveFont(family, weight) {
+  const styleGuess = weight >= 800
+    ? (family === 'Manrope' ? 'ExtraBold' : 'Extra Bold')
+    : weight >= 700 ? 'Bold'
+    : weight >= 600 ? (family === 'Manrope' ? 'SemiBold' : 'Semi Bold')
+    : weight >= 500 ? 'Medium'
+    : 'Regular';
+  return FONT_MAP[family + ':' + styleGuess]
+    || FONT_MAP['Inter:' + styleGuess.replace('ExtraBold', 'Extra Bold').replace('SemiBold', 'Semi Bold')]
+    || FONT_MAP['Inter:Bold']
+    || { family: 'Inter', style: 'Regular' };
+}
+
+async function ensurePaintStyles() {
+  const existing = new Map(figma.getLocalPaintStyles().map((s) => [s.name, s]));
+  const map = new Map();
+  const tokens = [
+    ['Ink / Carbon', PALETTE.carbon],
+    ['Paper / White', PALETTE.white],
+    ['Paper 2 / Cool Gray', PALETTE.paper2],
+    ['Paper 4 / Soft Tint', PALETTE.paper4],
+    ['Muted', PALETTE.muted],
+    ['SANBS Crimson', PALETTE.accent],
+    ['SANBS Crimson Bright', PALETTE.accentBright],
+    ['Stealth Map BG', PALETTE.stealthBg],
+    ['Success / Ready', PALETTE.ok],
+  ];
+  for (const [label, hex] of tokens) {
+    const name = 'SANBS RIDE / ' + label;
+    const style = existing.get(name) || figma.createPaintStyle();
+    style.name = name;
+    style.paints = solid(hex);
+    map.set(hex.toUpperCase(), style.id);
+  }
+  return map;
+}
+
+function buildNode(node, parent, paintStyleIds) {
+  if (!node) return null;
+  if (node.type === 'group') {
+    const created = [];
+    for (const c of node.children || []) {
+      const child = buildNode(c, parent, paintStyleIds);
+      if (child) created.push(child);
+    }
+    if (!created.length) return null;
+    const g = figma.group(created, parent);
+    g.name = node.name;
+    return g;
+  }
+  if (node.type === 'clipFrame') {
+    const f = figma.createFrame();
+    f.name = node.name;
+    f.x = node.x;
+    f.y = node.y;
+    f.resize(Math.max(1, node.w), Math.max(1, node.h));
+    f.cornerRadius = node.r || 0;
+    f.clipsContent = true;
+    f.fills = [];
+    parent.appendChild(f);
+    for (const c of node.children || []) buildNode(c, f, paintStyleIds);
+    return f;
+  }
+  if (node.type === 'rect') {
+    const r = figma.createRectangle();
+    r.name = node.name;
+    r.x = node.x;
+    r.y = node.y;
+    r.resize(Math.max(1, node.w), Math.max(1, node.h));
+    if (node.r) r.cornerRadius = Math.min(node.r, node.w / 2, node.h / 2);
+    if (node.fill && node.fill !== 'none') {
+      r.fills = solid(node.fill, node.opacity == null ? 1 : node.opacity);
+      const pid = node.opacity == null && paintStyleIds.get(String(node.fill).toUpperCase());
+      if (pid) r.fillStyleId = pid;
+    } else {
+      r.fills = [];
+    }
+    if (node.stroke && node.stroke !== 'none') {
+      r.strokes = solid(node.stroke, node.opacity == null ? 1 : node.opacity);
+      r.strokeWeight = node.strokeWidth || 1;
+    }
+    if (node.shadow && SHADOWS[node.shadow]) r.effects = SHADOWS[node.shadow];
+    parent.appendChild(r);
+    return r;
+  }
+  if (node.type === 'circle') {
+    const e = figma.createEllipse();
+    e.name = node.name;
+    e.x = node.cx - node.r;
+    e.y = node.cy - node.r;
+    e.resize(node.r * 2, node.r * 2);
+    if (node.fill && node.fill !== 'none') {
+      e.fills = solid(node.fill, node.opacity == null ? 1 : node.opacity);
+    } else {
+      e.fills = [];
+    }
+    if (node.stroke && node.stroke !== 'none') {
+      e.strokes = solid(node.stroke, 1);
+      e.strokeWeight = node.strokeWidth || 1;
+    }
+    if (node.shadow && SHADOWS[node.shadow]) e.effects = SHADOWS[node.shadow];
+    parent.appendChild(e);
+    return e;
+  }
+  if (node.type === 'line') {
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="390" height="1400" viewBox="0 0 390 1400"><line x1="' + node.x1 + '" y1="' + node.y1 + '" x2="' + node.x2 + '" y2="' + node.y2 + '" stroke="' + (node.stroke || '#E6E8EC') + '" stroke-width="' + (node.strokeWidth || 1) + '"' + (node.dash ? ' stroke-dasharray="' + node.dash.join(' ') + '"' : '') + '/></svg>';
+    const v = figma.createNodeFromSvg(svg);
+    v.name = node.name;
+    v.x = 0;
+    v.y = 0;
+    parent.appendChild(v);
+    return v;
+  }
+  if (node.type === 'path') {
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="390" height="920" viewBox="0 0 390 920"><path d="' + node.d + '" fill="' + (node.fill || '#FFFFFF') + '" opacity="' + (node.opacity == null ? 1 : node.opacity) + '"/></svg>';
+    const v = figma.createNodeFromSvg(svg);
+    v.name = node.name;
+    v.x = 0;
+    v.y = 0;
+    parent.appendChild(v);
+    return v;
+  }
+  if (node.type === 'text') {
+    const t = figma.createText();
+    t.name = node.name;
+    t.fontName = resolveFont(node.family || 'Inter', node.weight || 400);
+    t.fontSize = node.size || 13;
+    t.characters = String(node.value);
+    t.fills = solid(node.color || PALETTE.ink);
+    if (node.lineHeight) t.lineHeight = { unit: 'PIXELS', value: node.lineHeight };
+    if (node.letterSpacing) t.letterSpacing = { unit: 'PIXELS', value: node.letterSpacing };
+    t.textAutoResize = 'WIDTH_AND_HEIGHT';
+    const align = node.align || 'left';
+    t.textAlignHorizontal = align === 'center' ? 'CENTER' : align === 'right' ? 'RIGHT' : 'LEFT';
+    parent.appendChild(t);
+    if (align === 'center') t.x = node.x - t.width / 2;
+    else if (align === 'right') t.x = node.x - t.width;
+    else t.x = node.x;
+    t.y = node.y;
+    return t;
+  }
+  if (node.type === 'icon') {
+    const inner = LUCIDE_SVG[node.iconName] || '';
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + node.size + '" height="' + node.size + '" viewBox="0 0 24 24" fill="none" stroke="' + node.color + '" stroke-width="' + node.sw + '" stroke-linecap="round" stroke-linejoin="round">' + inner + '</svg>';
+    const v = figma.createNodeFromSvg(svg);
+    v.name = node.name;
+    v.x = node.x;
+    v.y = node.y;
+    parent.appendChild(v);
+    return v;
+  }
+  if (node.type === 'rawSvg') {
+    const svg = '<svg xmlns="http://www.w3.org/2000/svg" width="' + node.w + '" height="' + node.h + '" viewBox="' + node.viewBox + '">' + node.innerSvg + '</svg>';
+    const v = figma.createNodeFromSvg(svg);
+    v.name = node.name;
+    v.x = node.x;
+    v.y = node.y;
+    parent.appendChild(v);
+    return v;
+  }
+  return null;
+}
+
+const REGISTRY = [];
+function screen(id, title, section, w, h, nodes) {
+  REGISTRY.push({ id, title, section, w, h, nodes });
+}
+
+function registerAllScreens() {
+${screenRegistrations}
+}
+
+function makeScreenFrame(def, paintStyleIds) {
+  const frame = figma.createFrame();
+  frame.name = def.id + ' · ' + def.title;
+  frame.resize(def.w, def.h);
+  frame.cornerRadius = 34;
+  frame.clipsContent = true;
+  frame.fills = solid(PALETTE.white);
+  frame.strokes = solid('#D4D7DF');
+  frame.strokeWeight = 1.5;
+  for (const n of def.nodes) buildNode(n, frame, paintStyleIds);
+  return frame;
+}
+
+async function run() {
+  await loadSafeFonts();
+  const paintStyleIds = await ensurePaintStyles();
+  registerAllScreens();
+
+  // 1. Overview page containing all 19 Donor screens grouped by flow section
+  let ovPage = figma.root.children.find((p) => p.name === '00 · All Donor Screens (Overview)');
+  if (!ovPage) {
+    ovPage = figma.createPage();
+    ovPage.name = '00 · All Donor Screens (Overview)';
+  } else {
+    for (const c of [...ovPage.children]) c.remove();
+  }
+
+  let curY = 80;
+  const maxCols = 4;
+  const gapX = 56;
+  const gapY = 92;
+  let lastSec = '';
+  let col = 0;
+  let rowMaxH = 0;
+
+  for (const def of REGISTRY) {
+    if (def.section !== lastSec) {
+      if (lastSec !== '') curY += rowMaxH + gapY + 48;
+      lastSec = def.section;
+      col = 0;
+      rowMaxH = 0;
+      const heading = figma.createText();
+      heading.fontName = resolveFont('Manrope', 800);
+      heading.fontSize = 24;
+      heading.characters = def.section;
+      heading.fills = solid(PALETTE.ink);
+      heading.x = 64;
+      heading.y = curY;
+      ovPage.appendChild(heading);
+      curY += 56;
+    } else if (col >= maxCols) {
+      curY += rowMaxH + gapY;
+      col = 0;
+      rowMaxH = 0;
+    }
+
+    const x = 64 + col * (390 + gapX);
+    const lbl = figma.createText();
+    lbl.fontName = resolveFont('JetBrains Mono', 700);
+    lbl.fontSize = 12;
+    lbl.characters = def.id + ' · ' + def.title;
+    lbl.fills = solid(PALETTE.muted);
+    lbl.x = x;
+    lbl.y = curY - 24;
+    ovPage.appendChild(lbl);
+
+    const sf = makeScreenFrame(def, paintStyleIds);
+    sf.x = x;
+    sf.y = curY;
+    ovPage.appendChild(sf);
+
+    if (def.h > rowMaxH) rowMaxH = def.h;
+    col += 1;
+  }
+
+  // 2. Individual editable page per screen (D01..D19)
+  for (const def of REGISTRY) {
+    const pageName = def.id + ' · ' + def.title;
+    let page = figma.root.children.find((p) => p.name === pageName);
+    if (!page) {
+      page = figma.createPage();
+      page.name = pageName;
+    } else {
+      for (const c of [...page.children]) c.remove();
+    }
+    const bezel = figma.createFrame();
+    bezel.name = 'Device / ' + def.w + '×' + def.h;
+    bezel.resize(def.w + 24, def.h + 24);
+    bezel.cornerRadius = 46;
+    bezel.fills = solid(PALETTE.carbon);
+    bezel.effects = SHADOWS.heavy;
+    const sf = makeScreenFrame(def, paintStyleIds);
+    sf.x = 12;
+    sf.y = 12;
+    bezel.appendChild(sf);
+    page.appendChild(bezel);
+  }
+
+  figma.currentPage = ovPage;
+  figma.viewport.scrollAndZoomIntoView(ovPage.children);
+  figma.closePlugin('Created all ' + REGISTRY.length + ' SANBS RIDE Donor screens (Overview + D01–D' + REGISTRY.length + ').');
+}
+
+run().catch((err) => {
+  figma.closePlugin('Plugin error: ' + (err && err.message ? err.message : String(err)));
+});
+`;
+}
+
+/* ==========================================================================
+   7. Docs & Manifest Writer
+   ========================================================================== */
+function writeDocs(screens) {
+  const rows = screens.map((s) => `| **${s.id}** | ${s.section} | ${s.title} | \`figma/donor-svg/${s.file}\` | ${s.w}×${s.h} |`).join('\n');
+  const md = `# SANBS RIDE · Donor App Figma Open Files (D01–D${screens.length})
+
+Generated directly from \`SANBS•RIDES\` source files (\`tokens.js\`, \`AuthFlow.jsx\`, \`DonorApp.jsx\`, \`WorkflowModals.jsx\`, \`mobile.css\`, \`design.css\`, and \`lucide-react\`) via \`npm run build:figma:donor\`.
+
+**Zero invented screens or designs** — every screen, card, badge, map, cool fact, checklist row, dropdown state, and modal matches the shipped Donor app 1:1.
+
+---
+
+## Option A · Open Directly in Figma Web / Desktop (Drag-and-Drop SVGs)
+
+Open \`figma/donor-svg/\`:
+- **All screens on one artboard**: drag \`figma/donor-svg/00-all-donor-screens.svg\` into any Figma canvas.
+- **Individual screens**: drag any \`figma/donor-svg/D01-splash.svg\` … \`D${screens.length}-*.svg\` file directly into Figma. All layers, groups, Lucide icons, stealth maps, and \`fill-rule="evenodd"\` brand marks remain organized in named groups.
+
+## Option B · One-Click Native Editable Figma Pages (Figma Desktop Plugin)
+
+1. Open Figma Desktop → **Plugins → Development → Import plugin from manifest…**
+2. Select \`figma/donor-plugin/manifest.json\`.
+3. Run **SANBS RIDE · Donor App Screens**.
+4. Generates:
+   - \`00 · All Donor Screens (Overview)\` master page with all ${screens.length} screens arranged by flow
+   - Individual device-framed pages \`D01\` through \`D${screens.length}\`
+   - Local paint styles under \`SANBS RIDE / ...\`
+
+---
+
+## Complete Screen Inventory (${screens.length} Screens)
+
+| ID | Flow Section | Screen | Open SVG File | Dimensions |
+| --- | --- | --- | --- | --- |
+${rows}
+
+Regenerate everything at any time from \`SANBS•RIDES/\`:
+\`\`\`bash
+npm run build:figma:donor
+\`\`\`
+`;
+  fs.writeFileSync(docsOutPath, md, 'utf8');
+}
+
+/* ==========================================================================
+   8. Run Generation
+   ========================================================================== */
+const SCREENS = buildScreens();
+
+// Clean stale SVGs in figma/donor-svg before writing fresh outputs
+for (const f of fs.readdirSync(svgOutDir)) {
+  if (f.endsWith('.svg')) fs.unlinkSync(path.join(svgOutDir, f));
+}
+
+// 1. Write 19 individual open SVG files + 00-all-donor-screens.svg overview
+for (const s of SCREENS) {
+  fs.writeFileSync(path.join(svgOutDir, s.file), renderScreenSvg(s), 'utf8');
+}
+fs.writeFileSync(path.join(svgOutDir, '00-all-donor-screens.svg'), renderOverviewSvg(SCREENS), 'utf8');
+
+// 2. Write Figma Desktop builder plugin (manifest.json + code.js)
+const manifest = {
+  name: `SANBS RIDE · Donor App Screens (D01–D${SCREENS.length})`,
+  id: 'sanbs-ride-donor-screens',
   api: '1.0.0',
   main: 'code.js',
   editorType: ['figma'],
-}, null, 2) + '\n');
+  documentAccess: 'dynamic-page',
+  networkAccess: { allowedDomains: ['none'] },
+};
+fs.writeFileSync(path.join(pluginDir, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n', 'utf8');
+fs.writeFileSync(path.join(pluginDir, 'code.js'), buildFigmaPluginCode(SCREENS), 'utf8');
 
-fs.writeFileSync(path.join(path.resolve(rootDir, '..'), 'figma', 'DONOR-SCREENS.md'), `# SANBS RIDE · Donor app screens for Figma
+// 3. Write documentation index
+writeDocs(SCREENS);
 
-Generated by \`SANBS•RIDES/scripts/build-figma-donor.mjs\` (\`npm run build:figma:donor\`).
-Figma's \`.fig\` is proprietary, so this is a development plugin that rebuilds
-every Donor screen inside Figma as editable nodes — run it once in a new file,
-then **Save as…** and that file is your working \`.fig\`.
-
-## Run it
-
-1. Figma desktop app → **Plugins → Development → Import plugin from manifest…** →
-   \`figma/donor-plugin/manifest.json\`.
-2. New design file → **Plugins → Development → SANBS RIDE Donor Screens Builder → Run**.
-3. Eleven pages appear, one per screen, each a 390×844 frame inside the
-   46-radius device bezel from \`--r-device\`:
-
-| Page | Screen |
-| --- | --- |
-| D01 | Splash — solid red, white lockup, ripple rings, live sea |
-| D02 | Sign in — auth card, role tabs, fields, CTA |
-| D03 | Home, ready to book — greeting, stealth route map, ride-ready checklist |
-| D04 | Home, live ride — carbon telemetry hero, gauge, driver row |
-| D05 | Book step 1 — Where to? (pickup + centre picker sheet) |
-| D06 | Book step 2 — Confirm ride |
-| D07 | Confirmation — reference, appointment, what happens next |
-| D08 | My journey — live gauge + journey stops |
-| D09 | My trips — filter circles + trip cards |
-| D10 | Profile — hero, dark metrics, saved settings |
-| D11 | Help & safety — actions + privacy note |
-
-## What is real vs. placed
-
-- **Real:** every colour, radius, type size/weight/tracking comes from
-  \`tokens.js\`; logo and blood-drop vectors from \`BRAND_ARTWORK\`; lucide stroke
-  icons from the installed icon set; wave geometry/fills from \`AuthFlow.jsx\`;
-  all copy verbatim from \`DonorApp.jsx\` / \`AuthFlow.jsx\` / \`domain.js\`
-  (greeting, checklist, statuses, centres, booking reference, privacy note).
-- **Placed for you to refine:** exact x/y of cards and rows (the app lays these
-  out in CSS; Figma needs static positions), map artwork (schematic route),
-  gauge percentages. Treat every frame as a working artboard — move, restyle,
-  componentise; the tokens and styles from the identity plugin
-  (\`figma/plugin/\`) apply here too.
-
-Regenerate after token or copy changes: \`npm run build:figma:donor\`, then run
-the plugin in a fresh file and diff against your working \`.fig\`.
-`);
-
-console.log('Donor screens Figma plugin written → figma/donor-plugin/ (+ figma/DONOR-SCREENS.md), ' + Object.keys(icons).length + ' lucide icons embedded');
+console.log(`Generated ${SCREENS.length} Donor screens:`);
+console.log(`  Open SVGs : ${svgOutDir} (${SCREENS.length} screens + 00-all-donor-screens.svg)`);
+console.log(`  Plugin    : ${pluginDir} (manifest.json + code.js)`);
+console.log(`  Docs      : ${docsOutPath}`);

@@ -1,0 +1,138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="896" viewBox="0 0 390 896">
+  <title>D06 · Book · Step 1: Where to?</title>
+  <defs>
+    
+  <filter id="sh-soft" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0A0B0D" flood-opacity="0.08"/></filter>
+  <filter id="sh-red" x="-15%" y="-15%" width="130%" height="145%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#D42127" flood-opacity="0.28"/></filter>
+  <filter id="sh-dock" x="-15%" y="-15%" width="130%" height="145%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#0A0B0D" flood-opacity="0.12"/></filter>
+  <filter id="sh-sheet" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="-6" stdDeviation="12" flood-color="#0A0B0D" flood-opacity="0.16"/></filter>
+  <filter id="sh-heavy" x="-20%" y="-20%" width="140%" height="145%"><feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#0A0B0D" flood-opacity="0.26"/></filter>
+
+    <clipPath id="clip-D06-root"><rect x="0" y="0" width="390" height="896" rx="34"/></clipPath>
+    <clipPath id="clip-D06-1"><rect x="0" y="0" width="390" height="190" rx="0"/></clipPath>
+    <clipPath id="clip-D06-2"><rect x="0" y="0" width="390" height="190"/></clipPath>
+  </defs>
+  <g id="D06 · Book · Step 1: Where to?" clip-path="url(#clip-D06-root)">
+    <rect id="bg" x="0" y="0" width="390" height="896" fill="#FFFFFF"/>
+<g id="request-flow-map-header" transform="translate(0 0)" clip-path="url(#clip-D06-1)">
+<g id="centre-picker-map-svg" transform="translate(0 0) scale(1.0000 1.0000)" clip-path="url(#clip-D06-2)">
+    <rect width="390" height="190" fill="#0F1115"/>
+    <g fill="#161920" stroke="#1D212B" stroke-width="1">
+      <rect x="14" y="16" width="66" height="44" rx="6"/>
+      <rect x="96" y="16" width="76" height="44" rx="6"/>
+      <rect x="188" y="16" width="70" height="44" rx="6"/>
+      <rect x="274" y="16" width="100" height="44" rx="6"/>
+      <rect x="14" y="80" width="66" height="58" rx="6"/>
+      <rect x="96" y="80" width="76" height="58" rx="6"/>
+      <rect x="188" y="80" width="70" height="58" rx="6"/>
+      <rect x="274" y="80" width="100" height="58" rx="6"/>
+    </g>
+    <g stroke="#282D38" stroke-width="7" fill="none">
+      <path d="M0 70h390M0 148h390M88 0v190M180 0v190M266 0v190"/>
+      <path d="M-10 180 120 0M250 190 365 0"/>
+    </g>
+    <g stroke="#1E222C" stroke-width="4.5" fill="none">
+      <path d="M0 70h390M0 148h390M88 0v190M180 0v190M266 0v190"/>
+      <path d="M-10 180 120 0M250 190 365 0"/>
+    </g>
+    <circle cx="152" cy="108" r="5.5" fill="#FFFFFF" stroke="#0A0B0D" stroke-width="2"/>
+    <g transform="translate(182.4 72.6) scale(1.05)">
+      <circle cx="12" cy="18" r="16" fill="#D42127" opacity="0.22"/>
+      <path d="M12 1C12 1 2.5 12.5 2.5 19a9.5 9.5 0 0 0 19 0C21.5 12.5 12 1 12 1Z" fill="#D42127" stroke="#FFFFFF" stroke-width="1.6"/>
+      <circle cx="12" cy="18" r="2.8" fill="#FFFFFF"/>
+    </g><g transform="translate(131.8 108.2) scale(0.85)">
+      
+      <path d="M12 1C12 1 2.5 12.5 2.5 19a9.5 9.5 0 0 0 19 0C21.5 12.5 12 1 12 1Z" fill="#2A2F3B" stroke="#7C8496" stroke-width="1.6"/>
+      <circle cx="12" cy="18" r="2.8" fill="#FFFFFF"/>
+    </g><g transform="translate(93.8 52.2) scale(0.85)">
+      
+      <path d="M12 1C12 1 2.5 12.5 2.5 19a9.5 9.5 0 0 0 19 0C21.5 12.5 12 1 12 1Z" fill="#2A2F3B" stroke="#7C8496" stroke-width="1.6"/>
+      <circle cx="12" cy="18" r="2.8" fill="#FFFFFF"/>
+    </g><g transform="translate(271.8 60.2) scale(0.85)">
+      
+      <path d="M12 1C12 1 2.5 12.5 2.5 19a9.5 9.5 0 0 0 19 0C21.5 12.5 12 1 12 1Z" fill="#2A2F3B" stroke="#7C8496" stroke-width="1.6"/>
+      <circle cx="12" cy="18" r="2.8" fill="#FFFFFF"/>
+    </g><g transform="translate(317.8 98.2) scale(0.85)">
+      
+      <path d="M12 1C12 1 2.5 12.5 2.5 19a9.5 9.5 0 0 0 19 0C21.5 12.5 12 1 12 1Z" fill="#2A2F3B" stroke="#7C8496" stroke-width="1.6"/>
+      <circle cx="12" cy="18" r="2.8" fill="#FFFFFF"/>
+    </g><g transform="translate(237.8 24.2) scale(0.85)">
+      
+      <path d="M12 1C12 1 2.5 12.5 2.5 19a9.5 9.5 0 0 0 19 0C21.5 12.5 12 1 12 1Z" fill="#2A2F3B" stroke="#7C8496" stroke-width="1.6"/>
+      <circle cx="12" cy="18" r="2.8" fill="#FFFFFF"/>
+    </g>
+  </g>
+</g>
+<g id="floating-header-controls">
+<circle id="back-bg" cx="41" cy="37" r="21" fill="#FFFFFF" filter="url(#sh-heavy)"/>
+<g id="back-icon" transform="translate(31.5 27.5) scale(0.7917)" fill="none" stroke="#0A0B0D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></g>
+<circle id="close-bg" cx="349" cy="37" r="21" fill="#FFFFFF" filter="url(#sh-heavy)"/>
+<g id="close-icon" transform="translate(340 28) scale(0.7500)" fill="none" stroke="#0A0B0D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></g>
+</g>
+<g id="request-sheet-surface">
+<rect id="sheet-bg" x="0" y="170" width="390" height="726" rx="28" fill="#FFFFFF" filter="url(#sh-sheet)"/>
+<rect id="grab-bar" x="175" y="178" width="40" height="4" rx="2" fill="#D1D5DB"/>
+<text id="step-kicker" x="20" y="205.24" fill="#D42127" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="1">BOOK A RIDE · STEP 1 OF 2</text>
+<text id="step-title" x="20" y="238.64" fill="#0A0B0D" font-family="Manrope, Inter, Arial, sans-serif" font-size="28" font-weight="800" letter-spacing="-0.9">Where to?</text>
+<g id="quick-centre-chips">
+<rect id="chip-1" x="20" y="258" width="78" height="36" rx="18" fill="#0A0B0D"/>
+<text id="chip-1-txt" x="59" y="280.56" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Sandton</text>
+<rect id="chip-2" x="106" y="258" width="146" height="36" rx="18" fill="#F3F4F6"/>
+<text id="chip-2-txt" x="179" y="280.56" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Rosebank Blood Drive</text>
+<rect id="chip-3" x="260" y="258" width="84" height="36" rx="18" fill="#F3F4F6"/>
+<text id="chip-3-txt" x="302" y="280.56" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Randburg</text>
+</g>
+<g id="donor-centre-dropdown-trigger">
+<rect id="dd-bg" x="20" y="308" width="350" height="58" rx="20" fill="#F3F4F6"/>
+<circle id="dd-pin-circle" cx="51" cy="337" r="17" fill="#D42127"/>
+<g id="dd-pin-icon" transform="translate(43 329) scale(0.6667)" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></g>
+<text id="dd-kicker" x="80" y="329.68" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="500">Donation centre (28 Gauteng locations)</text>
+<text id="dd-value" x="80" y="348.88" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700">Sandton Donor Centre</text>
+<g id="dd-chevron" transform="translate(338 328) scale(0.7500)" fill="none" stroke="#5A606D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></g>
+</g>
+<g id="pickup-address-field">
+<text id="field-label" x="20" y="390.56" fill="#181A20" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600">Pickup address</text>
+<rect id="input-box" x="20" y="400" width="350" height="44" rx="14" fill="#F3F4F6" stroke="#D4D7DF" stroke-width="1"/>
+<text id="input-value" x="34" y="425.88" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="500">22 West Street, Sandown, Sandton, Johannesburg</text>
+<g id="verified-icon" transform="translate(20 450) scale(0.5417)" fill="none" stroke="#0F7B4F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></g>
+<text id="verified-label" x="38" y="459.68" fill="#0F7B4F" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700">Exact pickup point verified on the map</text>
+</g>
+<text id="pickup-hint" x="20" y="477.68" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400">Choose a verified result so navigation targets this exact location.</text>
+<g id="closest-centre-note">
+<rect id="closest-bg" x="20" y="492" width="350" height="44" rx="16" fill="#F3F4F6"/>
+<g id="closest-pin" transform="translate(32 506) scale(0.5833)" fill="none" stroke="#D42127" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></g>
+<text id="closest-txt" x="54" y="510.12" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="600"><tspan x="54" dy="0">SANBS Sandton Donor Centre is closest</tspan><tspan x="54" dy="15">(0.2 km straight line).</tspan></text>
+</g>
+<g id="field-date">
+<text id="field-label" x="20" y="560.56" fill="#181A20" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600">Date</text>
+<rect id="input-box" x="20" y="570" width="170" height="44" rx="14" fill="#F3F4F6" stroke="#D4D7DF" stroke-width="1"/>
+<text id="input-value" x="34" y="595.88" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="500">2026-11-29</text>
+</g>
+<g id="field-time">
+<text id="field-label" x="200" y="560.56" fill="#181A20" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600">Time</text>
+<rect id="input-box" x="200" y="570" width="170" height="44" rx="14" fill="#F3F4F6" stroke="#D4D7DF" stroke-width="1"/>
+<text id="input-value" x="214" y="595.88" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="500">10:00</text>
+<g id="input-right-icon" transform="translate(340 583) scale(0.7500)" fill="none" stroke="#5A606D" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></g>
+</g>
+<g id="return-toggle-row">
+<rect id="ret-bg" x="20" y="628" width="350" height="68" rx="18" fill="#0A0B0D"/>
+<rect id="ret-check-box" x="36" y="651" width="22" height="22" rx="7" fill="#D42127"/>
+<g id="ret-check" transform="translate(40.5 655.5) scale(0.5417)" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></g>
+<text id="ret-title" x="70" y="655.88" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700">Include free return ride home</text>
+<text id="ret-sub" x="70" y="675.12" fill="#9CA3AF" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="400">SANBS confirms when you’re ready to leave.</text>
+</g>
+</g>
+<g id="request-flow-footer">
+<line id="footer-top-line" x1="0" y1="784" x2="390" y2="784" stroke="#F0F1F4" stroke-width="1"/>
+<rect id="footer-bg" x="0" y="785" width="390" height="111" fill="#FFFFFF"/>
+<rect id="continue-btn" x="20" y="799" width="294" height="48" rx="24" fill="#D42127" filter="url(#sh-red)"/>
+<text id="continue-txt" x="158" y="829.2" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle">Continue</text>
+<g id="continue-arr" transform="translate(197 815) scale(0.7083)" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></g>
+<circle id="help-outline-btn" cx="347" cy="823" r="23" fill="#FFFFFF" stroke="#D42127" stroke-width="2"/>
+<g id="help-outline-icon" transform="translate(338 814) scale(0.7500)" fill="none" stroke="#D42127" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></g>
+<g id="secure-shield" transform="translate(98 862) scale(0.5417)" fill="none" stroke="#0F7B4F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></g>
+<text id="secure-line" x="117" y="871.68" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="500">Free for SANBS donors · no payment</text>
+</g>
+  </g>
+</svg>

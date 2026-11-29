@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844">
+  <title>D10 · My Journey · Empty State</title>
+  <defs>
+    
+  <filter id="sh-soft" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0A0B0D" flood-opacity="0.08"/></filter>
+  <filter id="sh-red" x="-15%" y="-15%" width="130%" height="145%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#D42127" flood-opacity="0.28"/></filter>
+  <filter id="sh-dock" x="-15%" y="-15%" width="130%" height="145%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#0A0B0D" flood-opacity="0.12"/></filter>
+  <filter id="sh-sheet" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="-6" stdDeviation="12" flood-color="#0A0B0D" flood-opacity="0.16"/></filter>
+  <filter id="sh-heavy" x="-20%" y="-20%" width="140%" height="145%"><feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#0A0B0D" flood-opacity="0.26"/></filter>
+
+    <clipPath id="clip-D10-root"><rect x="0" y="0" width="390" height="844" rx="34"/></clipPath>
+  </defs>
+  <g id="D10 · My Journey · Empty State" clip-path="url(#clip-D10-root)">
+    <rect id="bg" x="0" y="0" width="390" height="844" fill="#FFFFFF"/>
+<g id="donor-empty-journey">
+<circle id="glyph-bg" cx="195" cy="292" r="29" fill="#0A0B0D"/>
+<g id="glyph-icon" transform="translate(183 280) scale(1.0000)" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></g>
+<text id="empty-eyebrow" x="195" y="347.24" fill="#D42127" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" text-anchor="middle" letter-spacing="1">MY JOURNEY</text>
+<text id="empty-title" x="195" y="381.12" fill="#0A0B0D" font-family="Manrope, Inter, Arial, sans-serif" font-size="24" font-weight="800" text-anchor="middle" letter-spacing="-0.6">No ride booked yet</text>
+<text id="empty-desc" x="195" y="409.44" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="middle"><tspan x="195" dy="0">Your live route, driver telemetry, and trip</tspan><tspan x="195" dy="19">progress appear here once a ride is</tspan><tspan x="195" dy="19">requested.</tspan></text>
+<rect id="empty-cta" x="24" y="474" width="342" height="48" rx="24" fill="#D42127" filter="url(#sh-red)"/>
+<text id="empty-cta-lbl" x="184" y="503.76" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="14.5" font-weight="700" text-anchor="middle">Book a ride</text>
+<g id="empty-cta-arr" transform="translate(236 490) scale(0.6667)" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></g>
+<text id="empty-help-link" x="195" y="555.44" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Need help? Contact support</text>
+</g>
+  </g>
+</svg>

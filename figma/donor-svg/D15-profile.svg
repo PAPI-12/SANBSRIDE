@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="920" viewBox="0 0 390 920">
+  <title>D15 · Profile &amp; Settings</title>
+  <defs>
+    
+  <filter id="sh-soft" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0A0B0D" flood-opacity="0.08"/></filter>
+  <filter id="sh-red" x="-15%" y="-15%" width="130%" height="145%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#D42127" flood-opacity="0.28"/></filter>
+  <filter id="sh-dock" x="-15%" y="-15%" width="130%" height="145%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#0A0B0D" flood-opacity="0.12"/></filter>
+  <filter id="sh-sheet" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="-6" stdDeviation="12" flood-color="#0A0B0D" flood-opacity="0.16"/></filter>
+  <filter id="sh-heavy" x="-20%" y="-20%" width="140%" height="145%"><feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#0A0B0D" flood-opacity="0.26"/></filter>
+
+    <clipPath id="clip-D15-root"><rect x="0" y="0" width="390" height="920" rx="34"/></clipPath>
+  </defs>
+  <g id="D15 · Profile &amp; Settings" clip-path="url(#clip-D15-root)">
+    <rect id="bg" x="0" y="0" width="390" height="920" fill="#FFFFFF"/>
+<g id="profile-hero-top">
+<circle id="avatar-large" cx="195" cy="70" r="39" fill="#D42127" filter="url(#sh-red)"/>
+<text id="avatar-large-txt" x="195" y="79.12" fill="#FFFFFF" font-family="Manrope, Inter, Arial, sans-serif" font-size="24" font-weight="800" text-anchor="middle">TM</text>
+<text id="profile-name" x="195" y="144.88" fill="#0A0B0D" font-family="Manrope, Inter, Arial, sans-serif" font-size="26" font-weight="800" text-anchor="middle" letter-spacing="-0.7">Thabo Mokoena</text>
+<text id="profile-sub" x="195" y="167.44" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="middle">082 555 0142 · SANBS Donor</text>
+<rect id="btn-edit" x="20" y="186" width="170" height="46" rx="23" fill="#D42127" filter="url(#sh-red)"/>
+<text id="btn-edit-txt" x="105" y="212.88" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle">Edit profile</text>
+<rect id="btn-book" x="200" y="186" width="170" height="46" rx="23" fill="#0A0B0D"/>
+<text id="btn-book-txt" x="285" y="212.88" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle">Book a ride</text>
+</g>
+<g id="profile-dark-metrics">
+<rect id="m-bg" x="20" y="248" width="350" height="94" rx="24" fill="#0A0B0D"/>
+<text id="m1-lbl" x="40" y="274.8" fill="#9CA3AF" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700">TRIPS</text>
+<text id="m1-val" x="40" y="301.6" fill="#FF4D53" font-family="Manrope, Inter, Arial, sans-serif" font-size="20" font-weight="800">3</text>
+<text id="m2-lbl" x="148" y="274.8" fill="#9CA3AF" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700">STATUS</text>
+<text id="m2-val" x="148" y="301.6" fill="#FFFFFF" font-family="Manrope, Inter, Arial, sans-serif" font-size="20" font-weight="800">Active</text>
+<text id="m3-lbl" x="258" y="274.8" fill="#9CA3AF" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700">DONOR FARE</text>
+<text id="m3-val" x="258" y="301.6" fill="#FFFFFF" font-family="Manrope, Inter, Arial, sans-serif" font-size="20" font-weight="800">Free</text>
+<rect id="bar-bg" x="40" y="320" width="310" height="5" rx="2.5" fill="#232730"/>
+<rect id="bar-fill" x="40" y="320" width="210" height="5" rx="2.5" fill="#FF4D53"/>
+</g>
+<g id="profile-settings-stack">
+<text id="group-label" x="20" y="371.24" fill="#5A606D" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="0.9">SAVED SETTINGS</text>
+<rect id="row-1" x="20" y="384" width="350" height="68" rx="20" fill="#F3F4F6"/>
+<text id="row-1-k" x="38" y="408.68" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400">Mobile number</text>
+<text id="row-1-v" x="38" y="428.88" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700">082 555 0142</text>
+<g id="row-1-arr" transform="translate(338 410) scale(0.6667)" fill="none" stroke="#5A606D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></g>
+<rect id="row-2" x="20" y="460" width="350" height="76" rx="20" fill="#F3F4F6"/>
+<text id="row-2-k" x="38" y="484.68" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400">Saved pickup</text>
+<text id="row-2-v" x="38" y="504.88" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700"><tspan x="38" dy="0">22 West Street, Sandown, Sandton,</tspan><tspan x="38" dy="18">Johannesburg</tspan></text>
+<rect id="row-3" x="20" y="544" width="350" height="68" rx="20" fill="#F3F4F6"/>
+<text id="row-3-k" x="38" y="568.68" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400">In-app status updates</text>
+<text id="row-3-v" x="38" y="588.88" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700">On · synced with SANBS Ops</text>
+<rect id="row-4" x="20" y="620" width="350" height="68" rx="20" fill="#F3F4F6"/>
+<text id="row-4-k" x="38" y="644.68" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400">Support &amp; dispatch</text>
+<text id="row-4-v" x="38" y="664.88" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700">Transport help</text>
+<g id="row-4-arr" transform="translate(338 646) scale(0.6667)" fill="none" stroke="#5A606D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></g>
+</g>
+<g id="donor-profile-foot">
+<g id="foot-shield" transform="translate(20 706) scale(0.5833)" fill="none" stroke="#5A606D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></g>
+<text id="foot-txt" x="42" y="715.68" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400"><tspan x="42" dy="0">Only transport details needed for your ride are shared</tspan><tspan x="42" dy="16">with coordinating teams.</tspan></text>
+</g>
+<g id="donor-circular-dock">
+<rect id="dock-pill-bg" x="20" y="832" width="350" height="72" rx="36" fill="#FFFFFF" stroke="#ECEEF2" stroke-width="1" filter="url(#sh-dock)"/>
+<g id="dock-btn-home">
+<circle id="btn-circle" cx="60" cy="868" r="26" fill="#F2F3F5"/>
+<g id="icon-home" transform="translate(50 858) scale(0.8333)" fill="none" stroke="#0A0B0D" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></g>
+</g>
+<g id="dock-btn-journey">
+<circle id="btn-circle" cx="150" cy="868" r="26" fill="#F2F3F5"/>
+<g id="icon-journey" transform="translate(140 858) scale(0.8333)" fill="none" stroke="#0A0B0D" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></g>
+</g>
+<g id="dock-btn-trips">
+<circle id="btn-circle" cx="240" cy="868" r="26" fill="#F2F3F5"/>
+<g id="icon-trips" transform="translate(230 858) scale(0.8333)" fill="none" stroke="#0A0B0D" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></g>
+</g>
+<g id="dock-btn-profile">
+<circle id="btn-circle" cx="330" cy="868" r="26" fill="#D42127" filter="url(#sh-red)"/>
+<g id="icon-profile" transform="translate(320 858) scale(0.8333)" fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></g>
+</g>
+</g>
+  </g>
+</svg>

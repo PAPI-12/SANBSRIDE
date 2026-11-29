@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="844" viewBox="0 0 390 844">
+  <title>D16 · Help &amp; Transport Support</title>
+  <defs>
+    
+  <filter id="sh-soft" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0A0B0D" flood-opacity="0.08"/></filter>
+  <filter id="sh-red" x="-15%" y="-15%" width="130%" height="145%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#D42127" flood-opacity="0.28"/></filter>
+  <filter id="sh-dock" x="-15%" y="-15%" width="130%" height="145%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#0A0B0D" flood-opacity="0.12"/></filter>
+  <filter id="sh-sheet" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="-6" stdDeviation="12" flood-color="#0A0B0D" flood-opacity="0.16"/></filter>
+  <filter id="sh-heavy" x="-20%" y="-20%" width="140%" height="145%"><feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#0A0B0D" flood-opacity="0.26"/></filter>
+
+    <clipPath id="clip-D16-root"><rect x="0" y="0" width="390" height="844" rx="34"/></clipPath>
+  </defs>
+  <g id="D16 · Help &amp; Transport Support" clip-path="url(#clip-D16-root)">
+    <rect id="bg" x="0" y="0" width="390" height="844" fill="#FFFFFF"/>
+<g id="screen-back-link">
+<g id="back-arr" transform="translate(20 24) scale(0.6667)" fill="none" stroke="#0A0B0D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></g>
+<text id="back-txt" x="42" y="35.88" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="600">Back</text>
+</g>
+<g id="help-screen-title">
+<circle id="help-badge" cx="40" cy="80" r="20" fill="#FDECEE"/>
+<g id="help-badge-icon" transform="translate(31 71) scale(0.7500)" fill="none" stroke="#D42127" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66"/><path d="m18 15-2-2"/><path d="m15 18-2-2"/></g>
+<text id="help-eyebrow" x="72" y="69.24" fill="#D42127" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="1">HERE TO HELP</text>
+<text id="help-h1" x="72" y="99.12" fill="#0A0B0D" font-family="Manrope, Inter, Arial, sans-serif" font-size="24" font-weight="800" letter-spacing="-0.7">How can we help?</text>
+<text id="help-p" x="72" y="121" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="400">Send a transport issue to the coordinating team.</text>
+</g>
+<g id="support-contact-block">
+<rect id="sup-bg" x="20" y="152" width="350" height="80" rx="22" fill="#0A0B0D"/>
+<circle id="sup-phone-bg" cx="55" cy="192" r="19" fill="#FFFFFF"/>
+<g id="sup-phone-icon" transform="translate(46 183) scale(0.7500)" fill="none" stroke="#0A0B0D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></g>
+<text id="sup-title" x="86" y="184.88" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700">SANBS transport support</text>
+<text id="sup-sub" x="86" y="203.68" fill="#9CA3AF" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400">SR-261129-008 · shared with Ops</text>
+<rect id="sup-btn" x="268" y="174" width="88" height="36" rx="18" fill="#FFFFFF"/>
+<text id="sup-btn-txt" x="312" y="195.12" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Report issue</text>
+</g>
+<g id="help-action-list">
+<g id="help-action-1">
+<rect id="row-bg" x="20" y="248" width="350" height="70" rx="20" fill="#F6F7F8"/>
+<circle id="row-icon-bg" cx="54" cy="283" r="18" fill="#FFFFFF"/>
+<g id="row-icon" transform="translate(46 275) scale(0.6667)" fill="none" stroke="#0A0B0D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></g>
+<text id="row-title" x="84" y="277.88" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700">My driver can’t find me</text>
+<text id="row-sub" x="84" y="296.12" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="400">Notify Transport Ops about the pickup.</text>
+<g id="row-chev" transform="translate(338 274.5) scale(0.7083)" fill="none" stroke="#5A606D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></g>
+</g>
+<g id="help-action-2">
+<rect id="row-bg" x="20" y="326" width="350" height="70" rx="20" fill="#F6F7F8"/>
+<circle id="row-icon-bg" cx="54" cy="361" r="18" fill="#FFFFFF"/>
+<g id="row-icon" transform="translate(46 353) scale(0.6667)" fill="none" stroke="#0A0B0D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></g>
+<text id="row-title" x="84" y="355.88" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700">Change my pickup location</text>
+<text id="row-sub" x="84" y="374.12" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="400">Update the address for this journey.</text>
+<g id="row-chev" transform="translate(338 352.5) scale(0.7083)" fill="none" stroke="#5A606D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></g>
+</g>
+<g id="help-action-3">
+<rect id="row-bg" x="20" y="404" width="350" height="70" rx="20" fill="#F6F7F8"/>
+<circle id="row-icon-bg" cx="54" cy="439" r="18" fill="#FFFFFF"/>
+<g id="row-icon" transform="translate(46 431) scale(0.6667)" fill="none" stroke="#0A0B0D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16.5 12"/></g>
+<text id="row-title" x="84" y="433.88" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700">I’ve missed my pickup</text>
+<text id="row-sub" x="84" y="452.12" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="400">Let the transport team know as soon as possible.</text>
+<g id="row-chev" transform="translate(338 430.5) scale(0.7083)" fill="none" stroke="#5A606D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></g>
+</g>
+<g id="help-action-4">
+<rect id="row-bg" x="20" y="482" width="350" height="70" rx="20" fill="#F6F7F8"/>
+<circle id="row-icon-bg" cx="54" cy="517" r="18" fill="#FFFFFF"/>
+<g id="row-icon" transform="translate(46 509) scale(0.6667)" fill="none" stroke="#0A0B0D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></g>
+<text id="row-title" x="84" y="511.88" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700">Report another issue</text>
+<text id="row-sub" x="84" y="530.12" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="400">Send a note about your transport experience.</text>
+<g id="row-chev" transform="translate(338 508.5) scale(0.7083)" fill="none" stroke="#5A606D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></g>
+</g>
+</g>
+<g id="help-privacy-note">
+<g id="priv-shield" transform="translate(20 574) scale(0.5417)" fill="none" stroke="#0F7B4F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></g>
+<text id="priv-txt" x="40" y="583.12" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="400"><tspan x="40" dy="0">Please don’t include health or donation details in a</tspan><tspan x="40" dy="16">transport issue.</tspan></text>
+</g>
+  </g>
+</svg>

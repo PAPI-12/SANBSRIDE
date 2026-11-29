@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="1114" viewBox="0 0 390 1114">
+  <title>D05 · Home · Live Ride Telemetry &amp; Cool Facts</title>
+  <defs>
+    
+  <filter id="sh-soft" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0A0B0D" flood-opacity="0.08"/></filter>
+  <filter id="sh-red" x="-15%" y="-15%" width="130%" height="145%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#D42127" flood-opacity="0.28"/></filter>
+  <filter id="sh-dock" x="-15%" y="-15%" width="130%" height="145%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#0A0B0D" flood-opacity="0.12"/></filter>
+  <filter id="sh-sheet" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="-6" stdDeviation="12" flood-color="#0A0B0D" flood-opacity="0.16"/></filter>
+  <filter id="sh-heavy" x="-20%" y="-20%" width="140%" height="145%"><feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#0A0B0D" flood-opacity="0.26"/></filter>
+
+    <clipPath id="clip-D05-root"><rect x="0" y="0" width="390" height="1114" rx="34"/></clipPath>
+  </defs>
+  <g id="D05 · Home · Live Ride Telemetry &amp; Cool Facts" clip-path="url(#clip-D05-root)">
+    <rect id="bg" x="0" y="0" width="390" height="1114" fill="#FFFFFF"/>
+<g id="donor-greeting-row">
+<text id="eyebrow" x="20" y="33.24" fill="#D42127" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="1">SR-261129-008 · OUTBOUND</text>
+<text id="greeting-heading" x="20" y="71.16" fill="#0A0B0D" font-family="Manrope, Inter, Arial, sans-serif" font-size="32" font-weight="800" letter-spacing="-1.1">Driver on the way</text>
+<g id="donor-profile-initials">
+<circle id="avatar-circle" cx="346" cy="52" r="24" fill="#D42127" filter="url(#sh-red)"/>
+<text id="avatar-text" x="346" y="57.32" fill="#FFFFFF" font-family="Manrope, Inter, Arial, sans-serif" font-size="14" font-weight="800" text-anchor="middle">TM</text>
+</g>
+</g>
+<g id="donor-telemetry-hero">
+<rect id="hero-bg" x="20" y="100" width="350" height="388" rx="28" fill="#0A0B0D" filter="url(#sh-heavy)"/>
+<g id="hero-status-chip">
+<rect id="chip-bg" x="40" y="120" width="127" height="24" rx="12" fill="#262A34"/>
+<circle id="chip-dot" cx="52" cy="132" r="3.2" fill="#FF4D53"/>
+<text id="chip-label" x="60" y="135.24" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="700">Driver on the way</text>
+</g>
+<text id="telemetry-leg-tag" x="350" y="135.68" fill="#9CA3AF" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="700" text-anchor="end" letter-spacing="0.9">TO SANBS</text>
+<line id="route-dashed" x1="47" y1="172" x2="47" y2="216" stroke="#374151" stroke-width="1.5" stroke-dasharray="3 3"/>
+<circle id="dot-origin" cx="47" cy="167" r="5" fill="#FFFFFF"/>
+<text id="lbl-pickup" x="64" y="166.8" fill="#9CA3AF" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" letter-spacing="1">PICKUP</text>
+<text id="val-pickup" x="64" y="184.88" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="600">22 West Street, Sandown, Sandton</text>
+<circle id="dot-dest-halo" cx="47" cy="222" r="9" fill="#FF4D53" opacity="0.22"/>
+<circle id="dot-dest" cx="47" cy="222" r="5" fill="#FF4D53"/>
+<text id="lbl-dest" x="64" y="220.8" fill="#9CA3AF" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" letter-spacing="1">DESTINATION</text>
+<text id="val-dest" x="64" y="238.88" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="600">SANBS Sandton Donor Centre</text>
+<line id="metrics-divider" x1="40" y1="258" x2="350" y2="258" stroke="#22262E" stroke-width="1"/>
+<text id="m1-lbl" x="40" y="278.8" fill="#9CA3AF" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" letter-spacing="0.8">ETA</text>
+<text id="m1-val" x="40" y="303.6" fill="#FF4D53" font-family="Manrope, Inter, Arial, sans-serif" font-size="20" font-weight="800">6m</text>
+<text id="m2-lbl" x="148" y="278.8" fill="#9CA3AF" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" letter-spacing="0.8">PROGRESS</text>
+<text id="m2-val" x="148" y="303.6" fill="#FFFFFF" font-family="Manrope, Inter, Arial, sans-serif" font-size="20" font-weight="800">58%</text>
+<text id="m3-lbl" x="256" y="278.8" fill="#9CA3AF" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" letter-spacing="0.8">APPOINTMENT</text>
+<text id="m3-val" x="256" y="303.6" fill="#FFFFFF" font-family="Manrope, Inter, Arial, sans-serif" font-size="20" font-weight="800">11:15</text>
+<rect id="telemetry-bar-bg" x="40" y="322" width="310" height="6" rx="3" fill="#232730"/>
+<rect id="telemetry-bar-fill" x="40" y="322" width="180" height="6" rx="3" fill="#FF4D53"/>
+<g id="telemetry-driver-pill">
+<rect id="pill-bg" x="40" y="342" width="310" height="56" rx="18" fill="#161920" stroke="#262B35" stroke-width="1"/>
+<circle id="drv-avatar" cx="68" cy="370" r="17" fill="#FFFFFF"/>
+<text id="drv-initials" x="68" y="373.56" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="800" text-anchor="middle">JP</text>
+<text id="drv-name" x="96" y="365.44" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">James Peterson</text>
+<text id="drv-car" x="96" y="382.68" fill="#9CA3AF" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400">Volkswagen Polo Vivo · JHB 206 GP</text>
+<rect id="live-pill" x="298" y="358" width="40" height="22" rx="11" fill="#3A1D21"/>
+<text id="live-label" x="318" y="372.68" fill="#FF4D53" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="700" text-anchor="middle">Live</text>
+</g>
+<g id="hero-track-cta">
+<rect id="banner-bg" x="40" y="410" width="310" height="58" rx="29" fill="#D42127" filter="url(#sh-red)"/>
+<text id="banner-title" x="60" y="435.96" fill="#FFFFFF" font-family="Manrope, Inter, Arial, sans-serif" font-size="17" font-weight="800">Track live ride</text>
+<text id="banner-subtitle" x="60" y="453.56" fill="#FDE8E8" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500">6 min away</text>
+<circle id="arrow-disc" cx="321" cy="439" r="21" fill="#0A0B0D"/>
+<g id="arrow-icon" transform="translate(312 430) scale(0.7500)" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></g>
+</g>
+</g>
+<g id="donor-bento-stats">
+<rect id="tile-light-bg" x="20" y="504" width="169" height="108" rx="24" fill="#F3F4F6"/>
+<text id="tile-light-kicker" x="38" y="531.24" fill="#5A606D" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="1">TRIPS</text>
+<text id="tile-light-num" x="38" y="571.16" fill="#0A0B0D" font-family="Manrope, Inter, Arial, sans-serif" font-size="32" font-weight="800">3</text>
+<text id="tile-light-sub" x="38" y="592.56" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500">View receipts</text>
+<rect id="tile-dark-bg" x="201" y="504" width="169" height="108" rx="24" fill="#0A0B0D"/>
+<text id="tile-dark-kicker" x="219" y="531.24" fill="#9CA3AF" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="1">SUPPORT</text>
+<text id="tile-dark-num" x="219" y="571.16" fill="#FF4D53" font-family="Manrope, Inter, Arial, sans-serif" font-size="32" font-weight="800">24/7</text>
+<text id="tile-dark-sub" x="219" y="592.56" fill="#9CA3AF" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500">SANBS Ops link</text>
+</g>
+<g id="donor-facts-panel">
+<rect id="facts-panel-bg" x="20" y="628" width="350" height="382" rx="22" fill="#F6F7F8" stroke="#E6E8EC" stroke-width="1"/>
+<text id="facts-eyebrow" x="36" y="652.8" fill="#B0171D" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700" letter-spacing="0.9">DID YOU KNOW · SANBS</text>
+<text id="facts-title" x="36" y="674.08" fill="#0A0B0D" font-family="Manrope, Inter, Arial, sans-serif" font-size="16" font-weight="800">Cool blood donation facts</text>
+<rect id="facts-pill-bg" x="290" y="651" width="64" height="24" rx="12" fill="#0A0B0D"/>
+<text id="facts-pill-label" x="322" y="666.24" fill="#FFFFFF" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" text-anchor="middle">4 facts</text>
+<g id="cool-fact-1">
+<rect id="fact-card" x="36" y="692" width="318" height="70" rx="16" fill="#FFFFFF" stroke="#E6E8EC" stroke-width="1"/>
+<circle id="fact-icon-bg" cx="63" cy="719" r="15" fill="#FDECEE"/>
+<g id="fact-icon" transform="translate(55.5 711.5) scale(0.6250)" fill="none" stroke="#B0171D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/><path d="M12 5 9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66"/><path d="m18 15-2-2"/><path d="m15 18-2-2"/></g>
+<text id="fact-title" x="89" y="715.44" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">One donation helps up to 3 lives</text>
+<text id="fact-detail" x="89" y="732.856" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="11.2" font-weight="400"><tspan x="89" dy="0">Whole blood is separated into red cells, plasma,</tspan><tspan x="89" dy="15">and platelets for different patients.</tspan></text>
+</g>
+<g id="cool-fact-2">
+<rect id="fact-card" x="36" y="770" width="318" height="70" rx="16" fill="#FFFFFF" stroke="#E6E8EC" stroke-width="1"/>
+<circle id="fact-icon-bg" cx="63" cy="797" r="15" fill="#FDECEE"/>
+<g id="fact-icon" transform="translate(55.5 789.5) scale(0.6250)" fill="none" stroke="#B0171D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 16.3c2.2 0 4-1.83 4-4.05 0-1.16-.57-2.26-1.71-3.19S7.29 6.75 7 5.3c-.29 1.45-1.14 2.84-2.29 3.76S3 11.1 3 12.25c0 2.22 1.8 4.05 4 4.05z"/><path d="M12.56 6.6A10.97 10.97 0 0 0 14 3.02c.5 2.5 2 4.9 4 6.5s3 3.5 3 5.5a6.98 6.98 0 0 1-11.91 4.97"/></g>
+<text id="fact-title" x="89" y="793.44" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">Your plasma bounces back fast</text>
+<text id="fact-detail" x="89" y="810.856" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="11.2" font-weight="400"><tspan x="89" dy="0">Fluid volume normally replenishes within 24–48</tspan><tspan x="89" dy="15">hours when you drink water after donating.</tspan></text>
+</g>
+<g id="cool-fact-3">
+<rect id="fact-card" x="36" y="848" width="318" height="70" rx="16" fill="#FFFFFF" stroke="#E6E8EC" stroke-width="1"/>
+<circle id="fact-icon-bg" cx="63" cy="875" r="15" fill="#FDECEE"/>
+<g id="fact-icon" transform="translate(55.5 867.5) scale(0.6250)" fill="none" stroke="#B0171D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16.5 12"/></g>
+<text id="fact-title" x="89" y="871.44" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">Under an hour door-to-door</text>
+<text id="fact-detail" x="89" y="888.856" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="11.2" font-weight="400"><tspan x="89" dy="0">Registration, health screening, donation, and</tspan><tspan x="89" dy="15">refreshments typically take 30–45 minutes.</tspan></text>
+</g>
+<g id="cool-fact-4">
+<rect id="fact-card" x="36" y="926" width="318" height="70" rx="16" fill="#FFFFFF" stroke="#E6E8EC" stroke-width="1"/>
+<circle id="fact-icon-bg" cx="63" cy="953" r="15" fill="#FDECEE"/>
+<g id="fact-icon" transform="translate(55.5 945.5) scale(0.6250)" fill="none" stroke="#B0171D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 18h.01"/><path d="M12 18h.01"/><path d="M16 18h.01"/></g>
+<text id="fact-title" x="89" y="949.44" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">Donate every 56 days</text>
+<text id="fact-detail" x="89" y="966.856" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="11.2" font-weight="400"><tspan x="89" dy="0">Healthy donors can safely give whole blood every</tspan><tspan x="89" dy="15">8 weeks to keep Gauteng blood stocks steady.</tspan></text>
+</g>
+</g>
+<g id="donor-circular-dock">
+<rect id="dock-pill-bg" x="20" y="1026" width="350" height="72" rx="36" fill="#FFFFFF" stroke="#ECEEF2" stroke-width="1" filter="url(#sh-dock)"/>
+<g id="dock-btn-home">
+<circle id="btn-circle" cx="60" cy="1062" r="26" fill="#D42127" filter="url(#sh-red)"/>
+<g id="icon-home" transform="translate(50 1052) scale(0.8333)" fill="none" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-5.999a2 2 0 0 1 2.582 0l7 5.999A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></g>
+</g>
+<g id="dock-btn-journey">
+<circle id="btn-circle" cx="150" cy="1062" r="26" fill="#F2F3F5"/>
+<g id="icon-journey" transform="translate(140 1052) scale(0.8333)" fill="none" stroke="#0A0B0D" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><polygon points="3 11 22 2 13 21 11 13 3 11"/></g>
+</g>
+<g id="dock-btn-trips">
+<circle id="btn-circle" cx="240" cy="1062" r="26" fill="#F2F3F5"/>
+<g id="icon-trips" transform="translate(230 1052) scale(0.8333)" fill="none" stroke="#0A0B0D" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></g>
+</g>
+<g id="dock-btn-profile">
+<circle id="btn-circle" cx="330" cy="1062" r="26" fill="#F2F3F5"/>
+<g id="icon-profile" transform="translate(320 1052) scale(0.8333)" fill="none" stroke="#0A0B0D" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></g>
+</g>
+</g>
+  </g>
+</svg>

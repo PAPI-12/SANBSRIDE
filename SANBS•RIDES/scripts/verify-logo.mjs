@@ -164,7 +164,7 @@ if (fs.existsSync(figmaCodePath)) {
     const dc = fs.readFileSync(donorPlugin, 'utf8');
     assert.ok(dc.includes(BRAND_ARTWORK.markPath), 'donor screens plugin embeds the current wordmark path');
     assert.ok(dc.includes(BRAND_ARTWORK.accentDotPath), 'donor screens plugin embeds the current blood-drop path');
-    assert.ok((dc.match(/screen\('D/g) || []).length >= 11, 'donor screens plugin builds all eleven screens');
+    assert.ok((dc.match(/screen\('D/g) || []).length >= 19, 'donor screens plugin builds all 19 screens');
   }
 }
 
