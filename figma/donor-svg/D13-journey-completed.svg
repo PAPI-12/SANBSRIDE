@@ -18,8 +18,10 @@
 <g id="hdr-clip" transform="translate(0 0)" clip-path="url(#clip-D13-1)">
 <rect id="hdr-rect" x="0" y="-28" width="390" height="214" rx="28" fill="#0A0B0D"/>
 </g>
+<g id="arrived-back-btn">
 <circle id="arrived-back-bg" cx="40" cy="40" r="20" fill="#1C1F26"/>
 <g id="arrived-back-icon" transform="translate(31 31) scale(0.7500)" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></g>
+</g>
 <text id="arrived-eyebrow" x="20" y="87.24" fill="#FF4D53" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="1">TRIP COMPLETE · SR-261129-008</text>
 <text id="arrived-h1" x="20" y="126.16" fill="#FFFFFF" font-family="Manrope, Inter, Arial, sans-serif" font-size="32" font-weight="800" letter-spacing="-1">You arrived!</text>
 <text id="arrived-p" x="20" y="151.44" fill="#9CA3AF" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400">Thank you for donating with SANBS.</text>
@@ -43,10 +45,14 @@
 <text id="r-dest-v" x="60" y="399.44" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">SANBS Sandton Donor Centre</text>
 </g>
 <g id="arrived-pill-actions">
+<g id="arrived-receipt-btn">
 <rect id="btn-receipt" x="20" y="444" width="170" height="46" rx="23" fill="#F3F4F6"/>
 <text id="btn-receipt-txt" x="105" y="470.88" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="600" text-anchor="middle">View receipt</text>
+</g>
+<g id="arrived-support-btn">
 <rect id="btn-support" x="200" y="444" width="170" height="46" rx="23" fill="#F3F4F6"/>
 <text id="btn-support-txt" x="285" y="470.88" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="600" text-anchor="middle">Trip support</text>
+</g>
 </g>
 <g id="arrived-done-btn">
 <rect id="done-bg" x="20" y="504" width="350" height="48" rx="24" fill="#D42127" filter="url(#sh-red)"/>

@@ -96,7 +96,10 @@
 <rect id="switch-track" x="204" y="114" width="148" height="42" rx="21" fill="#F3F4F6"/>
 <rect id="switch-active" x="208" y="118" width="70" height="34" rx="17" fill="#0A0B0D"/>
 <text id="switch-signin" x="243" y="138.56" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Sign in</text>
+<g id="switch-signup-hit">
+<rect id="switch-signup-bg" x="278" y="118" width="70" height="34" rx="17" fill="none"/>
 <text id="switch-signup" x="313" y="138.56" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Sign up</text>
+</g>
 </g>
 <text id="signin-title" x="38" y="200.88" fill="#0A0B0D" font-family="Manrope, Inter, Arial, sans-serif" font-size="26" font-weight="800" letter-spacing="-0.9">Sign in</text>
 <text id="signin-sub" x="38" y="223.88" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="400">Choose your workspace to continue.</text>
@@ -163,7 +166,10 @@
 <g id="auth-mode-switch">
 <rect id="switch-track" x="204" y="64" width="148" height="42" rx="21" fill="#F3F4F6"/>
 <rect id="switch-active" x="278" y="68" width="70" height="34" rx="17" fill="#0A0B0D"/>
+<g id="switch-signin-hit">
+<rect id="switch-signin-bg" x="208" y="68" width="70" height="34" rx="17" fill="none"/>
 <text id="switch-signin" x="241" y="88.56" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Sign in</text>
+</g>
 <text id="switch-signup" x="313" y="88.56" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Sign up</text>
 </g>
 <text id="signup-title" x="38" y="148.88" fill="#0A0B0D" font-family="Manrope, Inter, Arial, sans-serif" font-size="26" font-weight="800" letter-spacing="-0.9">Create account</text>
@@ -279,28 +285,36 @@
 <g id="arrow-icon" transform="translate(328 370) scale(0.7500)" fill="none" stroke="#FFFFFF" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></g>
 </g>
 <g id="donor-bento-stats">
+<g id="bento-tile-trips">
 <rect id="tile-light-bg" x="20" y="428" width="169" height="108" rx="24" fill="#F3F4F6"/>
 <text id="tile-light-kicker" x="38" y="455.24" fill="#5A606D" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="1">DONOR TRIPS</text>
 <text id="tile-light-num" x="38" y="495.16" fill="#0A0B0D" font-family="Manrope, Inter, Arial, sans-serif" font-size="32" font-weight="800">3</text>
 <text id="tile-light-sub" x="38" y="516.56" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500">View ride history</text>
+</g>
+<g id="bento-tile-slot">
 <rect id="tile-dark-bg" x="201" y="428" width="169" height="108" rx="24" fill="#0A0B0D"/>
 <text id="tile-dark-kicker" x="219" y="455.24" fill="#9CA3AF" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="1">NEXT SLOT</text>
 <text id="tile-dark-num" x="219" y="495.16" fill="#FF4D53" font-family="Manrope, Inter, Arial, sans-serif" font-size="32" font-weight="800">10:00</text>
 <text id="tile-dark-sub" x="219" y="516.56" fill="#9CA3AF" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500">Free donor return</text>
 </g>
+</g>
 <g id="donor-home-shortcuts">
+<g id="shortcut-row-trips">
 <rect id="row-1-bg" x="20" y="552" width="350" height="66" rx="20" fill="#F6F7F8"/>
 <circle id="row-1-icon-bg" cx="55" cy="585" r="19" fill="#FFFFFF"/>
 <g id="row-1-icon" transform="translate(46.5 576.5) scale(0.7083)" fill="none" stroke="#0A0B0D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M12 7v5l4 2"/></g>
 <text id="row-1-title" x="86" y="580.88" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700">My Trips</text>
 <text id="row-1-sub" x="86" y="599.12" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="400">3 logged in account</text>
 <g id="row-1-chev" transform="translate(338 577) scale(0.6667)" fill="none" stroke="#5A606D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></g>
+</g>
+<g id="shortcut-row-support">
 <rect id="row-2-bg" x="20" y="626" width="350" height="66" rx="20" fill="#F6F7F8"/>
 <circle id="row-2-icon-bg" cx="55" cy="659" r="19" fill="#FFFFFF"/>
 <g id="row-2-icon" transform="translate(46.5 650.5) scale(0.7083)" fill="none" stroke="#0A0B0D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></g>
 <text id="row-2-title" x="86" y="654.88" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700">Transport support</text>
 <text id="row-2-sub" x="86" y="673.12" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="400">Pickup updates &amp; dispatch help</text>
 <g id="row-2-chev" transform="translate(338 651) scale(0.6667)" fill="none" stroke="#5A606D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></g>
+</g>
 </g>
 <g id="donor-facts-panel">
 <rect id="facts-panel-bg" x="20" y="704" width="350" height="382" rx="22" fill="#F6F7F8" stroke="#E6E8EC" stroke-width="1"/>
@@ -448,14 +462,18 @@
 </g>
 </g>
 <g id="donor-bento-stats">
+<g id="bento-tile-trips">
 <rect id="tile-light-bg" x="20" y="504" width="169" height="108" rx="24" fill="#F3F4F6"/>
 <text id="tile-light-kicker" x="38" y="531.24" fill="#5A606D" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="1">TRIPS</text>
 <text id="tile-light-num" x="38" y="571.16" fill="#0A0B0D" font-family="Manrope, Inter, Arial, sans-serif" font-size="32" font-weight="800">3</text>
 <text id="tile-light-sub" x="38" y="592.56" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500">View receipts</text>
+</g>
+<g id="bento-tile-support">
 <rect id="tile-dark-bg" x="201" y="504" width="169" height="108" rx="24" fill="#0A0B0D"/>
 <text id="tile-dark-kicker" x="219" y="531.24" fill="#9CA3AF" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="1">SUPPORT</text>
 <text id="tile-dark-num" x="219" y="571.16" fill="#FF4D53" font-family="Manrope, Inter, Arial, sans-serif" font-size="32" font-weight="800">24/7</text>
 <text id="tile-dark-sub" x="219" y="592.56" fill="#9CA3AF" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500">SANBS Ops link</text>
+</g>
 </g>
 <g id="donor-facts-panel">
 <rect id="facts-panel-bg" x="20" y="628" width="350" height="382" rx="22" fill="#F6F7F8" stroke="#E6E8EC" stroke-width="1"/>
@@ -566,10 +584,14 @@
   </g>
 </g>
 <g id="floating-header-controls">
+<g id="flow-back-btn">
 <circle id="back-bg" cx="41" cy="37" r="21" fill="#FFFFFF" filter="url(#sh-heavy)"/>
 <g id="back-icon" transform="translate(31.5 27.5) scale(0.7917)" fill="none" stroke="#0A0B0D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></g>
+</g>
+<g id="flow-close-btn">
 <circle id="close-bg" cx="349" cy="37" r="21" fill="#FFFFFF" filter="url(#sh-heavy)"/>
 <g id="close-icon" transform="translate(340 28) scale(0.7500)" fill="none" stroke="#0A0B0D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></g>
+</g>
 </g>
 <g id="request-sheet-surface">
 <rect id="sheet-bg" x="0" y="170" width="390" height="726" rx="28" fill="#FFFFFF" filter="url(#sh-sheet)"/>
@@ -627,11 +649,15 @@
 <g id="request-flow-footer">
 <line id="footer-top-line" x1="0" y1="784" x2="390" y2="784" stroke="#F0F1F4" stroke-width="1"/>
 <rect id="footer-bg" x="0" y="785" width="390" height="111" fill="#FFFFFF"/>
+<g id="continue-cta">
 <rect id="continue-btn" x="20" y="799" width="294" height="48" rx="24" fill="#D42127" filter="url(#sh-red)"/>
 <text id="continue-txt" x="158" y="829.2" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle">Continue</text>
 <g id="continue-arr" transform="translate(197 815) scale(0.7083)" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></g>
+</g>
+<g id="help-outline-btn-grp">
 <circle id="help-outline-btn" cx="347" cy="823" r="23" fill="#FFFFFF" stroke="#D42127" stroke-width="2"/>
 <g id="help-outline-icon" transform="translate(338 814) scale(0.7500)" fill="none" stroke="#D42127" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></g>
+</g>
 <g id="secure-shield" transform="translate(98 862) scale(0.5417)" fill="none" stroke="#0F7B4F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></g>
 <text id="secure-line" x="117" y="871.68" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="500">Free for SANBS donors · no payment</text>
 </g></g>
@@ -689,10 +715,14 @@
     </g>
   </g>
 </g>
+<g id="flow-back-btn">
 <circle id="back-bg" cx="41" cy="37" r="21" fill="#FFFFFF" filter="url(#sh-heavy)"/>
 <g id="back-icon" transform="translate(31.5 27.5) scale(0.7917)" fill="none" stroke="#0A0B0D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></g>
+</g>
+<g id="flow-close-btn">
 <circle id="close-bg" cx="349" cy="37" r="21" fill="#FFFFFF" filter="url(#sh-heavy)"/>
 <g id="close-icon" transform="translate(340 28) scale(0.7500)" fill="none" stroke="#0A0B0D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></g>
+</g>
 <rect id="sheet-bg" x="0" y="170" width="390" height="674" rx="28" fill="#FFFFFF" filter="url(#sh-sheet)"/>
 <rect id="grab-bar" x="175" y="178" width="40" height="4" rx="2" fill="#D1D5DB"/>
 <text id="step-kicker" x="20" y="205.24" fill="#D42127" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="1">BOOK A RIDE · STEP 1 OF 2</text>
@@ -757,11 +787,15 @@
 <g id="request-flow-footer">
 <line id="footer-top-line" x1="0" y1="732" x2="390" y2="732" stroke="#F0F1F4" stroke-width="1"/>
 <rect id="footer-bg" x="0" y="733" width="390" height="111" fill="#FFFFFF"/>
+<g id="continue-cta">
 <rect id="continue-btn" x="20" y="747" width="294" height="48" rx="24" fill="#D42127" filter="url(#sh-red)"/>
 <text id="continue-txt" x="158" y="777.2" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle">Continue</text>
 <g id="continue-arr" transform="translate(197 763) scale(0.7083)" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></g>
+</g>
+<g id="help-outline-btn-grp">
 <circle id="help-outline-btn" cx="347" cy="771" r="23" fill="#FFFFFF" stroke="#D42127" stroke-width="2"/>
 <g id="help-outline-icon" transform="translate(338 762) scale(0.7500)" fill="none" stroke="#D42127" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></g>
+</g>
 <g id="secure-shield" transform="translate(98 810) scale(0.5417)" fill="none" stroke="#0F7B4F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></g>
 <text id="secure-line" x="117" y="819.68" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="500">Free for SANBS donors · no payment</text>
 </g></g>
@@ -811,10 +845,14 @@
     
   </g>
 </g>
+<g id="flow-back-btn">
 <circle id="back-bg" cx="41" cy="37" r="21" fill="#FFFFFF" filter="url(#sh-heavy)"/>
 <g id="back-icon" transform="translate(31.5 27.5) scale(0.7917)" fill="none" stroke="#0A0B0D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></g>
+</g>
+<g id="flow-close-btn">
 <circle id="close-bg" cx="349" cy="37" r="21" fill="#FFFFFF" filter="url(#sh-heavy)"/>
 <g id="close-icon" transform="translate(340 28) scale(0.7500)" fill="none" stroke="#0A0B0D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></g>
+</g>
 <rect id="sheet-bg" x="0" y="170" width="390" height="674" rx="28" fill="#FFFFFF" filter="url(#sh-sheet)"/>
 <rect id="grab-bar" x="175" y="178" width="40" height="4" rx="2" fill="#D1D5DB"/>
 <text id="step-kicker" x="20" y="205.24" fill="#D42127" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="1">CONFIRM · STEP 2 OF 2</text>
@@ -847,11 +885,15 @@
 <g id="request-flow-footer">
 <line id="footer-top-line" x1="0" y1="732" x2="390" y2="732" stroke="#F0F1F4" stroke-width="1"/>
 <rect id="footer-bg" x="0" y="733" width="390" height="111" fill="#FFFFFF"/>
+<g id="submit-cta">
 <rect id="submit-btn" x="20" y="747" width="294" height="48" rx="24" fill="#D42127" filter="url(#sh-red)"/>
 <text id="submit-txt" x="152" y="777.2" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle">Request ride</text>
 <g id="submit-arr" transform="translate(208 763) scale(0.7083)" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></g>
+</g>
+<g id="help-outline-btn-grp">
 <circle id="help-outline-btn" cx="347" cy="771" r="23" fill="#FFFFFF" stroke="#D42127" stroke-width="2"/>
 <g id="help-outline-icon" transform="translate(338 762) scale(0.7500)" fill="none" stroke="#D42127" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></g>
+</g>
 <g id="secure-shield" transform="translate(98 810) scale(0.5417)" fill="none" stroke="#0F7B4F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></g>
 <text id="secure-line" x="117" y="819.68" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="500">Free for SANBS donors · no payment</text>
 </g></g>
@@ -860,8 +902,10 @@
       <text x="0" y="-12" fill="#5A606D" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700">D09 · Confirmation · Request Sent</text>
       <rect x="-2" y="-2" width="394" height="848" rx="36" fill="none" stroke="#D4D7DF" stroke-width="2"/>
       <g clip-path="url(#clip-ov-D09)"><rect id="bg" x="0" y="0" width="390" height="844" fill="#FFFFFF"/>
+<g id="confirmation-close-btn">
 <circle id="confirmation-close-bg" cx="356" cy="34" r="18" fill="#F3F4F6"/>
 <g id="confirmation-close-x" transform="translate(347 25) scale(0.7500)" fill="none" stroke="#0A0B0D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></g>
+</g>
 <g id="confirmation-check-badge">
 <circle id="halo" cx="195" cy="108" r="41" fill="#D42127" opacity="0.14"/>
 <circle id="disc" cx="195" cy="108" r="31" fill="#D42127"/>
@@ -910,9 +954,11 @@
 <text id="empty-eyebrow" x="195" y="347.24" fill="#D42127" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" text-anchor="middle" letter-spacing="1">MY JOURNEY</text>
 <text id="empty-title" x="195" y="381.12" fill="#0A0B0D" font-family="Manrope, Inter, Arial, sans-serif" font-size="24" font-weight="800" text-anchor="middle" letter-spacing="-0.6">No ride booked yet</text>
 <text id="empty-desc" x="195" y="409.44" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="middle"><tspan x="195" dy="0">Your live route, driver telemetry, and trip</tspan><tspan x="195" dy="19">progress appear here once a ride is</tspan><tspan x="195" dy="19">requested.</tspan></text>
+<g id="empty-book-cta">
 <rect id="empty-cta" x="24" y="474" width="342" height="48" rx="24" fill="#D42127" filter="url(#sh-red)"/>
 <text id="empty-cta-lbl" x="184" y="503.76" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="14.5" font-weight="700" text-anchor="middle">Book a ride</text>
 <g id="empty-cta-arr" transform="translate(236 490) scale(0.6667)" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></g>
+</g>
 <text id="empty-help-link" x="195" y="555.44" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Need help? Contact support</text>
 </g></g>
     </g>
@@ -962,11 +1008,15 @@
     </g>
 <g id="car-pin-icon" transform="translate(179 421) scale(0.7500)" fill="none" stroke="#0A0B0D" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9A3.7 3.7 0 0 0 2 12v4c0 .6.4 1 1 1h2"/><circle cx="7" cy="17" r="2"/><path d="M9 17h6"/><circle cx="17" cy="17" r="2"/></g>
 <g id="journey-top-chrome">
+<g id="journey-back-btn">
 <circle id="journey-back-bg" cx="42" cy="40" r="22" fill="#FFFFFF" filter="url(#sh-heavy)"/>
 <g id="journey-back-icon" transform="translate(32.5 30.5) scale(0.7917)" fill="none" stroke="#0A0B0D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></g>
+</g>
+<g id="route-chip-cta">
 <rect id="route-chip-bg" x="74" y="22" width="296" height="36" rx="18" fill="#12151B" stroke="#2A2F3A" stroke-width="1"/>
 <g id="route-chip-pin" transform="translate(88 34) scale(0.5000)" fill="none" stroke="#FF4D53" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></g>
 <text id="route-chip-txt" x="106" y="43.56" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600">22 West Street → Sandton</text>
+</g>
 </g>
 <g id="journey-map-controls">
 <circle id="compass-bg" cx="42" cy="157" r="22" fill="#FFFFFF" filter="url(#sh-heavy)"/>
@@ -1032,8 +1082,10 @@
         <circle cx="12" cy="18.2" r="2.8" fill="#D42127"/>
       </g>
     </g>
+<g id="journey-back-btn">
 <circle id="journey-back-bg" cx="42" cy="40" r="22" fill="#FFFFFF" filter="url(#sh-heavy)"/>
 <g id="journey-back-icon" transform="translate(32.5 30.5) scale(0.7917)" fill="none" stroke="#0A0B0D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></g>
+</g>
 <rect id="route-chip-bg" x="74" y="22" width="296" height="36" rx="18" fill="#12151B" stroke="#2A2F3A" stroke-width="1"/>
 <g id="route-chip-pin" transform="translate(88 34) scale(0.5000)" fill="none" stroke="#FF4D53" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></g>
 <text id="route-chip-txt" x="106" y="43.56" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600">22 West Street → Sandton</text>
@@ -1043,9 +1095,12 @@
 <text id="locate-lbl" x="192" y="187.88" fill="#D42127" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="800">Live</text>
 </g>
 <rect id="journey-sheet-bg" x="0" y="218" width="390" height="992" rx="28" fill="#FFFFFF" filter="url(#sh-sheet)"/>
+<g id="journey-sheet-expanded-tab">
+<rect id="tab-hit-bg" x="100" y="218" width="190" height="52" rx="16" fill="none"/>
 <rect id="grab-bar" x="175" y="226" width="40" height="4" rx="2" fill="#D1D5DB"/>
 <text id="hide-details-txt" x="184" y="256.32" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="800" text-anchor="middle">Hide details</text>
 <g id="hide-details-chev" transform="translate(231 246) scale(0.5833)" fill="none" stroke="#0A0B0D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></g>
+</g>
 <g id="journey-two-layer-card">
 <rect id="card-outer" x="20" y="280" width="350" height="314" rx="26" fill="#F3F4F6"/>
 <text id="layer-kicker" x="38" y="307.24" fill="#D42127" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="1">SR-261129-008 · OUTBOUND</text>
@@ -1164,8 +1219,10 @@
 <g id="hdr-clip" transform="translate(0 0)" clip-path="url(#clip-OV-D13-1)">
 <rect id="hdr-rect" x="0" y="-28" width="390" height="214" rx="28" fill="#0A0B0D"/>
 </g>
+<g id="arrived-back-btn">
 <circle id="arrived-back-bg" cx="40" cy="40" r="20" fill="#1C1F26"/>
 <g id="arrived-back-icon" transform="translate(31 31) scale(0.7500)" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></g>
+</g>
 <text id="arrived-eyebrow" x="20" y="87.24" fill="#FF4D53" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="1">TRIP COMPLETE · SR-261129-008</text>
 <text id="arrived-h1" x="20" y="126.16" fill="#FFFFFF" font-family="Manrope, Inter, Arial, sans-serif" font-size="32" font-weight="800" letter-spacing="-1">You arrived!</text>
 <text id="arrived-p" x="20" y="151.44" fill="#9CA3AF" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400">Thank you for donating with SANBS.</text>
@@ -1189,10 +1246,14 @@
 <text id="r-dest-v" x="60" y="399.44" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">SANBS Sandton Donor Centre</text>
 </g>
 <g id="arrived-pill-actions">
+<g id="arrived-receipt-btn">
 <rect id="btn-receipt" x="20" y="444" width="170" height="46" rx="23" fill="#F3F4F6"/>
 <text id="btn-receipt-txt" x="105" y="470.88" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="600" text-anchor="middle">View receipt</text>
+</g>
+<g id="arrived-support-btn">
 <rect id="btn-support" x="200" y="444" width="170" height="46" rx="23" fill="#F3F4F6"/>
 <text id="btn-support-txt" x="285" y="470.88" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="600" text-anchor="middle">Trip support</text>
+</g>
 </g>
 <g id="arrived-done-btn">
 <rect id="done-bg" x="20" y="504" width="350" height="48" rx="24" fill="#D42127" filter="url(#sh-red)"/>
@@ -1299,10 +1360,14 @@
 <text id="avatar-large-txt" x="195" y="79.12" fill="#FFFFFF" font-family="Manrope, Inter, Arial, sans-serif" font-size="24" font-weight="800" text-anchor="middle">TM</text>
 <text id="profile-name" x="195" y="144.88" fill="#0A0B0D" font-family="Manrope, Inter, Arial, sans-serif" font-size="26" font-weight="800" text-anchor="middle" letter-spacing="-0.7">Thabo Mokoena</text>
 <text id="profile-sub" x="195" y="167.44" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="middle">082 555 0142 · SANBS Donor</text>
+<g id="profile-edit-btn">
 <rect id="btn-edit" x="20" y="186" width="170" height="46" rx="23" fill="#D42127" filter="url(#sh-red)"/>
 <text id="btn-edit-txt" x="105" y="212.88" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle">Edit profile</text>
+</g>
+<g id="profile-book-btn">
 <rect id="btn-book" x="200" y="186" width="170" height="46" rx="23" fill="#0A0B0D"/>
 <text id="btn-book-txt" x="285" y="212.88" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle">Book a ride</text>
+</g>
 </g>
 <g id="profile-dark-metrics">
 <rect id="m-bg" x="20" y="248" width="350" height="94" rx="24" fill="#0A0B0D"/>
@@ -1317,20 +1382,26 @@
 </g>
 <g id="profile-settings-stack">
 <text id="group-label" x="20" y="371.24" fill="#5A606D" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="0.9">SAVED SETTINGS</text>
+<g id="profile-row-phone">
 <rect id="row-1" x="20" y="384" width="350" height="68" rx="20" fill="#F3F4F6"/>
 <text id="row-1-k" x="38" y="408.68" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400">Mobile number</text>
 <text id="row-1-v" x="38" y="428.88" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700">082 555 0142</text>
 <g id="row-1-arr" transform="translate(338 410) scale(0.6667)" fill="none" stroke="#5A606D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></g>
+</g>
+<g id="profile-row-pickup">
 <rect id="row-2" x="20" y="460" width="350" height="76" rx="20" fill="#F3F4F6"/>
 <text id="row-2-k" x="38" y="484.68" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400">Saved pickup</text>
 <text id="row-2-v" x="38" y="504.88" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700"><tspan x="38" dy="0">22 West Street, Sandown, Sandton,</tspan><tspan x="38" dy="18">Johannesburg</tspan></text>
+</g>
 <rect id="row-3" x="20" y="544" width="350" height="68" rx="20" fill="#F3F4F6"/>
 <text id="row-3-k" x="38" y="568.68" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400">In-app status updates</text>
 <text id="row-3-v" x="38" y="588.88" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700">On · synced with SANBS Ops</text>
+<g id="profile-row-support">
 <rect id="row-4" x="20" y="620" width="350" height="68" rx="20" fill="#F3F4F6"/>
 <text id="row-4-k" x="38" y="644.68" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400">Support &amp; dispatch</text>
 <text id="row-4-v" x="38" y="664.88" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700">Transport help</text>
 <g id="row-4-arr" transform="translate(338 646) scale(0.6667)" fill="none" stroke="#5A606D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></g>
+</g>
 </g>
 <g id="donor-profile-foot">
 <g id="foot-shield" transform="translate(20 706) scale(0.5833)" fill="none" stroke="#5A606D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></g>
@@ -1377,8 +1448,10 @@
 <g id="sup-phone-icon" transform="translate(46 183) scale(0.7500)" fill="none" stroke="#0A0B0D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></g>
 <text id="sup-title" x="86" y="184.88" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700">SANBS transport support</text>
 <text id="sup-sub" x="86" y="203.68" fill="#9CA3AF" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400">SR-261129-008 · shared with Ops</text>
+<g id="support-report-btn">
 <rect id="sup-btn" x="268" y="174" width="88" height="36" rx="18" fill="#FFFFFF"/>
 <text id="sup-btn-txt" x="312" y="195.12" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="700" text-anchor="middle">Report issue</text>
+</g>
 </g>
 <g id="help-action-list">
 <g id="help-action-1">
@@ -1429,8 +1502,10 @@
 <rect id="modal-card" x="18" y="224" width="354" height="396" rx="24" fill="#FFFFFF" filter="url(#sh-heavy)"/>
 <text id="modal-title" x="40" y="262.72" fill="#0A0B0D" font-family="Manrope, Inter, Arial, sans-serif" font-size="19" font-weight="800">Edit contact details</text>
 <text id="modal-sub" x="40" y="285" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="400"><tspan x="40" dy="0">These details will be used for future transport</tspan><tspan x="40" dy="18">requests. Existing trips keep their record.</tspan></text>
+<g id="modal-close-btn">
 <circle id="modal-close-bg" cx="340" cy="260" r="17" fill="#F3F4F6"/>
 <g id="modal-close-x" transform="translate(332 252) scale(0.6667)" fill="none" stroke="#0A0B0D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></g>
+</g>
 <line id="modal-hdr-line" x1="18" y1="324" x2="372" y2="324" stroke="#E6E8EC" stroke-width="1"/>
 <g id="field-fullname">
 <text id="field-label" x="40" y="354.56" fill="#181A20" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600">Full name</text>
@@ -1446,11 +1521,15 @@
 <g id="modal-ftr-clip" transform="translate(18 541)" clip-path="url(#clip-OV-D17-1)">
 <rect id="modal-ftr-bg" x="0" y="-24" width="354" height="103" rx="24" fill="#F3F4F6"/>
 </g>
+<g id="modal-cancel-btn">
 <rect id="btn-cancel" x="102" y="558" width="96" height="44" rx="22" fill="#FFFFFF" stroke="#D4D7DF" stroke-width="1"/>
 <text id="btn-cancel-txt" x="150" y="583.88" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="600" text-anchor="middle">Cancel</text>
+</g>
+<g id="modal-primary-btn">
 <rect id="btn-save" x="208" y="558" width="142" height="44" rx="22" fill="#D42127" filter="url(#sh-red)"/>
 <text id="btn-save-txt" x="270" y="583.88" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle">Save details</text>
 <g id="btn-save-chk" transform="translate(320 572.5) scale(0.6250)" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></g>
+</g>
 </g></g>
     </g>
   <g id="D18 · Modal · Change Pickup Location" transform="translate(956 6204)">
@@ -1463,8 +1542,10 @@
 <rect id="modal-card" x="18" y="128" width="354" height="588" rx="24" fill="#FFFFFF" filter="url(#sh-heavy)"/>
 <text id="modal-title" x="40" y="166.72" fill="#0A0B0D" font-family="Manrope, Inter, Arial, sans-serif" font-size="19" font-weight="800">Change pickup location</text>
 <text id="modal-sub" x="40" y="189" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="400"><tspan x="40" dy="0">This updates SR-261129-008 and notifies all</tspan><tspan x="40" dy="18">journey roles.</tspan></text>
+<g id="modal-close-btn">
 <circle id="modal-close-bg" cx="340" cy="164" r="17" fill="#F3F4F6"/>
 <g id="modal-close-x" transform="translate(332 156) scale(0.6667)" fill="none" stroke="#0A0B0D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></g>
+</g>
 <line id="modal-hdr-line" x1="18" y1="226" x2="372" y2="226" stroke="#E6E8EC" stroke-width="1"/>
 <g id="field-pickup-addr">
 <text id="field-label" x="40" y="254.56" fill="#181A20" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600">Pickup address</text>
@@ -1530,11 +1611,15 @@
 <g id="modal-ftr-clip" transform="translate(18 637)" clip-path="url(#clip-OV-D18-3)">
 <rect id="modal-ftr-bg" x="0" y="-24" width="354" height="103" rx="24" fill="#F3F4F6"/>
 </g>
+<g id="modal-cancel-btn">
 <rect id="btn-cancel" x="90" y="654" width="96" height="44" rx="22" fill="#FFFFFF" stroke="#D4D7DF" stroke-width="1"/>
 <text id="btn-cancel-txt" x="138" y="679.88" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="600" text-anchor="middle">Cancel</text>
+</g>
+<g id="modal-primary-btn">
 <rect id="btn-save" x="196" y="654" width="154" height="44" rx="22" fill="#D42127" filter="url(#sh-red)"/>
 <text id="btn-save-txt" x="265" y="679.88" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle">Save location</text>
 <g id="btn-save-chk" transform="translate(320 668.5) scale(0.6250)" fill="none" stroke="#FFFFFF" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></g>
+</g>
 </g></g>
     </g>
   <g id="D19 · Modal · Report a Journey Issue" transform="translate(1402 6204)">
@@ -1547,8 +1632,10 @@
 <rect id="modal-card" x="18" y="174" width="354" height="496" rx="24" fill="#FFFFFF" filter="url(#sh-heavy)"/>
 <text id="modal-title" x="40" y="212.72" fill="#0A0B0D" font-family="Manrope, Inter, Arial, sans-serif" font-size="19" font-weight="800">Report a journey issue</text>
 <text id="modal-sub" x="40" y="235" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="400"><tspan x="40" dy="0">Your message goes to SANBS transport support,</tspan><tspan x="40" dy="18">not your driver alone.</tspan></text>
+<g id="modal-close-btn">
 <circle id="modal-close-bg" cx="340" cy="210" r="17" fill="#F3F4F6"/>
 <g id="modal-close-x" transform="translate(332 202) scale(0.6667)" fill="none" stroke="#0A0B0D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></g>
+</g>
 <line id="modal-hdr-line" x1="18" y1="272" x2="372" y2="272" stroke="#E6E8EC" stroke-width="1"/>
 <g id="field-category">
 <text id="field-label" x="40" y="300.56" fill="#181A20" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600">What happened?</text>
@@ -1568,11 +1655,15 @@
 <g id="modal-ftr-clip" transform="translate(18 591)" clip-path="url(#clip-OV-D19-1)">
 <rect id="modal-ftr-bg" x="0" y="-24" width="354" height="103" rx="24" fill="#F3F4F6"/>
 </g>
+<g id="modal-cancel-btn">
 <rect id="btn-cancel" x="78" y="608" width="92" height="44" rx="22" fill="#FFFFFF" stroke="#D4D7DF" stroke-width="1"/>
 <text id="btn-cancel-txt" x="124" y="633.88" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="600" text-anchor="middle">Cancel</text>
+</g>
+<g id="modal-primary-btn">
 <rect id="btn-send" x="180" y="608" width="170" height="44" rx="22" fill="#D42127" filter="url(#sh-red)"/>
 <g id="btn-send-ico" transform="translate(194 623) scale(0.5833)" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></g>
 <text id="btn-send-txt" x="274" y="633.88" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle">Send issue report</text>
+</g>
 </g></g>
     </g>
 </svg>

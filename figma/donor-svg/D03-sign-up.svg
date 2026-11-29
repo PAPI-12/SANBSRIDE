@@ -25,7 +25,10 @@
 <g id="auth-mode-switch">
 <rect id="switch-track" x="204" y="64" width="148" height="42" rx="21" fill="#F3F4F6"/>
 <rect id="switch-active" x="278" y="68" width="70" height="34" rx="17" fill="#0A0B0D"/>
+<g id="switch-signin-hit">
+<rect id="switch-signin-bg" x="208" y="68" width="70" height="34" rx="17" fill="none"/>
 <text id="switch-signin" x="241" y="88.56" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Sign in</text>
+</g>
 <text id="switch-signup" x="313" y="88.56" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Sign up</text>
 </g>
 <text id="signup-title" x="38" y="148.88" fill="#0A0B0D" font-family="Manrope, Inter, Arial, sans-serif" font-size="26" font-weight="800" letter-spacing="-0.9">Create account</text>

@@ -56,10 +56,14 @@
     
   </g>
 </g>
+<g id="flow-back-btn">
 <circle id="back-bg" cx="41" cy="37" r="21" fill="#FFFFFF" filter="url(#sh-heavy)"/>
 <g id="back-icon" transform="translate(31.5 27.5) scale(0.7917)" fill="none" stroke="#0A0B0D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></g>
+</g>
+<g id="flow-close-btn">
 <circle id="close-bg" cx="349" cy="37" r="21" fill="#FFFFFF" filter="url(#sh-heavy)"/>
 <g id="close-icon" transform="translate(340 28) scale(0.7500)" fill="none" stroke="#0A0B0D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></g>
+</g>
 <rect id="sheet-bg" x="0" y="170" width="390" height="674" rx="28" fill="#FFFFFF" filter="url(#sh-sheet)"/>
 <rect id="grab-bar" x="175" y="178" width="40" height="4" rx="2" fill="#D1D5DB"/>
 <text id="step-kicker" x="20" y="205.24" fill="#D42127" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="1">CONFIRM · STEP 2 OF 2</text>
@@ -92,11 +96,15 @@
 <g id="request-flow-footer">
 <line id="footer-top-line" x1="0" y1="732" x2="390" y2="732" stroke="#F0F1F4" stroke-width="1"/>
 <rect id="footer-bg" x="0" y="733" width="390" height="111" fill="#FFFFFF"/>
+<g id="submit-cta">
 <rect id="submit-btn" x="20" y="747" width="294" height="48" rx="24" fill="#D42127" filter="url(#sh-red)"/>
 <text id="submit-txt" x="152" y="777.2" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="15" font-weight="700" text-anchor="middle">Request ride</text>
 <g id="submit-arr" transform="translate(208 763) scale(0.7083)" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></g>
+</g>
+<g id="help-outline-btn-grp">
 <circle id="help-outline-btn" cx="347" cy="771" r="23" fill="#FFFFFF" stroke="#D42127" stroke-width="2"/>
 <g id="help-outline-icon" transform="translate(338 762) scale(0.7500)" fill="none" stroke="#D42127" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></g>
+</g>
 <g id="secure-shield" transform="translate(98 810) scale(0.5417)" fill="none" stroke="#0F7B4F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></g>
 <text id="secure-line" x="117" y="819.68" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="500">Free for SANBS donors · no payment</text>
 </g>

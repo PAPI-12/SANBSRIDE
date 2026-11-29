@@ -13,8 +13,10 @@
   </defs>
   <g id="D09 · Confirmation · Request Sent" clip-path="url(#clip-D09-root)">
     <rect id="bg" x="0" y="0" width="390" height="844" fill="#FFFFFF"/>
+<g id="confirmation-close-btn">
 <circle id="confirmation-close-bg" cx="356" cy="34" r="18" fill="#F3F4F6"/>
 <g id="confirmation-close-x" transform="translate(347 25) scale(0.7500)" fill="none" stroke="#0A0B0D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></g>
+</g>
 <g id="confirmation-check-badge">
 <circle id="halo" cx="195" cy="108" r="41" fill="#D42127" opacity="0.14"/>
 <circle id="disc" cx="195" cy="108" r="31" fill="#D42127"/>

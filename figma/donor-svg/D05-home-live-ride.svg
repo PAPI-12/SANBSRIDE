@@ -64,14 +64,18 @@
 </g>
 </g>
 <g id="donor-bento-stats">
+<g id="bento-tile-trips">
 <rect id="tile-light-bg" x="20" y="504" width="169" height="108" rx="24" fill="#F3F4F6"/>
 <text id="tile-light-kicker" x="38" y="531.24" fill="#5A606D" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="1">TRIPS</text>
 <text id="tile-light-num" x="38" y="571.16" fill="#0A0B0D" font-family="Manrope, Inter, Arial, sans-serif" font-size="32" font-weight="800">3</text>
 <text id="tile-light-sub" x="38" y="592.56" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500">View receipts</text>
+</g>
+<g id="bento-tile-support">
 <rect id="tile-dark-bg" x="201" y="504" width="169" height="108" rx="24" fill="#0A0B0D"/>
 <text id="tile-dark-kicker" x="219" y="531.24" fill="#9CA3AF" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="1">SUPPORT</text>
 <text id="tile-dark-num" x="219" y="571.16" fill="#FF4D53" font-family="Manrope, Inter, Arial, sans-serif" font-size="32" font-weight="800">24/7</text>
 <text id="tile-dark-sub" x="219" y="592.56" fill="#9CA3AF" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="500">SANBS Ops link</text>
+</g>
 </g>
 <g id="donor-facts-panel">
 <rect id="facts-panel-bg" x="20" y="628" width="350" height="382" rx="22" fill="#F6F7F8" stroke="#E6E8EC" stroke-width="1"/>

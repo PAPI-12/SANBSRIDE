@@ -20,8 +20,10 @@
 <rect id="modal-card" x="18" y="174" width="354" height="496" rx="24" fill="#FFFFFF" filter="url(#sh-heavy)"/>
 <text id="modal-title" x="40" y="212.72" fill="#0A0B0D" font-family="Manrope, Inter, Arial, sans-serif" font-size="19" font-weight="800">Report a journey issue</text>
 <text id="modal-sub" x="40" y="235" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="400"><tspan x="40" dy="0">Your message goes to SANBS transport support,</tspan><tspan x="40" dy="18">not your driver alone.</tspan></text>
+<g id="modal-close-btn">
 <circle id="modal-close-bg" cx="340" cy="210" r="17" fill="#F3F4F6"/>
 <g id="modal-close-x" transform="translate(332 202) scale(0.6667)" fill="none" stroke="#0A0B0D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></g>
+</g>
 <line id="modal-hdr-line" x1="18" y1="272" x2="372" y2="272" stroke="#E6E8EC" stroke-width="1"/>
 <g id="field-category">
 <text id="field-label" x="40" y="300.56" fill="#181A20" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600">What happened?</text>
@@ -41,11 +43,15 @@
 <g id="modal-ftr-clip" transform="translate(18 591)" clip-path="url(#clip-D19-1)">
 <rect id="modal-ftr-bg" x="0" y="-24" width="354" height="103" rx="24" fill="#F3F4F6"/>
 </g>
+<g id="modal-cancel-btn">
 <rect id="btn-cancel" x="78" y="608" width="92" height="44" rx="22" fill="#FFFFFF" stroke="#D4D7DF" stroke-width="1"/>
 <text id="btn-cancel-txt" x="124" y="633.88" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="600" text-anchor="middle">Cancel</text>
+</g>
+<g id="modal-primary-btn">
 <rect id="btn-send" x="180" y="608" width="170" height="44" rx="22" fill="#D42127" filter="url(#sh-red)"/>
 <g id="btn-send-ico" transform="translate(194 623) scale(0.5833)" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></g>
 <text id="btn-send-txt" x="274" y="633.88" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle">Send issue report</text>
+</g>
 </g>
   </g>
 </svg>

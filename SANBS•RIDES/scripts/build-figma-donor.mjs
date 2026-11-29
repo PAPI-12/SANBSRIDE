@@ -25,6 +25,7 @@ const repoDir = path.resolve(rootDir, '..');
 const pluginDir = path.join(repoDir, 'figma', 'donor-plugin');
 const svgOutDir = path.join(repoDir, 'figma', 'donor-svg');
 const docsOutPath = path.join(repoDir, 'figma', 'DONOR-SCREENS.md');
+const protoDocsOutPath = path.join(repoDir, 'figma', 'DONOR-PROTOTYPE-FLOWS.md');
 
 fs.mkdirSync(pluginDir, { recursive: true });
 fs.mkdirSync(svgOutDir, { recursive: true });
@@ -572,7 +573,10 @@ function buildScreens() {
             N.rect('switch-track', 204, 114, 148, 42, { fill: COLORS.paper2, r: 999 }),
             N.rect('switch-active', 208, 118, 70, 34, { fill: COLORS.carbon, r: 999 }),
             N.text('switch-signin', 243, 128, 'Sign in', { family: 'Inter', weight: 600, size: 12, color: COLORS.white, align: 'center' }),
-            N.text('switch-signup', 313, 128, 'Sign up', { family: 'Inter', weight: 600, size: 12, color: COLORS.muted, align: 'center' }),
+            N.group('switch-signup-hit', [
+              N.rect('switch-signup-bg', 278, 118, 70, 34, { fill: 'none', r: 999 }),
+              N.text('switch-signup', 313, 128, 'Sign up', { family: 'Inter', weight: 600, size: 12, color: COLORS.muted, align: 'center' }),
+            ]),
           ]),
           N.text('signin-title', 38, 178, 'Sign in', { family: 'Manrope', weight: 800, size: 26, color: COLORS.ink, letterSpacing: -0.9 }),
           N.text('signin-sub', 38, 212, 'Choose your workspace to continue.', { family: 'Inter', weight: 400, size: 13.5, color: COLORS.muted }),
@@ -612,7 +616,10 @@ function buildScreens() {
         N.group('auth-mode-switch', [
           N.rect('switch-track', 204, 64, 148, 42, { fill: COLORS.paper2, r: 999 }),
           N.rect('switch-active', 278, 68, 70, 34, { fill: COLORS.carbon, r: 999 }),
-          N.text('switch-signin', 241, 78, 'Sign in', { family: 'Inter', weight: 600, size: 12, color: COLORS.muted, align: 'center' }),
+          N.group('switch-signin-hit', [
+            N.rect('switch-signin-bg', 208, 68, 70, 34, { fill: 'none', r: 999 }),
+            N.text('switch-signin', 241, 78, 'Sign in', { family: 'Inter', weight: 600, size: 12, color: COLORS.muted, align: 'center' }),
+          ]),
           N.text('switch-signup', 313, 78, 'Sign up', { family: 'Inter', weight: 600, size: 12, color: COLORS.white, align: 'center' }),
         ]),
         N.text('signup-title', 38, 126, 'Create account', { family: 'Manrope', weight: 800, size: 26, color: COLORS.ink, letterSpacing: -0.9 }),
@@ -663,29 +670,36 @@ function buildScreens() {
         stealthRouteMap('donor-stealth-map-card', 20, 146, 350, 184, 26, { progress: 0.22, actionLabel: 'Confirm' }),
         ctaBanner('donor-cta-banner', 20, 346, 350, 'Book a ride', 'Sandton · 10:00', false),
         N.group('donor-bento-stats', [
-          N.rect('tile-light-bg', 20, 428, 169, 108, { fill: COLORS.paper2, r: 24 }),
-          N.text('tile-light-kicker', 38, 446, 'DONOR TRIPS', { family: 'JetBrains Mono', weight: 700, size: 10.5, color: COLORS.muted, letterSpacing: 1.0 }),
-          N.text('tile-light-num', 38, 467, '3', { family: 'Manrope', weight: 800, size: 32, color: COLORS.ink }),
-          N.text('tile-light-sub', 38, 506, 'View ride history', { family: 'Inter', weight: 500, size: 12, color: COLORS.muted }),
-          N.rect('tile-dark-bg', 201, 428, 169, 108, { fill: COLORS.carbon, r: 24 }),
-          N.text('tile-dark-kicker', 219, 446, 'NEXT SLOT', { family: 'JetBrains Mono', weight: 700, size: 10.5, color: COLORS.mutedOnDark, letterSpacing: 1.0 }),
-          N.text('tile-dark-num', 219, 467, '10:00', { family: 'Manrope', weight: 800, size: 32, color: COLORS.accentBright }),
-          N.text('tile-dark-sub', 219, 506, 'Free donor return', { family: 'Inter', weight: 500, size: 12, color: COLORS.mutedOnDark }),
+          N.group('bento-tile-trips', [
+            N.rect('tile-light-bg', 20, 428, 169, 108, { fill: COLORS.paper2, r: 24 }),
+            N.text('tile-light-kicker', 38, 446, 'DONOR TRIPS', { family: 'JetBrains Mono', weight: 700, size: 10.5, color: COLORS.muted, letterSpacing: 1.0 }),
+            N.text('tile-light-num', 38, 467, '3', { family: 'Manrope', weight: 800, size: 32, color: COLORS.ink }),
+            N.text('tile-light-sub', 38, 506, 'View ride history', { family: 'Inter', weight: 500, size: 12, color: COLORS.muted }),
+          ]),
+          N.group('bento-tile-slot', [
+            N.rect('tile-dark-bg', 201, 428, 169, 108, { fill: COLORS.carbon, r: 24 }),
+            N.text('tile-dark-kicker', 219, 446, 'NEXT SLOT', { family: 'JetBrains Mono', weight: 700, size: 10.5, color: COLORS.mutedOnDark, letterSpacing: 1.0 }),
+            N.text('tile-dark-num', 219, 467, '10:00', { family: 'Manrope', weight: 800, size: 32, color: COLORS.accentBright }),
+            N.text('tile-dark-sub', 219, 506, 'Free donor return', { family: 'Inter', weight: 500, size: 12, color: COLORS.mutedOnDark }),
+          ]),
         ]),
         N.group('donor-home-shortcuts', [
-          N.rect('row-1-bg', 20, 552, 350, 66, { fill: COLORS.paper4, r: 20 }),
-          N.circle('row-1-icon-bg', 55, 585, 19, { fill: COLORS.white }),
-          N.icon('row-1-icon', 'history', 46.5, 576.5, 17, COLORS.ink, 2),
-          N.text('row-1-title', 86, 569, 'My Trips', { family: 'Inter', weight: 700, size: 13.5, color: COLORS.ink }),
-          N.text('row-1-sub', 86, 589, '3 logged in account', { family: 'Inter', weight: 400, size: 11.5, color: COLORS.muted }),
-          N.icon('row-1-chev', 'chevron-right', 338, 577, 16, COLORS.muted, 2),
-
-          N.rect('row-2-bg', 20, 626, 350, 66, { fill: COLORS.paper4, r: 20 }),
-          N.circle('row-2-icon-bg', 55, 659, 19, { fill: COLORS.white }),
-          N.icon('row-2-icon', 'circle-help', 46.5, 650.5, 17, COLORS.ink, 2),
-          N.text('row-2-title', 86, 643, 'Transport support', { family: 'Inter', weight: 700, size: 13.5, color: COLORS.ink }),
-          N.text('row-2-sub', 86, 663, 'Pickup updates & dispatch help', { family: 'Inter', weight: 400, size: 11.5, color: COLORS.muted }),
-          N.icon('row-2-chev', 'chevron-right', 338, 651, 16, COLORS.muted, 2),
+          N.group('shortcut-row-trips', [
+            N.rect('row-1-bg', 20, 552, 350, 66, { fill: COLORS.paper4, r: 20 }),
+            N.circle('row-1-icon-bg', 55, 585, 19, { fill: COLORS.white }),
+            N.icon('row-1-icon', 'history', 46.5, 576.5, 17, COLORS.ink, 2),
+            N.text('row-1-title', 86, 569, 'My Trips', { family: 'Inter', weight: 700, size: 13.5, color: COLORS.ink }),
+            N.text('row-1-sub', 86, 589, '3 logged in account', { family: 'Inter', weight: 400, size: 11.5, color: COLORS.muted }),
+            N.icon('row-1-chev', 'chevron-right', 338, 577, 16, COLORS.muted, 2),
+          ]),
+          N.group('shortcut-row-support', [
+            N.rect('row-2-bg', 20, 626, 350, 66, { fill: COLORS.paper4, r: 20 }),
+            N.circle('row-2-icon-bg', 55, 659, 19, { fill: COLORS.white }),
+            N.icon('row-2-icon', 'circle-help', 46.5, 650.5, 17, COLORS.ink, 2),
+            N.text('row-2-title', 86, 643, 'Transport support', { family: 'Inter', weight: 700, size: 13.5, color: COLORS.ink }),
+            N.text('row-2-sub', 86, 663, 'Pickup updates & dispatch help', { family: 'Inter', weight: 400, size: 11.5, color: COLORS.muted }),
+            N.icon('row-2-chev', 'chevron-right', 338, 651, 16, COLORS.muted, 2),
+          ]),
         ]),
         facts.node,
         ready.node,
@@ -748,14 +762,18 @@ function buildScreens() {
         ]),
 
         N.group('donor-bento-stats', [
-          N.rect('tile-light-bg', 20, 504, 169, 108, { fill: COLORS.paper2, r: 24 }),
-          N.text('tile-light-kicker', 38, 522, 'TRIPS', { family: 'JetBrains Mono', weight: 700, size: 10.5, color: COLORS.muted, letterSpacing: 1.0 }),
-          N.text('tile-light-num', 38, 543, '3', { family: 'Manrope', weight: 800, size: 32, color: COLORS.ink }),
-          N.text('tile-light-sub', 38, 582, 'View receipts', { family: 'Inter', weight: 500, size: 12, color: COLORS.muted }),
-          N.rect('tile-dark-bg', 201, 504, 169, 108, { fill: COLORS.carbon, r: 24 }),
-          N.text('tile-dark-kicker', 219, 522, 'SUPPORT', { family: 'JetBrains Mono', weight: 700, size: 10.5, color: COLORS.mutedOnDark, letterSpacing: 1.0 }),
-          N.text('tile-dark-num', 219, 543, '24/7', { family: 'Manrope', weight: 800, size: 32, color: COLORS.accentBright }),
-          N.text('tile-dark-sub', 219, 582, 'SANBS Ops link', { family: 'Inter', weight: 500, size: 12, color: COLORS.mutedOnDark }),
+          N.group('bento-tile-trips', [
+            N.rect('tile-light-bg', 20, 504, 169, 108, { fill: COLORS.paper2, r: 24 }),
+            N.text('tile-light-kicker', 38, 522, 'TRIPS', { family: 'JetBrains Mono', weight: 700, size: 10.5, color: COLORS.muted, letterSpacing: 1.0 }),
+            N.text('tile-light-num', 38, 543, '3', { family: 'Manrope', weight: 800, size: 32, color: COLORS.ink }),
+            N.text('tile-light-sub', 38, 582, 'View receipts', { family: 'Inter', weight: 500, size: 12, color: COLORS.muted }),
+          ]),
+          N.group('bento-tile-support', [
+            N.rect('tile-dark-bg', 201, 504, 169, 108, { fill: COLORS.carbon, r: 24 }),
+            N.text('tile-dark-kicker', 219, 522, 'SUPPORT', { family: 'JetBrains Mono', weight: 700, size: 10.5, color: COLORS.mutedOnDark, letterSpacing: 1.0 }),
+            N.text('tile-dark-num', 219, 543, '24/7', { family: 'Manrope', weight: 800, size: 32, color: COLORS.accentBright }),
+            N.text('tile-dark-sub', 219, 582, 'SANBS Ops link', { family: 'Inter', weight: 500, size: 12, color: COLORS.mutedOnDark }),
+          ]),
         ]),
         facts.node,
         circularDock(totalH - 88, 'home'),
@@ -775,10 +793,14 @@ function buildScreens() {
       N.rect('bg', 0, 0, 390, 896, { fill: COLORS.white }),
       stealthCentrePickerMap('request-flow-map-header', 0, 0, 390, 190),
       N.group('floating-header-controls', [
-        N.circle('back-bg', 41, 37, 21, { fill: COLORS.white, shadow: 'heavy' }),
-        N.icon('back-icon', 'arrow-left', 31.5, 27.5, 19, COLORS.ink, 2),
-        N.circle('close-bg', 349, 37, 21, { fill: COLORS.white, shadow: 'heavy' }),
-        N.icon('close-icon', 'x', 340, 28, 18, COLORS.ink, 2),
+        N.group('flow-back-btn', [
+          N.circle('back-bg', 41, 37, 21, { fill: COLORS.white, shadow: 'heavy' }),
+          N.icon('back-icon', 'arrow-left', 31.5, 27.5, 19, COLORS.ink, 2),
+        ]),
+        N.group('flow-close-btn', [
+          N.circle('close-bg', 349, 37, 21, { fill: COLORS.white, shadow: 'heavy' }),
+          N.icon('close-icon', 'x', 340, 28, 18, COLORS.ink, 2),
+        ]),
       ]),
       N.group('request-sheet-surface', [
         N.rect('sheet-bg', 0, 170, 390, 726, { fill: COLORS.white, r: 28, shadow: 'sheet' }),
@@ -829,11 +851,15 @@ function buildScreens() {
       N.group('request-flow-footer', [
         N.line('footer-top-line', 0, 784, 390, 784, { stroke: '#F0F1F4', strokeWidth: 1 }),
         N.rect('footer-bg', 0, 785, 390, 111, { fill: COLORS.white }),
-        N.rect('continue-btn', 20, 799, 294, 48, { fill: COLORS.accent, r: 999, shadow: 'red' }),
-        N.text('continue-txt', 158, 816, 'Continue', { family: 'Inter', weight: 700, size: 15, color: COLORS.white, align: 'center' }),
-        N.icon('continue-arr', 'arrow-right', 197, 815, 17, COLORS.white, 2.2),
-        N.circle('help-outline-btn', 347, 823, 23, { fill: COLORS.white, stroke: COLORS.accent, strokeWidth: 2 }),
-        N.icon('help-outline-icon', 'circle-help', 338, 814, 18, COLORS.accent, 2),
+        N.group('continue-cta', [
+          N.rect('continue-btn', 20, 799, 294, 48, { fill: COLORS.accent, r: 999, shadow: 'red' }),
+          N.text('continue-txt', 158, 816, 'Continue', { family: 'Inter', weight: 700, size: 15, color: COLORS.white, align: 'center' }),
+          N.icon('continue-arr', 'arrow-right', 197, 815, 17, COLORS.white, 2.2),
+        ]),
+        N.group('help-outline-btn-grp', [
+          N.circle('help-outline-btn', 347, 823, 23, { fill: COLORS.white, stroke: COLORS.accent, strokeWidth: 2 }),
+          N.icon('help-outline-icon', 'circle-help', 338, 814, 18, COLORS.accent, 2),
+        ]),
         N.icon('secure-shield', 'shield-check', 98, 862, 13, COLORS.ok, 2),
         N.text('secure-line', 117, 862, 'Free for SANBS donors · no payment', { family: 'Inter', weight: 500, size: 11, color: COLORS.muted }),
       ]),
@@ -876,10 +902,14 @@ function buildScreens() {
       return [
         N.rect('bg', 0, 0, 390, 844, { fill: COLORS.white }),
         stealthCentrePickerMap('request-flow-map-header', 0, 0, 390, 190),
-        N.circle('back-bg', 41, 37, 21, { fill: COLORS.white, shadow: 'heavy' }),
-        N.icon('back-icon', 'arrow-left', 31.5, 27.5, 19, COLORS.ink, 2),
-        N.circle('close-bg', 349, 37, 21, { fill: COLORS.white, shadow: 'heavy' }),
-        N.icon('close-icon', 'x', 340, 28, 18, COLORS.ink, 2),
+        N.group('flow-back-btn', [
+          N.circle('back-bg', 41, 37, 21, { fill: COLORS.white, shadow: 'heavy' }),
+          N.icon('back-icon', 'arrow-left', 31.5, 27.5, 19, COLORS.ink, 2),
+        ]),
+        N.group('flow-close-btn', [
+          N.circle('close-bg', 349, 37, 21, { fill: COLORS.white, shadow: 'heavy' }),
+          N.icon('close-icon', 'x', 340, 28, 18, COLORS.ink, 2),
+        ]),
         N.rect('sheet-bg', 0, 170, 390, 674, { fill: COLORS.white, r: 28, shadow: 'sheet' }),
         N.rect('grab-bar', 175, 178, 40, 4, { fill: '#D1D5DB', r: 999 }),
         N.text('step-kicker', 20, 196, 'BOOK A RIDE · STEP 1 OF 2', { family: 'JetBrains Mono', weight: 700, size: 10.5, color: COLORS.accent, letterSpacing: 1.0 }),
@@ -904,11 +934,15 @@ function buildScreens() {
         N.group('request-flow-footer', [
           N.line('footer-top-line', 0, 732, 390, 732, { stroke: '#F0F1F4', strokeWidth: 1 }),
           N.rect('footer-bg', 0, 733, 390, 111, { fill: COLORS.white }),
-          N.rect('continue-btn', 20, 747, 294, 48, { fill: COLORS.accent, r: 999, shadow: 'red' }),
-          N.text('continue-txt', 158, 764, 'Continue', { family: 'Inter', weight: 700, size: 15, color: COLORS.white, align: 'center' }),
-          N.icon('continue-arr', 'arrow-right', 197, 763, 17, COLORS.white, 2.2),
-          N.circle('help-outline-btn', 347, 771, 23, { fill: COLORS.white, stroke: COLORS.accent, strokeWidth: 2 }),
-          N.icon('help-outline-icon', 'circle-help', 338, 762, 18, COLORS.accent, 2),
+          N.group('continue-cta', [
+            N.rect('continue-btn', 20, 747, 294, 48, { fill: COLORS.accent, r: 999, shadow: 'red' }),
+            N.text('continue-txt', 158, 764, 'Continue', { family: 'Inter', weight: 700, size: 15, color: COLORS.white, align: 'center' }),
+            N.icon('continue-arr', 'arrow-right', 197, 763, 17, COLORS.white, 2.2),
+          ]),
+          N.group('help-outline-btn-grp', [
+            N.circle('help-outline-btn', 347, 771, 23, { fill: COLORS.white, stroke: COLORS.accent, strokeWidth: 2 }),
+            N.icon('help-outline-icon', 'circle-help', 338, 762, 18, COLORS.accent, 2),
+          ]),
           N.icon('secure-shield', 'shield-check', 98, 810, 13, COLORS.ok, 2),
           N.text('secure-line', 117, 810, 'Free for SANBS donors · no payment', { family: 'Inter', weight: 500, size: 11, color: COLORS.muted }),
         ]),
@@ -927,10 +961,14 @@ function buildScreens() {
     build: () => [
       N.rect('bg', 0, 0, 390, 844, { fill: COLORS.white }),
       stealthRouteMap('confirm-route-map-header', 0, 0, 390, 190, 0, { progress: 0.14 }),
-      N.circle('back-bg', 41, 37, 21, { fill: COLORS.white, shadow: 'heavy' }),
-      N.icon('back-icon', 'arrow-left', 31.5, 27.5, 19, COLORS.ink, 2),
-      N.circle('close-bg', 349, 37, 21, { fill: COLORS.white, shadow: 'heavy' }),
-      N.icon('close-icon', 'x', 340, 28, 18, COLORS.ink, 2),
+      N.group('flow-back-btn', [
+        N.circle('back-bg', 41, 37, 21, { fill: COLORS.white, shadow: 'heavy' }),
+        N.icon('back-icon', 'arrow-left', 31.5, 27.5, 19, COLORS.ink, 2),
+      ]),
+      N.group('flow-close-btn', [
+        N.circle('close-bg', 349, 37, 21, { fill: COLORS.white, shadow: 'heavy' }),
+        N.icon('close-icon', 'x', 340, 28, 18, COLORS.ink, 2),
+      ]),
       N.rect('sheet-bg', 0, 170, 390, 674, { fill: COLORS.white, r: 28, shadow: 'sheet' }),
       N.rect('grab-bar', 175, 178, 40, 4, { fill: '#D1D5DB', r: 999 }),
       N.text('step-kicker', 20, 196, 'CONFIRM · STEP 2 OF 2', { family: 'JetBrains Mono', weight: 700, size: 10.5, color: COLORS.accent, letterSpacing: 1.0 }),
@@ -973,11 +1011,15 @@ function buildScreens() {
       N.group('request-flow-footer', [
         N.line('footer-top-line', 0, 732, 390, 732, { stroke: '#F0F1F4', strokeWidth: 1 }),
         N.rect('footer-bg', 0, 733, 390, 111, { fill: COLORS.white }),
-        N.rect('submit-btn', 20, 747, 294, 48, { fill: COLORS.accent, r: 999, shadow: 'red' }),
-        N.text('submit-txt', 152, 764, 'Request ride', { family: 'Inter', weight: 700, size: 15, color: COLORS.white, align: 'center' }),
-        N.icon('submit-arr', 'arrow-right', 208, 763, 17, COLORS.white, 2.2),
-        N.circle('help-outline-btn', 347, 771, 23, { fill: COLORS.white, stroke: COLORS.accent, strokeWidth: 2 }),
-        N.icon('help-outline-icon', 'circle-help', 338, 762, 18, COLORS.accent, 2),
+        N.group('submit-cta', [
+          N.rect('submit-btn', 20, 747, 294, 48, { fill: COLORS.accent, r: 999, shadow: 'red' }),
+          N.text('submit-txt', 152, 764, 'Request ride', { family: 'Inter', weight: 700, size: 15, color: COLORS.white, align: 'center' }),
+          N.icon('submit-arr', 'arrow-right', 208, 763, 17, COLORS.white, 2.2),
+        ]),
+        N.group('help-outline-btn-grp', [
+          N.circle('help-outline-btn', 347, 771, 23, { fill: COLORS.white, stroke: COLORS.accent, strokeWidth: 2 }),
+          N.icon('help-outline-icon', 'circle-help', 338, 762, 18, COLORS.accent, 2),
+        ]),
         N.icon('secure-shield', 'shield-check', 98, 810, 13, COLORS.ok, 2),
         N.text('secure-line', 117, 810, 'Free for SANBS donors · no payment', { family: 'Inter', weight: 500, size: 11, color: COLORS.muted }),
       ]),
@@ -994,8 +1036,10 @@ function buildScreens() {
     h: 844,
     build: () => [
       N.rect('bg', 0, 0, 390, 844, { fill: COLORS.white }),
-      N.circle('confirmation-close-bg', 356, 34, 18, { fill: COLORS.paper2 }),
-      N.icon('confirmation-close-x', 'x', 347, 25, 18, COLORS.ink, 2),
+      N.group('confirmation-close-btn', [
+        N.circle('confirmation-close-bg', 356, 34, 18, { fill: COLORS.paper2 }),
+        N.icon('confirmation-close-x', 'x', 347, 25, 18, COLORS.ink, 2),
+      ]),
 
       N.group('confirmation-check-badge', [
         N.circle('halo', 195, 108, 41, { fill: COLORS.accent, opacity: 0.14 }),
@@ -1073,9 +1117,11 @@ function buildScreens() {
           color: COLORS.muted,
           align: 'center',
         }),
-        N.rect('empty-cta', 24, 474, 342, 48, { fill: COLORS.accent, r: 999, shadow: 'red' }),
-        N.text('empty-cta-lbl', 184, 491, 'Book a ride', { family: 'Inter', weight: 700, size: 14.5, color: COLORS.white, align: 'center' }),
-        N.icon('empty-cta-arr', 'arrow-right', 236, 490, 16, COLORS.white, 2.2),
+        N.group('empty-book-cta', [
+          N.rect('empty-cta', 24, 474, 342, 48, { fill: COLORS.accent, r: 999, shadow: 'red' }),
+          N.text('empty-cta-lbl', 184, 491, 'Book a ride', { family: 'Inter', weight: 700, size: 14.5, color: COLORS.white, align: 'center' }),
+          N.icon('empty-cta-arr', 'arrow-right', 236, 490, 16, COLORS.white, 2.2),
+        ]),
         N.text('empty-help-link', 195, 544, 'Need help? Contact support', { family: 'Inter', weight: 600, size: 13, color: COLORS.muted, align: 'center' }),
       ]),
     ],
@@ -1138,11 +1184,15 @@ function buildScreens() {
       liveStealthFullMap(844),
       N.icon('car-pin-icon', 'car', 179, 421, 18, COLORS.ink, 2.2),
       N.group('journey-top-chrome', [
-        N.circle('journey-back-bg', 42, 40, 22, { fill: COLORS.white, shadow: 'heavy' }),
-        N.icon('journey-back-icon', 'arrow-left', 32.5, 30.5, 19, COLORS.ink, 2),
-        N.rect('route-chip-bg', 74, 22, 296, 36, { fill: '#12151B', stroke: '#2A2F3A', strokeWidth: 1, r: 999 }),
-        N.icon('route-chip-pin', 'map-pin', 88, 34, 12, COLORS.accentBright, 2.2),
-        N.text('route-chip-txt', 106, 33, '22 West Street → Sandton', { family: 'Inter', weight: 600, size: 12, color: COLORS.white }),
+        N.group('journey-back-btn', [
+          N.circle('journey-back-bg', 42, 40, 22, { fill: COLORS.white, shadow: 'heavy' }),
+          N.icon('journey-back-icon', 'arrow-left', 32.5, 30.5, 19, COLORS.ink, 2),
+        ]),
+        N.group('route-chip-cta', [
+          N.rect('route-chip-bg', 74, 22, 296, 36, { fill: '#12151B', stroke: '#2A2F3A', strokeWidth: 1, r: 999 }),
+          N.icon('route-chip-pin', 'map-pin', 88, 34, 12, COLORS.accentBright, 2.2),
+          N.text('route-chip-txt', 106, 33, '22 West Street → Sandton', { family: 'Inter', weight: 600, size: 12, color: COLORS.white }),
+        ]),
       ]),
       N.group('journey-map-controls', [
         N.circle('compass-bg', 42, 157, 22, { fill: COLORS.white, shadow: 'heavy' }),
@@ -1206,8 +1256,10 @@ function buildScreens() {
 
       return [
         liveStealthFullMap(260),
-        N.circle('journey-back-bg', 42, 40, 22, { fill: COLORS.white, shadow: 'heavy' }),
-        N.icon('journey-back-icon', 'arrow-left', 32.5, 30.5, 19, COLORS.ink, 2),
+        N.group('journey-back-btn', [
+          N.circle('journey-back-bg', 42, 40, 22, { fill: COLORS.white, shadow: 'heavy' }),
+          N.icon('journey-back-icon', 'arrow-left', 32.5, 30.5, 19, COLORS.ink, 2),
+        ]),
         N.rect('route-chip-bg', 74, 22, 296, 36, { fill: '#12151B', stroke: '#2A2F3A', strokeWidth: 1, r: 999 }),
         N.icon('route-chip-pin', 'map-pin', 88, 34, 12, COLORS.accentBright, 2.2),
         N.text('route-chip-txt', 106, 33, '22 West Street → Sandton', { family: 'Inter', weight: 600, size: 12, color: COLORS.white }),
@@ -1219,9 +1271,12 @@ function buildScreens() {
         ]),
 
         N.rect('journey-sheet-bg', 0, 218, 390, 992, { fill: COLORS.white, r: 28, shadow: 'sheet' }),
-        N.rect('grab-bar', 175, 226, 40, 4, { fill: '#D1D5DB', r: 999 }),
-        N.text('hide-details-txt', 184, 244, 'Hide details', { family: 'Inter', weight: 800, size: 14, color: COLORS.ink, align: 'center' }),
-        N.icon('hide-details-chev', 'chevron-down', 231, 246, 14, COLORS.ink, 2.4),
+        N.group('journey-sheet-expanded-tab', [
+          N.rect('tab-hit-bg', 100, 218, 190, 52, { fill: 'none', r: 16 }),
+          N.rect('grab-bar', 175, 226, 40, 4, { fill: '#D1D5DB', r: 999 }),
+          N.text('hide-details-txt', 184, 244, 'Hide details', { family: 'Inter', weight: 800, size: 14, color: COLORS.ink, align: 'center' }),
+          N.icon('hide-details-chev', 'chevron-down', 231, 246, 14, COLORS.ink, 2.4),
+        ]),
 
         N.group('journey-two-layer-card', [
           N.rect('card-outer', 20, 280, 350, 314, { fill: COLORS.paper2, r: 26 }),
@@ -1292,8 +1347,10 @@ function buildScreens() {
         N.clipFrame('hdr-clip', 0, 0, 390, 186, 0, [
           N.rect('hdr-rect', 0, -28, 390, 214, { fill: COLORS.carbon, r: 28 }),
         ]),
-        N.circle('arrived-back-bg', 40, 40, 20, { fill: '#1C1F26' }),
-        N.icon('arrived-back-icon', 'arrow-left', 31, 31, 18, COLORS.white, 2),
+        N.group('arrived-back-btn', [
+          N.circle('arrived-back-bg', 40, 40, 20, { fill: '#1C1F26' }),
+          N.icon('arrived-back-icon', 'arrow-left', 31, 31, 18, COLORS.white, 2),
+        ]),
         N.text('arrived-eyebrow', 20, 78, 'TRIP COMPLETE · SR-261129-008', { family: 'JetBrains Mono', weight: 700, size: 10.5, color: COLORS.accentBright, letterSpacing: 1.0 }),
         N.text('arrived-h1', 20, 98, 'You arrived!', { family: 'Manrope', weight: 800, size: 32, color: COLORS.white, letterSpacing: -1.0 }),
         N.text('arrived-p', 20, 140, 'Thank you for donating with SANBS.', { family: 'Inter', weight: 400, size: 13, color: COLORS.mutedOnDark }),
@@ -1320,10 +1377,14 @@ function buildScreens() {
       ]),
 
       N.group('arrived-pill-actions', [
-        N.rect('btn-receipt', 20, 444, 170, 46, { fill: COLORS.paper2, r: 999 }),
-        N.text('btn-receipt-txt', 105, 459, 'View receipt', { family: 'Inter', weight: 600, size: 13.5, color: COLORS.ink, align: 'center' }),
-        N.rect('btn-support', 200, 444, 170, 46, { fill: COLORS.paper2, r: 999 }),
-        N.text('btn-support-txt', 285, 459, 'Trip support', { family: 'Inter', weight: 600, size: 13.5, color: COLORS.ink, align: 'center' }),
+        N.group('arrived-receipt-btn', [
+          N.rect('btn-receipt', 20, 444, 170, 46, { fill: COLORS.paper2, r: 999 }),
+          N.text('btn-receipt-txt', 105, 459, 'View receipt', { family: 'Inter', weight: 600, size: 13.5, color: COLORS.ink, align: 'center' }),
+        ]),
+        N.group('arrived-support-btn', [
+          N.rect('btn-support', 200, 444, 170, 46, { fill: COLORS.paper2, r: 999 }),
+          N.text('btn-support-txt', 285, 459, 'Trip support', { family: 'Inter', weight: 600, size: 13.5, color: COLORS.ink, align: 'center' }),
+        ]),
       ]),
 
       N.group('arrived-done-btn', [
@@ -1408,10 +1469,14 @@ function buildScreens() {
         N.text('avatar-large-txt', 195, 58, 'TM', { family: 'Manrope', weight: 800, size: 24, color: COLORS.white, align: 'center' }),
         N.text('profile-name', 195, 122, 'Thabo Mokoena', { family: 'Manrope', weight: 800, size: 26, color: COLORS.ink, align: 'center', letterSpacing: -0.7 }),
         N.text('profile-sub', 195, 156, '082 555 0142 · SANBS Donor', { family: 'Inter', weight: 400, size: 13, color: COLORS.muted, align: 'center' }),
-        N.rect('btn-edit', 20, 186, 170, 46, { fill: COLORS.accent, r: 999, shadow: 'red' }),
-        N.text('btn-edit-txt', 105, 201, 'Edit profile', { family: 'Inter', weight: 700, size: 13.5, color: COLORS.white, align: 'center' }),
-        N.rect('btn-book', 200, 186, 170, 46, { fill: COLORS.carbon, r: 999 }),
-        N.text('btn-book-txt', 285, 201, 'Book a ride', { family: 'Inter', weight: 700, size: 13.5, color: COLORS.white, align: 'center' }),
+        N.group('profile-edit-btn', [
+          N.rect('btn-edit', 20, 186, 170, 46, { fill: COLORS.accent, r: 999, shadow: 'red' }),
+          N.text('btn-edit-txt', 105, 201, 'Edit profile', { family: 'Inter', weight: 700, size: 13.5, color: COLORS.white, align: 'center' }),
+        ]),
+        N.group('profile-book-btn', [
+          N.rect('btn-book', 200, 186, 170, 46, { fill: COLORS.carbon, r: 999 }),
+          N.text('btn-book-txt', 285, 201, 'Book a ride', { family: 'Inter', weight: 700, size: 13.5, color: COLORS.white, align: 'center' }),
+        ]),
       ]),
 
       N.group('profile-dark-metrics', [
@@ -1428,23 +1493,29 @@ function buildScreens() {
 
       N.group('profile-settings-stack', [
         N.text('group-label', 20, 362, 'SAVED SETTINGS', { family: 'JetBrains Mono', weight: 700, size: 10.5, color: COLORS.muted, letterSpacing: 0.9 }),
-        N.rect('row-1', 20, 384, 350, 68, { fill: COLORS.paper2, r: 20 }),
-        N.text('row-1-k', 38, 399, 'Mobile number', { family: 'Inter', weight: 400, size: 11, color: COLORS.muted }),
-        N.text('row-1-v', 38, 417, '082 555 0142', { family: 'Inter', weight: 700, size: 13.5, color: COLORS.ink }),
-        N.icon('row-1-arr', 'arrow-right', 338, 410, 16, COLORS.muted, 2),
+        N.group('profile-row-phone', [
+          N.rect('row-1', 20, 384, 350, 68, { fill: COLORS.paper2, r: 20 }),
+          N.text('row-1-k', 38, 399, 'Mobile number', { family: 'Inter', weight: 400, size: 11, color: COLORS.muted }),
+          N.text('row-1-v', 38, 417, '082 555 0142', { family: 'Inter', weight: 700, size: 13.5, color: COLORS.ink }),
+          N.icon('row-1-arr', 'arrow-right', 338, 410, 16, COLORS.muted, 2),
+        ]),
 
-        N.rect('row-2', 20, 460, 350, 76, { fill: COLORS.paper2, r: 20 }),
-        N.text('row-2-k', 38, 475, 'Saved pickup', { family: 'Inter', weight: 400, size: 11, color: COLORS.muted }),
-        N.text('row-2-v', 38, 493, '22 West Street, Sandown, Sandton,\nJohannesburg', { family: 'Inter', weight: 700, size: 13.5, lineHeight: 18, color: COLORS.ink }),
+        N.group('profile-row-pickup', [
+          N.rect('row-2', 20, 460, 350, 76, { fill: COLORS.paper2, r: 20 }),
+          N.text('row-2-k', 38, 475, 'Saved pickup', { family: 'Inter', weight: 400, size: 11, color: COLORS.muted }),
+          N.text('row-2-v', 38, 493, '22 West Street, Sandown, Sandton,\nJohannesburg', { family: 'Inter', weight: 700, size: 13.5, lineHeight: 18, color: COLORS.ink }),
+        ]),
 
         N.rect('row-3', 20, 544, 350, 68, { fill: COLORS.paper2, r: 20 }),
         N.text('row-3-k', 38, 559, 'In-app status updates', { family: 'Inter', weight: 400, size: 11, color: COLORS.muted }),
         N.text('row-3-v', 38, 577, 'On · synced with SANBS Ops', { family: 'Inter', weight: 700, size: 13.5, color: COLORS.ink }),
 
-        N.rect('row-4', 20, 620, 350, 68, { fill: COLORS.paper2, r: 20 }),
-        N.text('row-4-k', 38, 635, 'Support & dispatch', { family: 'Inter', weight: 400, size: 11, color: COLORS.muted }),
-        N.text('row-4-v', 38, 653, 'Transport help', { family: 'Inter', weight: 700, size: 13.5, color: COLORS.ink }),
-        N.icon('row-4-arr', 'arrow-right', 338, 646, 16, COLORS.muted, 2),
+        N.group('profile-row-support', [
+          N.rect('row-4', 20, 620, 350, 68, { fill: COLORS.paper2, r: 20 }),
+          N.text('row-4-k', 38, 635, 'Support & dispatch', { family: 'Inter', weight: 400, size: 11, color: COLORS.muted }),
+          N.text('row-4-v', 38, 653, 'Transport help', { family: 'Inter', weight: 700, size: 13.5, color: COLORS.ink }),
+          N.icon('row-4-arr', 'arrow-right', 338, 646, 16, COLORS.muted, 2),
+        ]),
       ]),
 
       N.group('donor-profile-foot', [
@@ -1503,8 +1574,10 @@ function buildScreens() {
           N.icon('sup-phone-icon', 'phone', 46, 183, 18, COLORS.ink, 2),
           N.text('sup-title', 86, 173, 'SANBS transport support', { family: 'Inter', weight: 700, size: 13.5, color: COLORS.white }),
           N.text('sup-sub', 86, 194, 'SR-261129-008 · shared with Ops', { family: 'Inter', weight: 400, size: 11, color: COLORS.mutedOnDark }),
-          N.rect('sup-btn', 268, 174, 88, 36, { fill: COLORS.white, r: 999 }),
-          N.text('sup-btn-txt', 312, 185, 'Report issue', { family: 'Inter', weight: 700, size: 11.5, color: COLORS.ink, align: 'center' }),
+          N.group('support-report-btn', [
+            N.rect('sup-btn', 268, 174, 88, 36, { fill: COLORS.white, r: 999 }),
+            N.text('sup-btn-txt', 312, 185, 'Report issue', { family: 'Inter', weight: 700, size: 11.5, color: COLORS.ink, align: 'center' }),
+          ]),
         ]),
         N.group('help-action-list', actionNodes),
         N.group('help-privacy-note', [
@@ -1538,8 +1611,10 @@ function buildScreens() {
         N.rect('modal-card', 18, 224, 354, 396, { fill: COLORS.white, r: 24, shadow: 'heavy' }),
         N.text('modal-title', 40, 246, 'Edit contact details', { family: 'Manrope', weight: 800, size: 19, color: COLORS.ink }),
         N.text('modal-sub', 40, 274, 'These details will be used for future transport\nrequests. Existing trips keep their record.', { family: 'Inter', weight: 400, size: 12.5, lineHeight: 18, color: COLORS.muted }),
-        N.circle('modal-close-bg', 340, 260, 17, { fill: COLORS.paper2 }),
-        N.icon('modal-close-x', 'x', 332, 252, 16, COLORS.ink, 2),
+        N.group('modal-close-btn', [
+          N.circle('modal-close-bg', 340, 260, 17, { fill: COLORS.paper2 }),
+          N.icon('modal-close-x', 'x', 332, 252, 16, COLORS.ink, 2),
+        ]),
         N.line('modal-hdr-line', 18, 324, 372, 324, { stroke: COLORS.line, strokeWidth: 1 }),
 
         inputFieldNode('field-fullname', 40, 344, 310, 'Full name', 'Thabo Mokoena'),
@@ -1549,11 +1624,15 @@ function buildScreens() {
         N.clipFrame('modal-ftr-clip', 18, 541, 354, 79, 0, [
           N.rect('modal-ftr-bg', 0, -24, 354, 103, { fill: COLORS.paper2, r: 24 }),
         ]),
-        N.rect('btn-cancel', 102, 558, 96, 44, { fill: COLORS.white, stroke: COLORS.line2, strokeWidth: 1, r: 999 }),
-        N.text('btn-cancel-txt', 150, 572, 'Cancel', { family: 'Inter', weight: 600, size: 13.5, color: COLORS.ink, align: 'center' }),
-        N.rect('btn-save', 208, 558, 142, 44, { fill: COLORS.accent, r: 999, shadow: 'red' }),
-        N.text('btn-save-txt', 270, 572, 'Save details', { family: 'Inter', weight: 700, size: 13.5, color: COLORS.white, align: 'center' }),
-        N.icon('btn-save-chk', 'check', 320, 572.5, 15, COLORS.white, 2.4),
+        N.group('modal-cancel-btn', [
+          N.rect('btn-cancel', 102, 558, 96, 44, { fill: COLORS.white, stroke: COLORS.line2, strokeWidth: 1, r: 999 }),
+          N.text('btn-cancel-txt', 150, 572, 'Cancel', { family: 'Inter', weight: 600, size: 13.5, color: COLORS.ink, align: 'center' }),
+        ]),
+        N.group('modal-primary-btn', [
+          N.rect('btn-save', 208, 558, 142, 44, { fill: COLORS.accent, r: 999, shadow: 'red' }),
+          N.text('btn-save-txt', 270, 572, 'Save details', { family: 'Inter', weight: 700, size: 13.5, color: COLORS.white, align: 'center' }),
+          N.icon('btn-save-chk', 'check', 320, 572.5, 15, COLORS.white, 2.4),
+        ]),
       ]),
     ],
   });
@@ -1572,8 +1651,10 @@ function buildScreens() {
         N.rect('modal-card', 18, 128, 354, 588, { fill: COLORS.white, r: 24, shadow: 'heavy' }),
         N.text('modal-title', 40, 150, 'Change pickup location', { family: 'Manrope', weight: 800, size: 19, color: COLORS.ink }),
         N.text('modal-sub', 40, 178, 'This updates SR-261129-008 and notifies all\njourney roles.', { family: 'Inter', weight: 400, size: 12.5, lineHeight: 18, color: COLORS.muted }),
-        N.circle('modal-close-bg', 340, 164, 17, { fill: COLORS.paper2 }),
-        N.icon('modal-close-x', 'x', 332, 156, 16, COLORS.ink, 2),
+        N.group('modal-close-btn', [
+          N.circle('modal-close-bg', 340, 164, 17, { fill: COLORS.paper2 }),
+          N.icon('modal-close-x', 'x', 332, 156, 16, COLORS.ink, 2),
+        ]),
         N.line('modal-hdr-line', 18, 226, 372, 226, { stroke: COLORS.line, strokeWidth: 1 }),
 
         inputFieldNode('field-pickup-addr', 40, 244, 310, 'Pickup address', '22 West Street, Sandown, Sandton', {
@@ -1599,11 +1680,15 @@ function buildScreens() {
         N.clipFrame('modal-ftr-clip', 18, 637, 354, 79, 0, [
           N.rect('modal-ftr-bg', 0, -24, 354, 103, { fill: COLORS.paper2, r: 24 }),
         ]),
-        N.rect('btn-cancel', 90, 654, 96, 44, { fill: COLORS.white, stroke: COLORS.line2, strokeWidth: 1, r: 999 }),
-        N.text('btn-cancel-txt', 138, 668, 'Cancel', { family: 'Inter', weight: 600, size: 13.5, color: COLORS.ink, align: 'center' }),
-        N.rect('btn-save', 196, 654, 154, 44, { fill: COLORS.accent, r: 999, shadow: 'red' }),
-        N.text('btn-save-txt', 265, 668, 'Save location', { family: 'Inter', weight: 700, size: 13.5, color: COLORS.white, align: 'center' }),
-        N.icon('btn-save-chk', 'check', 320, 668.5, 15, COLORS.white, 2.4),
+        N.group('modal-cancel-btn', [
+          N.rect('btn-cancel', 90, 654, 96, 44, { fill: COLORS.white, stroke: COLORS.line2, strokeWidth: 1, r: 999 }),
+          N.text('btn-cancel-txt', 138, 668, 'Cancel', { family: 'Inter', weight: 600, size: 13.5, color: COLORS.ink, align: 'center' }),
+        ]),
+        N.group('modal-primary-btn', [
+          N.rect('btn-save', 196, 654, 154, 44, { fill: COLORS.accent, r: 999, shadow: 'red' }),
+          N.text('btn-save-txt', 265, 668, 'Save location', { family: 'Inter', weight: 700, size: 13.5, color: COLORS.white, align: 'center' }),
+          N.icon('btn-save-chk', 'check', 320, 668.5, 15, COLORS.white, 2.4),
+        ]),
       ]),
     ],
   });
@@ -1622,8 +1707,10 @@ function buildScreens() {
         N.rect('modal-card', 18, 174, 354, 496, { fill: COLORS.white, r: 24, shadow: 'heavy' }),
         N.text('modal-title', 40, 196, 'Report a journey issue', { family: 'Manrope', weight: 800, size: 19, color: COLORS.ink }),
         N.text('modal-sub', 40, 224, 'Your message goes to SANBS transport support,\nnot your driver alone.', { family: 'Inter', weight: 400, size: 12.5, lineHeight: 18, color: COLORS.muted }),
-        N.circle('modal-close-bg', 340, 210, 17, { fill: COLORS.paper2 }),
-        N.icon('modal-close-x', 'x', 332, 202, 16, COLORS.ink, 2),
+        N.group('modal-close-btn', [
+          N.circle('modal-close-bg', 340, 210, 17, { fill: COLORS.paper2 }),
+          N.icon('modal-close-x', 'x', 332, 202, 16, COLORS.ink, 2),
+        ]),
         N.line('modal-hdr-line', 18, 272, 372, 272, { stroke: COLORS.line, strokeWidth: 1 }),
 
         inputFieldNode('field-category', 40, 290, 310, 'What happened?', 'Driver unable to find me', { rightIcon: 'chevron-down' }),
@@ -1642,11 +1729,15 @@ function buildScreens() {
         N.clipFrame('modal-ftr-clip', 18, 591, 354, 79, 0, [
           N.rect('modal-ftr-bg', 0, -24, 354, 103, { fill: COLORS.paper2, r: 24 }),
         ]),
-        N.rect('btn-cancel', 78, 608, 92, 44, { fill: COLORS.white, stroke: COLORS.line2, strokeWidth: 1, r: 999 }),
-        N.text('btn-cancel-txt', 124, 622, 'Cancel', { family: 'Inter', weight: 600, size: 13.5, color: COLORS.ink, align: 'center' }),
-        N.rect('btn-send', 180, 608, 170, 44, { fill: COLORS.accent, r: 999, shadow: 'red' }),
-        N.icon('btn-send-ico', 'triangle-alert', 194, 623, 14, COLORS.white, 2.2),
-        N.text('btn-send-txt', 274, 622, 'Send issue report', { family: 'Inter', weight: 700, size: 13.5, color: COLORS.white, align: 'center' }),
+        N.group('modal-cancel-btn', [
+          N.rect('btn-cancel', 78, 608, 92, 44, { fill: COLORS.white, stroke: COLORS.line2, strokeWidth: 1, r: 999 }),
+          N.text('btn-cancel-txt', 124, 622, 'Cancel', { family: 'Inter', weight: 600, size: 13.5, color: COLORS.ink, align: 'center' }),
+        ]),
+        N.group('modal-primary-btn', [
+          N.rect('btn-send', 180, 608, 170, 44, { fill: COLORS.accent, r: 999, shadow: 'red' }),
+          N.icon('btn-send-ico', 'triangle-alert', 194, 623, 14, COLORS.white, 2.2),
+          N.text('btn-send-txt', 274, 622, 'Send issue report', { family: 'Inter', weight: 700, size: 13.5, color: COLORS.white, align: 'center' }),
+        ]),
       ]),
     ],
   });
@@ -1895,6 +1986,517 @@ function renderOverviewSvg(screens) {
 }
 
 /* ==========================================================================
+   5b. Prototype Flows Definition & Linked Flow Map Renderer (00-prototype-flows.svg)
+   ========================================================================== */
+const PROTOTYPE_LANES = [
+  {
+    id: 'lane-auth',
+    name: 'Flow 1 · Onboarding & Auth',
+    subtitle: 'Auto splash fade → Donor/Driver sign in ↔ Sign up → Home',
+    accent: '#D42127',
+    screens: ['D01', 'D02', 'D03'],
+  },
+  {
+    id: 'lane-booking',
+    name: 'Flow 2 · Home & Booking Funnel',
+    subtitle: 'Pre-booking home → Step 1 Where to? ↔ 28-centre picker → Step 2 Confirm → Request sent → Live home',
+    accent: '#0A0B0D',
+    screens: ['D04', 'D06', 'D07', 'D08', 'D09', 'D05'],
+  },
+  {
+    id: 'lane-journey',
+    name: 'Flow 3 · Live Journey & Arrival',
+    subtitle: 'Live stealth map ↔ Expanded 6-stop trip sheet → Trip complete arrival ("You arrived!") · Empty state',
+    accent: '#127A49',
+    screens: ['D11', 'D12', 'D13', 'D10'],
+  },
+  {
+    id: 'lane-tabs',
+    name: 'Flow 4 · Trips, Profile & Support',
+    subtitle: 'My Trips receipts & 4 filters ↔ Profile & saved settings ↔ Help & Transport support',
+    accent: '#1D4ED8',
+    screens: ['D14', 'D15', 'D16'],
+  },
+  {
+    id: 'lane-modals',
+    name: 'Flow 5 · Modals & Quick Edits',
+    subtitle: 'Edit contact details · Change verified pickup · Report a journey issue (native Back on Cancel / X)',
+    accent: '#6366F1',
+    screens: ['D17', 'D18', 'D19'],
+  },
+];
+
+const PROTOTYPE_STARTING_POINTS = [
+  { screenId: 'D01', name: '1 · Full Donor E2E Journey' },
+  { screenId: 'D04', name: '2 · Booking Funnel' },
+  { screenId: 'D05', name: '3 · Live Ride & Tracking' },
+  { screenId: 'D14', name: '4 · Trips, Profile & Support' },
+];
+
+/**
+ * Complete 1:1 interactive transition map across all 19 Donor screens.
+ * Every `target` corresponds to a real named layer/group inside the source screen
+ * (or `@SCREEN` for top-level screen timeout transitions).
+ */
+const PROTOTYPE_LINKS = [
+  // ---- D01 · Splash ----
+  { from: 'D01', target: '@SCREEN', to: 'D02', trigger: 'AFTER_TIMEOUT', timeout: 2.3, action: 'NAVIGATE', transition: 'dissolve', kind: 'primary', label: '2.3s auto-fade' },
+  { from: 'D01', target: 'auth-splash-hint', to: 'D02', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'dissolve', kind: 'primary', label: 'Tap to continue' },
+
+  // ---- D02 · Sign In ----
+  { from: 'D02', target: 'switch-signup-hit', to: 'D03', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'smart', kind: 'nav', label: 'Sign up tab' },
+  { from: 'D02', target: 'signin-submit-cta', to: 'D04', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'slide_left', kind: 'primary', label: 'Sign in' },
+  { from: 'D02', target: 'auth-quick-demo', to: 'D05', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'slide_left', kind: 'return', label: 'Quick demo (Live)' },
+
+  // ---- D03 · Sign Up ----
+  { from: 'D03', target: 'switch-signin-hit', to: 'D02', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'smart', kind: 'nav', label: 'Sign in tab' },
+  { from: 'D03', target: 'signin-link-footer', to: 'D02', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'smart', kind: 'nav', label: 'Use Sign in' },
+  { from: 'D03', target: 'signup-submit-cta', to: 'D04', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'slide_left', kind: 'primary', label: 'Create account' },
+
+  // ---- D04 · Home (Ready to Book) ----
+  { from: 'D04', target: 'donor-profile-initials', to: 'D15', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'slide_left', kind: 'nav', label: 'Avatar TM' },
+  { from: 'D04', target: 'map-route-pill-cta', to: 'D06', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'slide_up', kind: 'primary', label: 'Confirm' },
+  { from: 'D04', target: 'donor-cta-banner', to: 'D06', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'slide_up', kind: 'primary', label: 'Book a ride' },
+  { from: 'D04', target: 'bento-tile-trips', to: 'D14', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'smart', kind: 'nav', label: 'Donor trips' },
+  { from: 'D04', target: 'bento-tile-slot', to: 'D06', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'slide_up', kind: 'primary', label: 'Next slot' },
+  { from: 'D04', target: 'shortcut-row-trips', to: 'D14', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'smart', kind: 'nav', label: 'My Trips' },
+  { from: 'D04', target: 'shortcut-row-support', to: 'D16', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'slide_left', kind: 'support', label: 'Support' },
+  { from: 'D04', target: 'dock-btn-journey', to: 'D10', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'smart', kind: 'nav', label: 'Dock: Journey' },
+  { from: 'D04', target: 'dock-btn-trips', to: 'D14', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'smart', kind: 'nav', label: 'Dock: Trips' },
+  { from: 'D04', target: 'dock-btn-profile', to: 'D15', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'smart', kind: 'nav', label: 'Dock: Profile' },
+
+  // ---- D05 · Home (Live Ride Telemetry) ----
+  { from: 'D05', target: 'donor-profile-initials', to: 'D15', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'slide_left', kind: 'nav', label: 'Avatar TM' },
+  { from: 'D05', target: 'hero-track-cta', to: 'D11', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'slide_left', kind: 'primary', label: 'Track live ride' },
+  { from: 'D05', target: 'bento-tile-trips', to: 'D14', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'smart', kind: 'nav', label: 'Trips tile' },
+  { from: 'D05', target: 'bento-tile-support', to: 'D16', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'slide_left', kind: 'support', label: 'Support 24/7' },
+  { from: 'D05', target: 'dock-btn-journey', to: 'D11', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'smart', kind: 'primary', label: 'Dock: Live Map' },
+  { from: 'D05', target: 'dock-btn-trips', to: 'D14', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'smart', kind: 'nav', label: 'Dock: Trips' },
+  { from: 'D05', target: 'dock-btn-profile', to: 'D15', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'smart', kind: 'nav', label: 'Dock: Profile' },
+
+  // ---- D06 · Book Step 1: Where to? ----
+  { from: 'D06', target: 'flow-back-btn', to: 'D04', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'slide_right', kind: 'return', label: 'Back' },
+  { from: 'D06', target: 'flow-close-btn', to: 'D04', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'dissolve', kind: 'return', label: 'Close' },
+  { from: 'D06', target: 'donor-centre-dropdown-trigger', to: 'D07', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'smart', kind: 'nav', label: 'Open 28 centres' },
+  { from: 'D06', target: 'pickup-address-field', to: 'D18', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'dissolve', kind: 'support', label: 'Change pickup' },
+  { from: 'D06', target: 'continue-cta', to: 'D08', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'slide_left', kind: 'primary', label: 'Continue' },
+  { from: 'D06', target: 'help-outline-btn-grp', to: 'D16', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'slide_left', kind: 'support', label: 'Help (?)' },
+
+  // ---- D07 · Book Step 1: Centre Picker Open ----
+  { from: 'D07', target: 'flow-back-btn', to: 'D06', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'smart', kind: 'nav', label: 'Back' },
+  { from: 'D07', target: 'flow-close-btn', to: 'D04', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'dissolve', kind: 'return', label: 'Close' },
+  { from: 'D07', target: 'donor-centre-dropdown-trigger', to: 'D06', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'smart', kind: 'nav', label: 'Collapse list' },
+  { from: 'D07', target: 'donor-centre-dropdown-panel', to: 'D06', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'smart', kind: 'nav', label: 'Select centre' },
+  { from: 'D07', target: 'continue-cta', to: 'D08', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'slide_left', kind: 'primary', label: 'Continue' },
+  { from: 'D07', target: 'help-outline-btn-grp', to: 'D16', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'slide_left', kind: 'support', label: 'Help (?)' },
+
+  // ---- D08 · Book Step 2: Confirm Ride ----
+  { from: 'D08', target: 'flow-back-btn', to: 'D06', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'slide_right', kind: 'return', label: 'Back to Step 1' },
+  { from: 'D08', target: 'flow-close-btn', to: 'D04', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'dissolve', kind: 'return', label: 'Close' },
+  { from: 'D08', target: 'submit-cta', to: 'D09', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'smart', kind: 'primary', label: 'Request ride' },
+  { from: 'D08', target: 'help-outline-btn-grp', to: 'D16', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'slide_left', kind: 'support', label: 'Help (?)' },
+
+  // ---- D09 · Confirmation ----
+  { from: 'D09', target: 'confirmation-close-btn', to: 'D05', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'dissolve', kind: 'return', label: 'Close' },
+  { from: 'D09', target: 'view-journey-cta', to: 'D11', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'slide_left', kind: 'primary', label: 'View my journey' },
+  { from: 'D09', target: 'back-home-link', to: 'D05', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'slide_right', kind: 'return', label: 'Back to home' },
+
+  // ---- D10 · My Journey Empty ----
+  { from: 'D10', target: 'empty-book-cta', to: 'D06', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'slide_up', kind: 'primary', label: 'Book a ride' },
+  { from: 'D10', target: 'empty-help-link', to: 'D16', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'slide_left', kind: 'support', label: 'Contact support' },
+
+  // ---- D11 · My Journey Live Map ----
+  { from: 'D11', target: 'journey-back-btn', to: 'D05', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'slide_right', kind: 'return', label: 'Back to home' },
+  { from: 'D11', target: 'route-chip-cta', to: 'D12', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'smart', kind: 'nav', label: 'Inspect route' },
+  { from: 'D11', target: 'journey-sheet-collapsed', to: 'D12', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'smart', kind: 'primary', label: 'Trip details ↑' },
+
+  // ---- D12 · My Journey Expanded Sheet ----
+  { from: 'D12', target: 'journey-back-btn', to: 'D05', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'slide_right', kind: 'return', label: 'Back to home' },
+  { from: 'D12', target: 'journey-sheet-expanded-tab', to: 'D11', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'smart', kind: 'nav', label: 'Hide details ↓' },
+  { from: 'D12', target: 'journey-stop-6', to: 'D13', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'slide_left', kind: 'primary', label: 'Arrive (6/6)' },
+  { from: 'D12', target: 'donor-help-row', to: 'D16', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'slide_left', kind: 'support', label: 'Need help?' },
+
+  // ---- D13 · Trip Complete ----
+  { from: 'D13', target: 'arrived-back-btn', to: 'D04', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'slide_right', kind: 'return', label: 'Back to home' },
+  { from: 'D13', target: 'arrived-receipt-btn', to: 'D14', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'slide_left', kind: 'nav', label: 'View receipt' },
+  { from: 'D13', target: 'arrived-support-btn', to: 'D16', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'slide_left', kind: 'support', label: 'Trip support' },
+  { from: 'D13', target: 'arrived-done-btn', to: 'D04', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'dissolve', kind: 'return', label: 'Done' },
+
+  // ---- D14 · My Trips ----
+  { from: 'D14', target: 'trip-receipt-1', to: 'D12', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'slide_left', kind: 'primary', label: 'Active trip' },
+  { from: 'D14', target: 'trip-receipt-2', to: 'D13', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'slide_left', kind: 'return', label: 'Completed trip' },
+  { from: 'D14', target: 'dock-btn-home', to: 'D05', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'smart', kind: 'nav', label: 'Dock: Home' },
+  { from: 'D14', target: 'dock-btn-journey', to: 'D11', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'smart', kind: 'nav', label: 'Dock: Journey' },
+  { from: 'D14', target: 'dock-btn-profile', to: 'D15', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'smart', kind: 'nav', label: 'Dock: Profile' },
+
+  // ---- D15 · Profile & Settings ----
+  { from: 'D15', target: 'profile-edit-btn', to: 'D17', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'dissolve', kind: 'support', label: 'Edit profile' },
+  { from: 'D15', target: 'profile-book-btn', to: 'D06', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'slide_up', kind: 'primary', label: 'Book a ride' },
+  { from: 'D15', target: 'profile-row-phone', to: 'D17', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'dissolve', kind: 'support', label: 'Edit mobile' },
+  { from: 'D15', target: 'profile-row-pickup', to: 'D18', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'dissolve', kind: 'support', label: 'Edit pickup' },
+  { from: 'D15', target: 'profile-row-support', to: 'D16', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'slide_left', kind: 'support', label: 'Transport help' },
+  { from: 'D15', target: 'dock-btn-home', to: 'D05', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'smart', kind: 'nav', label: 'Dock: Home' },
+  { from: 'D15', target: 'dock-btn-journey', to: 'D11', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'smart', kind: 'nav', label: 'Dock: Journey' },
+  { from: 'D15', target: 'dock-btn-trips', to: 'D14', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'smart', kind: 'nav', label: 'Dock: Trips' },
+
+  // ---- D16 · Help & Transport Support ----
+  { from: 'D16', target: 'screen-back-link', to: 'D05', trigger: 'ON_CLICK', action: 'BACK', transition: 'slide_right', kind: 'return', label: 'Back (history)' },
+  { from: 'D16', target: 'support-report-btn', to: 'D19', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'dissolve', kind: 'support', label: 'Report issue' },
+  { from: 'D16', target: 'help-action-1', to: 'D19', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'dissolve', kind: 'support', label: 'Driver lost' },
+  { from: 'D16', target: 'help-action-2', to: 'D18', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'dissolve', kind: 'support', label: 'Change pickup' },
+  { from: 'D16', target: 'help-action-3', to: 'D19', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'dissolve', kind: 'support', label: 'Missed pickup' },
+  { from: 'D16', target: 'help-action-4', to: 'D19', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'dissolve', kind: 'support', label: 'Other issue' },
+
+  // ---- D17 · Modal: Edit Contact Details ----
+  { from: 'D17', target: 'modal-close-btn', to: 'D15', trigger: 'ON_CLICK', action: 'BACK', transition: 'dissolve', kind: 'return', label: 'Close (Back)' },
+  { from: 'D17', target: 'modal-cancel-btn', to: 'D15', trigger: 'ON_CLICK', action: 'BACK', transition: 'dissolve', kind: 'return', label: 'Cancel (Back)' },
+  { from: 'D17', target: 'modal-primary-btn', to: 'D15', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'dissolve', kind: 'return', label: 'Save details' },
+
+  // ---- D18 · Modal: Change Pickup Location ----
+  { from: 'D18', target: 'modal-close-btn', to: 'D16', trigger: 'ON_CLICK', action: 'BACK', transition: 'dissolve', kind: 'return', label: 'Close (Back)' },
+  { from: 'D18', target: 'modal-cancel-btn', to: 'D16', trigger: 'ON_CLICK', action: 'BACK', transition: 'dissolve', kind: 'return', label: 'Cancel (Back)' },
+  { from: 'D18', target: 'modal-primary-btn', to: 'D16', trigger: 'ON_CLICK', action: 'BACK', transition: 'dissolve', kind: 'return', label: 'Save location' },
+
+  // ---- D19 · Modal: Report a Journey Issue ----
+  { from: 'D19', target: 'modal-close-btn', to: 'D16', trigger: 'ON_CLICK', action: 'BACK', transition: 'dissolve', kind: 'return', label: 'Close (Back)' },
+  { from: 'D19', target: 'modal-cancel-btn', to: 'D16', trigger: 'ON_CLICK', action: 'BACK', transition: 'dissolve', kind: 'return', label: 'Cancel (Back)' },
+  { from: 'D19', target: 'modal-primary-btn', to: 'D16', trigger: 'ON_CLICK', action: 'NAVIGATE', transition: 'dissolve', kind: 'return', label: 'Send report' },
+];
+
+function computeAstBounds(node, offsetX = 0, offsetY = 0) {
+  if (!node) return null;
+  if (node.type === 'rect') {
+    return { x: node.x + offsetX, y: node.y + offsetY, w: node.w, h: node.h };
+  }
+  if (node.type === 'circle') {
+    return { x: node.cx - node.r + offsetX, y: node.cy - node.r + offsetY, w: node.r * 2, h: node.r * 2 };
+  }
+  if (node.type === 'text') {
+    const lines = String(node.value || '').split('\n');
+    const maxLen = Math.max(...lines.map((l) => l.length));
+    const estW = Math.max(24, maxLen * (node.size || 13) * 0.56);
+    const estH = Math.max(18, lines.length * (node.lineHeight || Math.round((node.size || 13) * 1.35)));
+    const rx = node.align === 'center' ? node.x - estW / 2 : node.align === 'right' ? node.x - estW : node.x;
+    return { x: rx + offsetX, y: node.y + offsetY, w: estW, h: estH };
+  }
+  if (node.type === 'icon') {
+    return { x: node.x + offsetX, y: node.y + offsetY, w: node.size, h: node.size };
+  }
+  if (node.type === 'rawSvg') {
+    return { x: node.x + offsetX, y: node.y + offsetY, w: node.w, h: node.h };
+  }
+  if (node.type === 'clipFrame') {
+    return { x: node.x + offsetX, y: node.y + offsetY, w: node.w, h: node.h };
+  }
+  if (node.type === 'group') {
+    let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+    for (const c of node.children || []) {
+      const b = computeAstBounds(c, offsetX, offsetY);
+      if (b) {
+        if (b.x < minX) minX = b.x;
+        if (b.y < minY) minY = b.y;
+        if (b.x + b.w > maxX) maxX = b.x + b.w;
+        if (b.y + b.h > maxY) maxY = b.y + b.h;
+      }
+    }
+    return Number.isFinite(minX) ? { x: minX, y: minY, w: maxX - minX, h: maxY - minY } : null;
+  }
+  return null;
+}
+
+function findNodeBounds(nodes, targetName, offsetX = 0, offsetY = 0) {
+  for (const node of nodes || []) {
+    if (!node) continue;
+    if (node.name === targetName) {
+      return computeAstBounds(node, offsetX, offsetY);
+    }
+    if (node.type === 'clipFrame') {
+      const found = findNodeBounds(node.children, targetName, offsetX + node.x, offsetY + node.y);
+      if (found) return found;
+    } else if (node.type === 'group') {
+      const found = findNodeBounds(node.children, targetName, offsetX, offsetY);
+      if (found) return found;
+    }
+  }
+  return null;
+}
+
+function validatePrototypeLinks(screens) {
+  const byId = new Map(screens.map((s) => [s.id, s]));
+  const astCache = new Map(screens.map((s) => [s.id, s.build()]));
+  for (const lane of PROTOTYPE_LANES) {
+    for (const sid of lane.screens) {
+      if (!byId.has(sid)) throw new Error(`Prototype lane "${lane.name}" references missing screen ${sid}`);
+    }
+  }
+  for (const sp of PROTOTYPE_STARTING_POINTS) {
+    if (!byId.has(sp.screenId)) throw new Error(`Prototype starting point references missing screen ${sp.screenId}`);
+  }
+  for (const link of PROTOTYPE_LINKS) {
+    if (!byId.has(link.from)) throw new Error(`PROTOTYPE_LINKS missing source screen ${link.from}`);
+    if (link.to && !byId.has(link.to)) throw new Error(`PROTOTYPE_LINKS missing target screen ${link.to}`);
+    if (link.target !== '@SCREEN') {
+      const bounds = findNodeBounds(astCache.get(link.from), link.target);
+      if (!bounds) {
+        throw new Error(`PROTOTYPE_LINKS target "${link.target}" not found in screen ${link.from}`);
+      }
+    }
+  }
+}
+
+function computePrototypeLayout(screens) {
+  const byId = new Map(screens.map((s) => [s.id, s]));
+  const padX = 128;
+  const gapX = 152;
+  const lanePadTop = 100;
+  const lanePadBottom = 78;
+  const laneGapY = 72;
+  const placements = new Map();
+  const laneBoxes = [];
+
+  let curY = 148;
+  let maxLaneW = 0;
+  for (const lane of PROTOTYPE_LANES) {
+    const laneHMax = Math.max(...lane.screens.map((id) => byId.get(id).h));
+    const laneW = padX * 2 + lane.screens.length * 390 + (lane.screens.length - 1) * gapX;
+    if (laneW > maxLaneW) maxLaneW = laneW;
+    const boxY = curY;
+    const screenY = curY + lanePadTop;
+    lane.screens.forEach((id, idx) => {
+      const s = byId.get(id);
+      const sx = padX + idx * (390 + gapX);
+      placements.set(id, { screen: s, x: sx, y: screenY, laneId: lane.id, laneIdx: idx });
+    });
+    const boxH = lanePadTop + laneHMax + lanePadBottom;
+    laneBoxes.push({ lane, x: 40, y: boxY, w: laneW - 80, h: boxH });
+    curY += boxH + laneGapY;
+  }
+
+  return { placements, laneBoxes, totalW: maxLaneW, totalH: curY + 20 };
+}
+
+function renderPrototypeFlowsSvg(screens) {
+  const { placements, laneBoxes, totalW, totalH } = computePrototypeLayout(screens);
+  // Keep every lane backdrop uniform width for visual balance
+  const fullLaneW = totalW - 80;
+  const astById = new Map(screens.map((s) => [s.id, s.build()]));
+  const startMap = new Map(PROTOTYPE_STARTING_POINTS.map((sp) => [sp.screenId, sp.name]));
+
+  const kindStyle = {
+    primary: { stroke: '#D42127', w: 2.5, dash: '', badgeFill: '#D42127', badgeFg: '#FFFFFF' },
+    nav: { stroke: '#0A0B0D', w: 2.0, dash: '', badgeFill: '#0A0B0D', badgeFg: '#FFFFFF' },
+    support: { stroke: '#1D4ED8', w: 1.9, dash: '6 4', badgeFill: '#EFF6FF', badgeFg: '#1D4ED8' },
+    return: { stroke: '#127A49', w: 1.9, dash: '6 4', badgeFill: '#ECFDF5', badgeFg: '#127A49' },
+  };
+
+  const defs = [];
+  for (const [k, st] of Object.entries(kindStyle)) {
+    defs.push(`<marker id="arrow-${k}" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse"><path d="M 1 1.5 L 9 5 L 1 8.5 z" fill="${st.stroke}"/></marker>`);
+  }
+
+  const lanePieces = [];
+  for (const lb of laneBoxes) {
+    lanePieces.push(`<g id="${escapeAttr(lb.lane.name)}">
+      <rect x="${lb.x}" y="${lb.y}" width="${fullLaneW}" height="${lb.h}" rx="28" fill="#F8F9FB" stroke="#DDE1E8" stroke-width="1.5"/>
+      <rect x="${lb.x + 22}" y="${lb.y + 24}" width="6" height="42" rx="3" fill="${lb.lane.accent}"/>
+      <text x="${lb.x + 40}" y="${lb.y + 41}" fill="#0A0B0D" font-family="Manrope, Inter, Arial" font-size="20" font-weight="800">${escapeXmlText(lb.lane.name)}</text>
+      <text x="${lb.x + 40}" y="${lb.y + 62}" fill="#5A606D" font-family="Inter, Arial" font-size="12.5" font-weight="500">${escapeXmlText(lb.lane.subtitle)}</text>
+    </g>`);
+  }
+
+  const screenPieces = [];
+  for (const [id, p] of placements.entries()) {
+    const nodes = astById.get(id);
+    const ctx = { prefix: `PF-${id}`, clipSeq: 0, defs };
+    const screenCid = `clip-pf-${id}`;
+    defs.push(`<clipPath id="${screenCid}"><rect x="0" y="0" width="${p.screen.w}" height="${p.screen.h}" rx="34"/></clipPath>`);
+    const body = nodes.map((n) => renderSvgWithSafeClip(n, ctx)).join('\n');
+    const spName = startMap.get(id);
+    const spBadge = spName
+      ? `<rect x="${p.screen.w - 178}" y="-30" width="178" height="22" rx="999" fill="#0A0B0D"/><path d="M ${p.screen.w - 165} -23 L ${p.screen.w - 157} -19 L ${p.screen.w - 165} -15 Z" fill="#F03A40"/><text x="${p.screen.w - 151}" y="-15.5" fill="#FFFFFF" font-family="Inter, Arial" font-size="10.5" font-weight="700">${escapeXmlText(spName)}</text>`
+      : '';
+    screenPieces.push(`<g id="${escapeAttr(`${id} · ${p.screen.title}`)}" transform="translate(${p.x} ${p.y})">
+      <text x="0" y="-12" fill="#5A606D" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700">${escapeXmlText(`${id} · ${p.screen.title}`)}</text>
+      ${spBadge}
+      <rect x="-2" y="-2" width="${p.screen.w + 4}" height="${p.screen.h + 4}" rx="36" fill="none" stroke="${spName ? '#D42127' : '#D4D7DF'}" stroke-width="${spName ? '2.5' : '2'}"/>
+      <g clip-path="url(#${screenCid})">${body}</g>
+    </g>`);
+  }
+
+  // Draw clean connector wires for every same-lane transition + primary cross-lane flows,
+  // and place compact destination pills strictly OUTSIDE the phone borders so UI never gets covered.
+  const connPieces = [];
+  const placedPillBoxes = [];
+  const reservePillPos = (x, y, w, h, stepY = 24) => {
+    let ry = y;
+    let guard = 0;
+    while (guard < 16 && placedPillBoxes.some((b) => x - 3 < b.x2 && x + w + 3 > b.x1 && ry - 2 < b.y2 && ry + h + 2 > b.y1)) {
+      ry += stepY;
+      guard += 1;
+    }
+    placedPillBoxes.push({ x1: x, y1: ry, x2: x + w, y2: ry + h });
+    return ry;
+  };
+  PROTOTYPE_LINKS.forEach((link, idx) => {
+    const src = placements.get(link.from);
+    const dst = placements.get(link.to);
+    if (!src || !dst) return;
+    const st = kindStyle[link.kind] || kindStyle.nav;
+    const srcBounds = link.target === '@SCREEN'
+      ? { x: src.screen.w - 12, y: 420, w: 12, h: 12 }
+      : findNodeBounds(astById.get(link.from), link.target);
+    if (!srcBounds) return;
+
+    const sameLane = src.laneId === dst.laneId;
+    const isAdjacentRight = sameLane && dst.laneIdx === src.laneIdx + 1;
+    const isAdjacentLeft = sameLane && dst.laneIdx === src.laneIdx - 1;
+    const isKeyCrossFlow = (
+      (link.from === 'D02' && (link.to === 'D04' || link.to === 'D05'))
+      || (link.from === 'D05' && link.target === 'hero-track-cta')
+      || (link.from === 'D09' && link.to === 'D11')
+      || (link.from === 'D10' && link.to === 'D06')
+      || (link.from === 'D13' && link.to === 'D14')
+      || (link.from === 'D15' && link.target === 'profile-edit-btn')
+      || (link.from === 'D16' && (link.target === 'support-report-btn' || link.target === 'help-action-2'))
+    );
+
+    const sx = src.x + srcBounds.x + srcBounds.w;
+    const sy = src.y + srcBounds.y + srcBounds.h / 2;
+    const cx = src.x + srcBounds.x + srcBounds.w / 2;
+
+    if (isAdjacentRight) {
+      const tx = dst.x - 4;
+      const ty = Math.min(dst.y + dst.screen.h - 80, Math.max(dst.y + 80, sy));
+      const mx = (src.x + src.screen.w + tx) / 2;
+      const lblText = link.label;
+      const pw = Math.max(64, lblText.length * 6.1 + 16);
+      const pillY = reservePillPos(mx - pw / 2, ty - 11, pw, 22, 26);
+      const my = pillY + 11;
+      const cdx = Math.max(46, Math.abs(tx - sx) * 0.45);
+      const d = `M ${sx} ${sy} C ${sx + cdx} ${sy}, ${tx - cdx} ${ty}, ${tx} ${ty}`;
+      connPieces.push(`<g id="conn-${idx + 1}">
+        <path d="${d}" fill="none" stroke="#FFFFFF" stroke-width="${st.w + 3}" opacity="0.85"/>
+        <path d="${d}" fill="none" stroke="${st.stroke}" stroke-width="${st.w}" ${st.dash ? `stroke-dasharray="${st.dash}"` : ''} marker-end="url(#arrow-${link.kind})"/>
+        <circle cx="${sx}" cy="${sy}" r="4.5" fill="#FFFFFF" stroke="${st.stroke}" stroke-width="2"/>
+        <rect x="${mx - pw / 2}" y="${pillY}" width="${pw}" height="22" rx="999" fill="${st.badgeFill}" stroke="${st.stroke}" stroke-width="1"/>
+        <text x="${mx}" y="${my + 3.5}" fill="${st.badgeFg}" font-family="Inter, Arial" font-size="10" font-weight="700" text-anchor="middle">${escapeXmlText(lblText)}</text>
+      </g>`);
+    } else if (isAdjacentLeft) {
+      const sxLeft = src.x + srcBounds.x;
+      const txRight = dst.x + dst.screen.w + 4;
+      const ty = Math.min(dst.y + dst.screen.h - 80, Math.max(dst.y + 80, sy));
+      const mx = (src.x + txRight) / 2;
+      const pw = Math.max(58, link.label.length * 6.0 + 16);
+      const pillY = reservePillPos(mx - pw / 2, ty + 14, pw, 22, 26);
+      const my = pillY + 11;
+      const cdx = Math.max(46, Math.abs(sxLeft - txRight) * 0.45);
+      const d = `M ${sxLeft} ${sy} C ${sxLeft - cdx} ${sy}, ${txRight + cdx} ${ty}, ${txRight} ${ty}`;
+      connPieces.push(`<g id="conn-${idx + 1}">
+        <path d="${d}" fill="none" stroke="#FFFFFF" stroke-width="${st.w + 3}" opacity="0.85"/>
+        <path d="${d}" fill="none" stroke="${st.stroke}" stroke-width="${st.w}" ${st.dash ? `stroke-dasharray="${st.dash}"` : ''} marker-end="url(#arrow-${link.kind})"/>
+        <circle cx="${sxLeft}" cy="${sy}" r="4.5" fill="#FFFFFF" stroke="${st.stroke}" stroke-width="2"/>
+        <rect x="${mx - pw / 2}" y="${pillY}" width="${pw}" height="22" rx="999" fill="${st.badgeFill}" stroke="${st.stroke}" stroke-width="1"/>
+        <text x="${mx}" y="${my + 3.5}" fill="${st.badgeFg}" font-family="Inter, Arial" font-size="10" font-weight="700" text-anchor="middle">${escapeXmlText(link.label)}</text>
+      </g>`);
+    } else if (isKeyCrossFlow) {
+      const goingDown = dst.y > src.y;
+      const startX = cx;
+      const startY = goingDown ? (src.y + srcBounds.y + srcBounds.h) : (src.y + srcBounds.y);
+      const endX = dst.x + dst.screen.w / 2;
+      const actualEndY = goingDown ? (dst.y - 4) : (dst.y + dst.screen.h + 4);
+      const midY = (startY + actualEndY) / 2;
+      const d = `M ${startX} ${startY} C ${startX} ${midY}, ${endX} ${midY}, ${endX} ${actualEndY}`;
+      const lbl = `${link.label} → ${link.to}`;
+      const pw = Math.max(78, lbl.length * 5.9 + 16);
+      const basePillY = goingDown ? (src.y + src.screen.h + 14) : (src.y - 40);
+      const pillY = reservePillPos(startX - pw / 2, basePillY, pw, 20, goingDown ? 24 : -24);
+      connPieces.push(`<g id="conn-${idx + 1}">
+        <path d="${d}" fill="none" stroke="#FFFFFF" stroke-width="${st.w + 3}" opacity="0.72"/>
+        <path d="${d}" fill="none" stroke="${st.stroke}" stroke-width="${st.w}" ${st.dash ? `stroke-dasharray="${st.dash}"` : ''} marker-end="url(#arrow-${link.kind})"/>
+        <circle cx="${startX}" cy="${startY}" r="4.5" fill="#FFFFFF" stroke="${st.stroke}" stroke-width="2"/>
+        <rect x="${startX - pw / 2}" y="${pillY}" width="${pw}" height="20" rx="999" fill="${st.badgeFill}" stroke="${st.stroke}" stroke-width="1"/>
+        <text x="${startX}" y="${pillY + 13.5}" fill="${st.badgeFg}" font-family="Inter, Arial" font-size="9.5" font-weight="700" text-anchor="middle">${escapeXmlText(lbl)}</text>
+      </g>`);
+    } else {
+      const shortLbl = link.action === 'BACK' ? `↩ ${link.to}` : `→ ${link.to}`;
+      const pw = Math.max(46, shortLbl.length * 6.4 + 14);
+      const isBottomDock = sy > src.y + src.screen.h - 140;
+      const isLeftHeader = !isBottomDock && cx < src.x + 150 && sy < src.y + 180;
+
+      if (isBottomDock) {
+        const px = Math.max(src.x + 6, Math.min(src.x + src.screen.w - pw - 6, cx - pw / 2));
+        const py = reservePillPos(px, src.y + src.screen.h + 14, pw, 20, 24);
+        const anchorY = src.y + srcBounds.y + srcBounds.h;
+        connPieces.push(`<g id="conn-${idx + 1}">
+          <line x1="${cx}" y1="${anchorY}" x2="${px + pw / 2}" y2="${py}" stroke="${st.stroke}" stroke-width="1.4" stroke-dasharray="3 2"/>
+          <circle cx="${cx}" cy="${anchorY}" r="3.5" fill="#FFFFFF" stroke="${st.stroke}" stroke-width="1.8"/>
+          <rect x="${px}" y="${py}" width="${pw}" height="20" rx="999" fill="${st.badgeFill}" stroke="${st.stroke}" stroke-width="1"/>
+          <text x="${px + pw / 2}" y="${py + 13.5}" fill="${st.badgeFg}" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="700" text-anchor="middle">${escapeXmlText(shortLbl)}</text>
+        </g>`);
+      } else if (isLeftHeader) {
+        const anchorX = src.x + srcBounds.x;
+        const px = src.x - pw - 14;
+        const py = reservePillPos(px, sy - 10, pw, 20, 24);
+        connPieces.push(`<g id="conn-${idx + 1}">
+          <line x1="${anchorX}" y1="${sy}" x2="${px + pw}" y2="${py + 10}" stroke="${st.stroke}" stroke-width="1.4" stroke-dasharray="3 2"/>
+          <circle cx="${anchorX}" cy="${sy}" r="3.5" fill="#FFFFFF" stroke="${st.stroke}" stroke-width="1.8"/>
+          <rect x="${px}" y="${py}" width="${pw}" height="20" rx="999" fill="${st.badgeFill}" stroke="${st.stroke}" stroke-width="1"/>
+          <text x="${px + pw / 2}" y="${py + 13.5}" fill="${st.badgeFg}" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="700" text-anchor="middle">${escapeXmlText(shortLbl)}</text>
+        </g>`);
+      } else {
+        const px = src.x + src.screen.w + 14;
+        const py = reservePillPos(px, sy - 10, pw, 20, 24);
+        connPieces.push(`<g id="conn-${idx + 1}">
+          <line x1="${sx}" y1="${sy}" x2="${px}" y2="${py + 10}" stroke="${st.stroke}" stroke-width="1.4" stroke-dasharray="3 2"/>
+          <circle cx="${sx}" cy="${sy}" r="3.5" fill="#FFFFFF" stroke="${st.stroke}" stroke-width="1.8"/>
+          <rect x="${px}" y="${py}" width="${pw}" height="20" rx="999" fill="${st.badgeFill}" stroke="${st.stroke}" stroke-width="1"/>
+          <text x="${px + pw / 2}" y="${py + 13.5}" fill="${st.badgeFg}" font-family="'JetBrains Mono', monospace" font-size="9.5" font-weight="700" text-anchor="middle">${escapeXmlText(shortLbl)}</text>
+        </g>`);
+      }
+    }
+  });
+
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${totalW}" height="${totalH}" viewBox="0 0 ${totalW} ${totalH}">
+  <title>SANBS RIDE · Linked Donor App Prototype Flows (D01–D${screens.length})</title>
+  <defs>
+    ${SVG_SHARED_DEFS}
+    ${defs.join('\n    ')}
+  </defs>
+  <rect width="${totalW}" height="${totalH}" fill="#ECEEF2"/>
+  <g id="Header &amp; Flow Legend">
+    <text x="64" y="54" fill="#D42127" font-family="'JetBrains Mono', monospace" font-size="13" font-weight="700" letter-spacing="1.4">SANBS RIDE · LINKED DONOR PROTOTYPE FLOWS</text>
+    <text x="64" y="88" fill="#0A0B0D" font-family="Manrope, Inter, Arial" font-size="30" font-weight="800">All ${screens.length} Linked Donor Screens · ${PROTOTYPE_LINKS.length} Transitions · ${PROTOTYPE_STARTING_POINTS.length} Starting Flows</text>
+    <text x="64" y="114" fill="#5A606D" font-family="Inter, Arial" font-size="13.5" font-weight="500">Organized into 5 user-journey lanes ready for Figma prototyping. Run figma/donor-plugin/manifest.json in Figma Desktop to wire every interactive noodle automatically.</text>
+
+    <g transform="translate(${totalW - 1260} 44)">
+      <rect x="0" y="0" width="1200" height="58" rx="18" fill="#FFFFFF" stroke="#DDE1E8" stroke-width="1.5"/>
+      <line x1="24" y1="29" x2="64" y2="29" stroke="#D42127" stroke-width="2.6"/>
+      <text x="74" y="33" fill="#0A0B0D" font-family="Inter, Arial" font-size="12" font-weight="700">Primary Forward Flow</text>
+      <line x1="250" y1="29" x2="290" y2="29" stroke="#0A0B0D" stroke-width="2.2"/>
+      <text x="300" y="33" fill="#0A0B0D" font-family="Inter, Arial" font-size="12" font-weight="700">Tab / Drawer / Sheet Toggle</text>
+      <line x1="520" y1="29" x2="560" y2="29" stroke="#1D4ED8" stroke-width="2" stroke-dasharray="6 4"/>
+      <text x="570" y="33" fill="#1D4ED8" font-family="Inter, Arial" font-size="12" font-weight="700">Support &amp; Modals</text>
+      <line x1="730" y1="29" x2="770" y2="29" stroke="#127A49" stroke-width="2" stroke-dasharray="6 4"/>
+      <text x="780" y="33" fill="#127A49" font-family="Inter, Arial" font-size="12" font-weight="700">Back / Completion / Return</text>
+      <rect x="980" y="16" width="196" height="26" rx="999" fill="#0A0B0D"/>
+      <text x="1078" y="33" fill="#FFFFFF" font-family="Inter, Arial" font-size="11" font-weight="700" text-anchor="middle">${PROTOTYPE_STARTING_POINTS.length} Flow Starting Points</text>
+    </g>
+  </g>
+  <g id="Flow Lanes">
+    ${lanePieces.join('\n    ')}
+  </g>
+  <g id="Screens">
+    ${screenPieces.join('\n    ')}
+  </g>
+  <g id="Prototype Connections">
+    ${connPieces.join('\n    ')}
+  </g>
+</svg>
+`;
+}
+
+/* ==========================================================================
    6. Editable Figma Desktop Plugin Generator (figma/donor-plugin/)
    ========================================================================== */
 function buildFigmaPluginCode(screens) {
@@ -1918,13 +2520,40 @@ function buildFigmaPluginCode(screens) {
     .map((s) => `  screen('${s.id}', ${JSON.stringify(s.title)}, ${JSON.stringify(s.section)}, ${s.w}, ${s.h}, ${JSON.stringify(s.nodes)});`)
     .join('\n');
 
-  return `/* SANBS RIDE · Donor App Screens Figma Plugin (auto-generated from build-figma-donor.mjs) */
+  const protoLayout = computePrototypeLayout(screens);
+  const protoPositions = {};
+  for (const [id, p] of protoLayout.placements.entries()) {
+    protoPositions[id] = { x: p.x, y: p.y };
+  }
+  const linkedTargetsByScreen = {};
+  for (const link of PROTOTYPE_LINKS) {
+    if (!linkedTargetsByScreen[link.from]) linkedTargetsByScreen[link.from] = [];
+    if (link.target !== '@SCREEN' && !linkedTargetsByScreen[link.from].includes(link.target)) {
+      linkedTargetsByScreen[link.from].push(link.target);
+    }
+  }
+
+  return `/* SANBS RIDE · Donor App Screens & Linked Prototype Figma Plugin (auto-generated from build-figma-donor.mjs) */
 /* eslint-disable no-undef */
 const BRAND_MARK_PATH = ${JSON.stringify(BRAND_ARTWORK.markPath)};
 const BRAND_DROP_PATH = ${JSON.stringify(BRAND_ARTWORK.accentDotPath)};
 const BRAND_SUB_PATH = ${JSON.stringify(BRAND_ARTWORK.submarkPath)};
 const LUCIDE_SVG = ${lucideJson};
 const PALETTE = ${JSON.stringify(COLORS)};
+const PROTOTYPE_LANES = ${JSON.stringify(PROTOTYPE_LANES)};
+const PROTOTYPE_STARTING_POINTS = ${JSON.stringify(PROTOTYPE_STARTING_POINTS)};
+const PROTOTYPE_LINKS = ${JSON.stringify(PROTOTYPE_LINKS)};
+const PROTO_LANE_BOXES = ${JSON.stringify(protoLayout.laneBoxes.map((b) => ({
+  name: b.lane.name,
+  subtitle: b.lane.subtitle,
+  accent: b.lane.accent,
+  x: b.x,
+  y: b.y,
+  w: protoLayout.totalW - 72,
+  h: b.h,
+})))};
+const PROTO_POSITIONS = ${JSON.stringify(protoPositions)};
+const LINKED_TARGETS_BY_SCREEN = ${JSON.stringify(linkedTargetsByScreen)};
 
 function hexToRgb(hex) {
   const clean = String(hex).replace('#', '');
@@ -1998,15 +2627,40 @@ async function ensurePaintStyles() {
   return map;
 }
 
-function buildNode(node, parent, paintStyleIds) {
+function buildNode(node, parent, paintStyleIds, linkedTargets) {
   if (!node) return null;
   if (node.type === 'group') {
     const created = [];
     for (const c of node.children || []) {
-      const child = buildNode(c, parent, paintStyleIds);
+      const child = buildNode(c, parent, paintStyleIds, linkedTargets);
       if (child) created.push(child);
     }
     if (!created.length) return null;
+    if (linkedTargets && linkedTargets.has(node.name)) {
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      for (const c of created) {
+        if (c.x < minX) minX = c.x;
+        if (c.y < minY) minY = c.y;
+        if (c.x + c.width > maxX) maxX = c.x + c.width;
+        if (c.y + c.height > maxY) maxY = c.y + c.height;
+      }
+      const f = figma.createFrame();
+      f.name = node.name;
+      f.fills = [];
+      f.clipsContent = false;
+      f.x = minX;
+      f.y = minY;
+      f.resize(Math.max(1, maxX - minX), Math.max(1, maxY - minY));
+      parent.appendChild(f);
+      for (const c of created) {
+        const rx = c.x - minX;
+        const ry = c.y - minY;
+        f.appendChild(c);
+        c.x = rx;
+        c.y = ry;
+      }
+      return f;
+    }
     const g = figma.group(created, parent);
     g.name = node.name;
     return g;
@@ -2021,7 +2675,7 @@ function buildNode(node, parent, paintStyleIds) {
     f.clipsContent = true;
     f.fills = [];
     parent.appendChild(f);
-    for (const c of node.children || []) buildNode(c, f, paintStyleIds);
+    for (const c of node.children || []) buildNode(c, f, paintStyleIds, linkedTargets);
     return f;
   }
   if (node.type === 'rect') {
@@ -2133,7 +2787,7 @@ function registerAllScreens() {
 ${screenRegistrations}
 }
 
-function makeScreenFrame(def, paintStyleIds) {
+function makeScreenFrame(def, paintStyleIds, enableLinks) {
   const frame = figma.createFrame();
   frame.name = def.id + ' · ' + def.title;
   frame.resize(def.w, def.h);
@@ -2142,8 +2796,82 @@ function makeScreenFrame(def, paintStyleIds) {
   frame.fills = solid(PALETTE.white);
   frame.strokes = solid('#D4D7DF');
   frame.strokeWeight = 1.5;
-  for (const n of def.nodes) buildNode(n, frame, paintStyleIds);
+  const linkedSet = enableLinks ? new Set(LINKED_TARGETS_BY_SCREEN[def.id] || []) : null;
+  for (const n of def.nodes) buildNode(n, frame, paintStyleIds, linkedSet);
   return frame;
+}
+
+function findAllByName(root, targetName, out = []) {
+  if (!root || !('children' in root)) return out;
+  for (const c of root.children) {
+    if (c.name === targetName) out.push(c);
+    if ('children' in c) findAllByName(c, targetName, out);
+  }
+  return out;
+}
+
+function buildTransition(kind) {
+  if (kind === 'instant') return null;
+  if (kind === 'dissolve') return { type: 'DISSOLVE', easing: { type: 'EASE_OUT' }, duration: 0.25 };
+  if (kind === 'smart') return { type: 'SMART_ANIMATE', easing: { type: 'EASE_IN_AND_OUT' }, duration: 0.3 };
+  if (kind === 'slide_left') return { type: 'MOVE_IN', direction: 'LEFT', matchLayers: false, easing: { type: 'EASE_OUT' }, duration: 0.3 };
+  if (kind === 'slide_right') return { type: 'MOVE_IN', direction: 'RIGHT', matchLayers: false, easing: { type: 'EASE_OUT' }, duration: 0.28 };
+  if (kind === 'slide_up') return { type: 'MOVE_IN', direction: 'TOP', matchLayers: false, easing: { type: 'EASE_OUT' }, duration: 0.32 };
+  return { type: 'DISSOLVE', easing: { type: 'EASE_OUT' }, duration: 0.25 };
+}
+
+async function applyReactionSafe(node, reaction) {
+  if (!node) return false;
+  const prev = Array.isArray(node.reactions) ? node.reactions : [];
+  const next = prev.concat([reaction]);
+  if (typeof node.setReactionsAsync === 'function') {
+    try {
+      await node.setReactionsAsync(next);
+      return true;
+    } catch (_) {
+      // fallback below
+    }
+  }
+  try {
+    node.reactions = next;
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+
+async function wirePrototypeLinks(frameById) {
+  let wiredCount = 0;
+  for (const link of PROTOTYPE_LINKS) {
+    const srcFrame = frameById[link.from];
+    const dstFrame = link.to ? frameById[link.to] : null;
+    if (!srcFrame) continue;
+    const trigger = link.trigger === 'AFTER_TIMEOUT'
+      ? { type: 'AFTER_TIMEOUT', timeout: link.timeout || 2.3 }
+      : { type: 'ON_CLICK' };
+    const action = link.action === 'BACK'
+      ? { type: 'BACK' }
+      : dstFrame
+        ? {
+            type: 'NODE',
+            destinationId: dstFrame.id,
+            navigation: 'NAVIGATE',
+            transition: buildTransition(link.transition),
+            preserveScrollPosition: false,
+          }
+        : null;
+    if (!action) continue;
+    const reaction = { trigger, actions: [action] };
+    if (link.target === '@SCREEN') {
+      if (await applyReactionSafe(srcFrame, reaction)) wiredCount += 1;
+    } else {
+      const targets = findAllByName(srcFrame, link.target);
+      for (const t of targets) {
+        if (await applyReactionSafe(t, reaction)) wiredCount += 1;
+      }
+    }
+  }
+  return wiredCount;
 }
 
 async function run() {
@@ -2151,7 +2879,105 @@ async function run() {
   const paintStyleIds = await ensurePaintStyles();
   registerAllScreens();
 
-  // 1. Overview page containing all 19 Donor screens grouped by flow section
+  // 1. Linked Interactive Prototype Flows Page (5 swimlanes + wired reactions + 4 flow starting points)
+  let protoPage = figma.root.children.find((p) => p.name === '01 · Prototype Flows (Linked)');
+  if (!protoPage) {
+    protoPage = figma.createPage();
+    protoPage.name = '01 · Prototype Flows (Linked)';
+  } else {
+    for (const c of [...protoPage.children]) c.remove();
+  }
+
+  const pageBanner = figma.createText();
+  pageBanner.fontName = resolveFont('Manrope', 800);
+  pageBanner.fontSize = 30;
+  pageBanner.characters = 'SANBS RIDE · Linked Donor App Prototype Flows (D01–D19)';
+  pageBanner.fills = solid(PALETTE.ink);
+  pageBanner.x = 64;
+  pageBanner.y = 44;
+  protoPage.appendChild(pageBanner);
+
+  const pageSub = figma.createText();
+  pageSub.fontName = resolveFont('Inter', 500);
+  pageSub.fontSize = 14;
+  pageSub.characters = 'All 19 Donor screens wired end-to-end across 5 journey lanes. Press Present (▶) to test 4 starting flows.';
+  pageSub.fills = solid(PALETTE.muted);
+  pageSub.x = 64;
+  pageSub.y = 88;
+  protoPage.appendChild(pageSub);
+
+  for (const lb of PROTO_LANE_BOXES) {
+    const laneBg = figma.createRectangle();
+    laneBg.name = 'Lane / ' + lb.name;
+    laneBg.x = lb.x;
+    laneBg.y = lb.y;
+    laneBg.resize(lb.w, lb.h);
+    laneBg.cornerRadius = 28;
+    laneBg.fills = solid('#F8F9FB');
+    laneBg.strokes = solid('#DDE1E8');
+    laneBg.strokeWeight = 1.5;
+    protoPage.appendChild(laneBg);
+
+    const bar = figma.createRectangle();
+    bar.name = 'Lane Accent';
+    bar.x = lb.x + 22;
+    bar.y = lb.y + 24;
+    bar.resize(6, 42);
+    bar.cornerRadius = 3;
+    bar.fills = solid(lb.accent);
+    protoPage.appendChild(bar);
+
+    const h = figma.createText();
+    h.fontName = resolveFont('Manrope', 800);
+    h.fontSize = 20;
+    h.characters = lb.name;
+    h.fills = solid(PALETTE.ink);
+    h.x = lb.x + 40;
+    h.y = lb.y + 24;
+    protoPage.appendChild(h);
+
+    const sub = figma.createText();
+    sub.fontName = resolveFont('Inter', 500);
+    sub.fontSize = 12.5;
+    sub.characters = lb.subtitle;
+    sub.fills = solid(PALETTE.muted);
+    sub.x = lb.x + 40;
+    sub.y = lb.y + 52;
+    protoPage.appendChild(sub);
+  }
+
+  const protoFramesById = {};
+  for (const def of REGISTRY) {
+    const pos = PROTO_POSITIONS[def.id];
+    if (!pos) continue;
+    const lbl = figma.createText();
+    lbl.fontName = resolveFont('JetBrains Mono', 700);
+    lbl.fontSize = 12;
+    lbl.characters = def.id + ' · ' + def.title;
+    lbl.fills = solid(PALETTE.muted);
+    lbl.x = pos.x;
+    lbl.y = pos.y - 24;
+    protoPage.appendChild(lbl);
+
+    // Top-level screen Frame directly on protoPage so flowStartingPoints & AFTER_TIMEOUT work cleanly
+    const sf = makeScreenFrame(def, paintStyleIds, true);
+    sf.x = pos.x;
+    sf.y = pos.y;
+    protoPage.appendChild(sf);
+    protoFramesById[def.id] = sf;
+  }
+
+  const wiredProtoCount = await wirePrototypeLinks(protoFramesById);
+  try {
+    protoPage.flowStartingPoints = PROTOTYPE_STARTING_POINTS
+      .filter((sp) => protoFramesById[sp.screenId])
+      .map((sp) => ({ nodeId: protoFramesById[sp.screenId].id, name: sp.name }));
+  } catch (_) {}
+  try {
+    protoPage.prototypeDevice = { type: 'PRESET', presetIdentifier: 'APPLE_IPHONE_14', rotation: 'NONE' };
+  } catch (_) {}
+
+  // 2. Overview page containing all 19 Donor screens grouped by flow section (also wired!)
   let ovPage = figma.root.children.find((p) => p.name === '00 · All Donor Screens (Overview)');
   if (!ovPage) {
     ovPage = figma.createPage();
@@ -2167,6 +2993,7 @@ async function run() {
   let lastSec = '';
   let col = 0;
   let rowMaxH = 0;
+  const ovFramesById = {};
 
   for (const def of REGISTRY) {
     if (def.section !== lastSec) {
@@ -2199,16 +3026,22 @@ async function run() {
     lbl.y = curY - 24;
     ovPage.appendChild(lbl);
 
-    const sf = makeScreenFrame(def, paintStyleIds);
+    const sf = makeScreenFrame(def, paintStyleIds, true);
     sf.x = x;
     sf.y = curY;
     ovPage.appendChild(sf);
+    ovFramesById[def.id] = sf;
 
     if (def.h > rowMaxH) rowMaxH = def.h;
     col += 1;
   }
 
-  // 2. Individual editable page per screen (D01..D19)
+  await wirePrototypeLinks(ovFramesById);
+  try {
+    ovPage.flowStartingPoints = [{ nodeId: ovFramesById['D01'].id, name: 'Donor E2E Overview' }];
+  } catch (_) {}
+
+  // 3. Individual editable page per screen (D01..D19)
   for (const def of REGISTRY) {
     const pageName = def.id + ' · ' + def.title;
     let page = figma.root.children.find((p) => p.name === pageName);
@@ -2224,16 +3057,16 @@ async function run() {
     bezel.cornerRadius = 46;
     bezel.fills = solid(PALETTE.carbon);
     bezel.effects = SHADOWS.heavy;
-    const sf = makeScreenFrame(def, paintStyleIds);
+    const sf = makeScreenFrame(def, paintStyleIds, false);
     sf.x = 12;
     sf.y = 12;
     bezel.appendChild(sf);
     page.appendChild(bezel);
   }
 
-  figma.currentPage = ovPage;
-  figma.viewport.scrollAndZoomIntoView(ovPage.children);
-  figma.closePlugin('Created all ' + REGISTRY.length + ' SANBS RIDE Donor screens (Overview + D01–D' + REGISTRY.length + ').');
+  figma.currentPage = protoPage;
+  figma.viewport.scrollAndZoomIntoView(protoPage.children);
+  figma.closePlugin('Created all ' + REGISTRY.length + ' SANBS RIDE Donor screens with ' + wiredProtoCount + ' wired prototype links across 5 flows.');
 }
 
 run().catch((err) => {
@@ -2258,18 +3091,22 @@ Generated directly from \`SANBS•RIDES\` source files (\`tokens.js\`, \`AuthFlo
 ## Option A · Open Directly in Figma Web / Desktop (Drag-and-Drop SVGs)
 
 Open \`figma/donor-svg/\`:
+- **Linked prototype flow map**: drag \`figma/donor-svg/00-prototype-flows.svg\` into Figma to see all ${screens.length} screens arranged into 5 user-journey swimlanes with color-coded flow wires, trigger anchors, and 4 flow starting-point badges.
 - **All screens on one artboard**: drag \`figma/donor-svg/00-all-donor-screens.svg\` into any Figma canvas.
 - **Individual screens**: drag any \`figma/donor-svg/D01-splash.svg\` … \`D${screens.length}-*.svg\` file directly into Figma. All layers, groups, Lucide icons, stealth maps, and \`fill-rule="evenodd"\` brand marks remain organized in named groups.
 
-## Option B · One-Click Native Editable Figma Pages (Figma Desktop Plugin)
+## Option B · One-Click Linked Interactive Figma Prototype (Figma Desktop Plugin)
 
 1. Open Figma Desktop → **Plugins → Development → Import plugin from manifest…**
 2. Select \`figma/donor-plugin/manifest.json\`.
 3. Run **SANBS RIDE · Donor App Screens**.
 4. Generates:
-   - \`00 · All Donor Screens (Overview)\` master page with all ${screens.length} screens arranged by flow
+   - \`01 · Prototype Flows (Linked)\` — **all ${screens.length} screens arranged in 5 swimlanes with ${PROTOTYPE_LINKS.length} wired interactive noodles and ${PROTOTYPE_STARTING_POINTS.length} Flow Starting Points ready for ▶ Present**
+   - \`00 · All Donor Screens (Overview)\` — 4-column overview page (also wired)
    - Individual device-framed pages \`D01\` through \`D${screens.length}\`
    - Local paint styles under \`SANBS RIDE / ...\`
+
+See [\`figma/DONOR-PROTOTYPE-FLOWS.md\`](./DONOR-PROTOTYPE-FLOWS.md) for the complete screen-to-screen wiring table.
 
 ---
 
@@ -2287,25 +3124,80 @@ npm run build:figma:donor
   fs.writeFileSync(docsOutPath, md, 'utf8');
 }
 
+function writeProtoDocs(screens) {
+  const titleById = new Map(screens.map((s) => [s.id, s.title]));
+  const flowRows = PROTOTYPE_STARTING_POINTS
+    .map((sp) => `| **${sp.name}** | \`${sp.screenId}\` · ${titleById.get(sp.screenId)} |`)
+    .join('\n');
+  const laneBlocks = PROTOTYPE_LANES
+    .map((lane) => `- **${lane.name}:** ${lane.screens.map((id) => `\`${id}\` (${titleById.get(id)})`).join(' → ')}`)
+    .join('\n');
+  const linkRows = PROTOTYPE_LINKS
+    .map((l) => {
+      const trig = l.trigger === 'AFTER_TIMEOUT' ? `After Delay (${l.timeout || 2.3}s)` : 'On Click';
+      const dest = l.action === 'BACK' ? `Back (returns to caller, e.g. \`${l.to}\`)` : `\`${l.to}\` · ${titleById.get(l.to)}`;
+      return `| \`${l.from}\` | \`${l.target}\` (${l.label}) | ${trig} | ${dest} | \`${l.transition}\` |`;
+    })
+    .join('\n');
+
+  const md = `# SANBS RIDE · Donor App Prototype Flows & Screen Links (D01–D${screens.length})
+
+This companion guide documents every wired interactive flow across all **${screens.length} Donor screens** (\`D01\`–\`D${screens.length}\`).
+
+## How to Run the Linked Prototype in Figma
+
+1. **Fastest (Figma Desktop — fully wired clickable prototype):**
+   - Import \`figma/donor-plugin/manifest.json\` via **Plugins → Development → Import plugin from manifest…** and run it.
+   - It opens directly onto page **\`01 · Prototype Flows (Linked)\`** with **${PROTOTYPE_LINKS.length} wired prototype interactions** and **${PROTOTYPE_STARTING_POINTS.length} Flow Starting Points**.
+   - Click **Present (▶)** in the top-right corner of Figma to click through the full Donor journey immediately.
+2. **Figma Web / Drag-and-Drop SVGs:**
+   - Drag \`figma/donor-svg/00-prototype-flows.svg\` onto your Figma canvas.
+   - All ${screens.length} screens are pre-arranged across 5 horizontal user-journey lanes with color-coded connection arrows (\`Prototype Connections\` layer group) showing the exact trigger hotspot and destination screen.
+
+---
+
+## Flow Starting Points (${PROTOTYPE_STARTING_POINTS.length})
+
+| Flow Name | Starts On |
+| --- | --- |
+${flowRows}
+
+## 5 Swimlane Architecture
+
+${laneBlocks}
+
+---
+
+## Complete Screen-to-Screen Wiring Matrix (${PROTOTYPE_LINKS.length} Links)
+
+| Source | Trigger Layer | Trigger | Destination | Animation |
+| --- | --- | --- | --- | --- |
+${linkRows}
+`;
+  fs.writeFileSync(protoDocsOutPath, md, 'utf8');
+}
+
 /* ==========================================================================
    8. Run Generation
    ========================================================================== */
 const SCREENS = buildScreens();
+validatePrototypeLinks(SCREENS);
 
 // Clean stale SVGs in figma/donor-svg before writing fresh outputs
 for (const f of fs.readdirSync(svgOutDir)) {
   if (f.endsWith('.svg')) fs.unlinkSync(path.join(svgOutDir, f));
 }
 
-// 1. Write 19 individual open SVG files + 00-all-donor-screens.svg overview
+// 1. Write 19 individual open SVG files + 00-all-donor-screens.svg + 00-prototype-flows.svg
 for (const s of SCREENS) {
   fs.writeFileSync(path.join(svgOutDir, s.file), renderScreenSvg(s), 'utf8');
 }
 fs.writeFileSync(path.join(svgOutDir, '00-all-donor-screens.svg'), renderOverviewSvg(SCREENS), 'utf8');
+fs.writeFileSync(path.join(svgOutDir, '00-prototype-flows.svg'), renderPrototypeFlowsSvg(SCREENS), 'utf8');
 
 // 2. Write Figma Desktop builder plugin (manifest.json + code.js)
 const manifest = {
-  name: `SANBS RIDE · Donor App Screens (D01–D${SCREENS.length})`,
+  name: `SANBS RIDE · Donor App Screens & Flows (D01–D${SCREENS.length})`,
   id: 'sanbs-ride-donor-screens',
   api: '1.0.0',
   main: 'code.js',
@@ -2316,10 +3208,11 @@ const manifest = {
 fs.writeFileSync(path.join(pluginDir, 'manifest.json'), JSON.stringify(manifest, null, 2) + '\n', 'utf8');
 fs.writeFileSync(path.join(pluginDir, 'code.js'), buildFigmaPluginCode(SCREENS), 'utf8');
 
-// 3. Write documentation index
+// 3. Write documentation indexes
 writeDocs(SCREENS);
+writeProtoDocs(SCREENS);
 
-console.log(`Generated ${SCREENS.length} Donor screens:`);
-console.log(`  Open SVGs : ${svgOutDir} (${SCREENS.length} screens + 00-all-donor-screens.svg)`);
+console.log(`Generated ${SCREENS.length} Donor screens (${PROTOTYPE_LINKS.length} prototype links across ${PROTOTYPE_LANES.length} flows):`);
+console.log(`  Open SVGs : ${svgOutDir} (${SCREENS.length} screens + 00-all-donor-screens.svg + 00-prototype-flows.svg)`);
 console.log(`  Plugin    : ${pluginDir} (manifest.json + code.js)`);
-console.log(`  Docs      : ${docsOutPath}`);
+console.log(`  Docs      : ${docsOutPath} & ${protoDocsOutPath}`);

@@ -18,10 +18,14 @@
 <text id="avatar-large-txt" x="195" y="79.12" fill="#FFFFFF" font-family="Manrope, Inter, Arial, sans-serif" font-size="24" font-weight="800" text-anchor="middle">TM</text>
 <text id="profile-name" x="195" y="144.88" fill="#0A0B0D" font-family="Manrope, Inter, Arial, sans-serif" font-size="26" font-weight="800" text-anchor="middle" letter-spacing="-0.7">Thabo Mokoena</text>
 <text id="profile-sub" x="195" y="167.44" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="middle">082 555 0142 · SANBS Donor</text>
+<g id="profile-edit-btn">
 <rect id="btn-edit" x="20" y="186" width="170" height="46" rx="23" fill="#D42127" filter="url(#sh-red)"/>
 <text id="btn-edit-txt" x="105" y="212.88" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle">Edit profile</text>
+</g>
+<g id="profile-book-btn">
 <rect id="btn-book" x="200" y="186" width="170" height="46" rx="23" fill="#0A0B0D"/>
 <text id="btn-book-txt" x="285" y="212.88" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700" text-anchor="middle">Book a ride</text>
+</g>
 </g>
 <g id="profile-dark-metrics">
 <rect id="m-bg" x="20" y="248" width="350" height="94" rx="24" fill="#0A0B0D"/>
@@ -36,20 +40,26 @@
 </g>
 <g id="profile-settings-stack">
 <text id="group-label" x="20" y="371.24" fill="#5A606D" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="0.9">SAVED SETTINGS</text>
+<g id="profile-row-phone">
 <rect id="row-1" x="20" y="384" width="350" height="68" rx="20" fill="#F3F4F6"/>
 <text id="row-1-k" x="38" y="408.68" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400">Mobile number</text>
 <text id="row-1-v" x="38" y="428.88" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700">082 555 0142</text>
 <g id="row-1-arr" transform="translate(338 410) scale(0.6667)" fill="none" stroke="#5A606D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></g>
+</g>
+<g id="profile-row-pickup">
 <rect id="row-2" x="20" y="460" width="350" height="76" rx="20" fill="#F3F4F6"/>
 <text id="row-2-k" x="38" y="484.68" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400">Saved pickup</text>
 <text id="row-2-v" x="38" y="504.88" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700"><tspan x="38" dy="0">22 West Street, Sandown, Sandton,</tspan><tspan x="38" dy="18">Johannesburg</tspan></text>
+</g>
 <rect id="row-3" x="20" y="544" width="350" height="68" rx="20" fill="#F3F4F6"/>
 <text id="row-3-k" x="38" y="568.68" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400">In-app status updates</text>
 <text id="row-3-v" x="38" y="588.88" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700">On · synced with SANBS Ops</text>
+<g id="profile-row-support">
 <rect id="row-4" x="20" y="620" width="350" height="68" rx="20" fill="#F3F4F6"/>
 <text id="row-4-k" x="38" y="644.68" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400">Support &amp; dispatch</text>
 <text id="row-4-v" x="38" y="664.88" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700">Transport help</text>
 <g id="row-4-arr" transform="translate(338 646) scale(0.6667)" fill="none" stroke="#5A606D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></g>
+</g>
 </g>
 <g id="donor-profile-foot">
 <g id="foot-shield" transform="translate(20 706) scale(0.5833)" fill="none" stroke="#5A606D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></g>

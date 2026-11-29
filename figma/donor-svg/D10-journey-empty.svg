@@ -19,9 +19,11 @@
 <text id="empty-eyebrow" x="195" y="347.24" fill="#D42127" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" text-anchor="middle" letter-spacing="1">MY JOURNEY</text>
 <text id="empty-title" x="195" y="381.12" fill="#0A0B0D" font-family="Manrope, Inter, Arial, sans-serif" font-size="24" font-weight="800" text-anchor="middle" letter-spacing="-0.6">No ride booked yet</text>
 <text id="empty-desc" x="195" y="409.44" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="400" text-anchor="middle"><tspan x="195" dy="0">Your live route, driver telemetry, and trip</tspan><tspan x="195" dy="19">progress appear here once a ride is</tspan><tspan x="195" dy="19">requested.</tspan></text>
+<g id="empty-book-cta">
 <rect id="empty-cta" x="24" y="474" width="342" height="48" rx="24" fill="#D42127" filter="url(#sh-red)"/>
 <text id="empty-cta-lbl" x="184" y="503.76" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="14.5" font-weight="700" text-anchor="middle">Book a ride</text>
 <g id="empty-cta-arr" transform="translate(236 490) scale(0.6667)" fill="none" stroke="#FFFFFF" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></g>
+</g>
 <text id="empty-help-link" x="195" y="555.44" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600" text-anchor="middle">Need help? Contact support</text>
 </g>
   </g>

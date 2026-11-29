@@ -26,7 +26,10 @@
 <rect id="switch-track" x="204" y="114" width="148" height="42" rx="21" fill="#F3F4F6"/>
 <rect id="switch-active" x="208" y="118" width="70" height="34" rx="17" fill="#0A0B0D"/>
 <text id="switch-signin" x="243" y="138.56" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Sign in</text>
+<g id="switch-signup-hit">
+<rect id="switch-signup-bg" x="278" y="118" width="70" height="34" rx="17" fill="none"/>
 <text id="switch-signup" x="313" y="138.56" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600" text-anchor="middle">Sign up</text>
+</g>
 </g>
 <text id="signin-title" x="38" y="200.88" fill="#0A0B0D" font-family="Manrope, Inter, Arial, sans-serif" font-size="26" font-weight="800" letter-spacing="-0.9">Sign in</text>
 <text id="signin-sub" x="38" y="223.88" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="400">Choose your workspace to continue.</text>

@@ -9,18 +9,22 @@ Generated directly from `SANBS•RIDES` source files (`tokens.js`, `AuthFlow.jsx
 ## Option A · Open Directly in Figma Web / Desktop (Drag-and-Drop SVGs)
 
 Open `figma/donor-svg/`:
+- **Linked prototype flow map**: drag `figma/donor-svg/00-prototype-flows.svg` into Figma to see all 19 screens arranged into 5 user-journey swimlanes with color-coded flow wires, trigger anchors, and 4 flow starting-point badges.
 - **All screens on one artboard**: drag `figma/donor-svg/00-all-donor-screens.svg` into any Figma canvas.
 - **Individual screens**: drag any `figma/donor-svg/D01-splash.svg` … `D19-*.svg` file directly into Figma. All layers, groups, Lucide icons, stealth maps, and `fill-rule="evenodd"` brand marks remain organized in named groups.
 
-## Option B · One-Click Native Editable Figma Pages (Figma Desktop Plugin)
+## Option B · One-Click Linked Interactive Figma Prototype (Figma Desktop Plugin)
 
 1. Open Figma Desktop → **Plugins → Development → Import plugin from manifest…**
 2. Select `figma/donor-plugin/manifest.json`.
 3. Run **SANBS RIDE · Donor App Screens**.
 4. Generates:
-   - `00 · All Donor Screens (Overview)` master page with all 19 screens arranged by flow
+   - `01 · Prototype Flows (Linked)` — **all 19 screens arranged in 5 swimlanes with 85 wired interactive noodles and 4 Flow Starting Points ready for ▶ Present**
+   - `00 · All Donor Screens (Overview)` — 4-column overview page (also wired)
    - Individual device-framed pages `D01` through `D19`
    - Local paint styles under `SANBS RIDE / ...`
+
+See [`figma/DONOR-PROTOTYPE-FLOWS.md`](./DONOR-PROTOTYPE-FLOWS.md) for the complete screen-to-screen wiring table.
 
 ---
 

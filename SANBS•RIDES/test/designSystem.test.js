@@ -138,14 +138,15 @@ test('Donor screens keep consistent 20px alignment without desktop.css squeezing
   assert.equal((donorApp.match(/<DonorCoolFacts\s*\/>/g) || []).length, 2, 'DonorCoolFacts appears on both pre-booking welcome and active DonorHome views');
 });
 
-test('Figma Donor deliverables cover all 19 screens with clean named SVG layers and builder plugin', () => {
+test('Figma Donor deliverables cover all 19 screens with linked prototype flows, clean named SVG layers, and builder plugin', () => {
   const figmaRoot = path.resolve(rootDir, '..', 'figma');
   const donorSvgDir = path.join(figmaRoot, 'donor-svg');
   const donorPluginDir = path.join(figmaRoot, 'donor-plugin');
   const svgFiles = fs.readdirSync(donorSvgDir).filter((f) => f.endsWith('.svg')).sort();
 
-  assert.equal(svgFiles.length, 20, 'figma/donor-svg contains 00-all-donor-screens.svg + D01..D19');
+  assert.equal(svgFiles.length, 21, 'figma/donor-svg contains 00-all-donor-screens.svg + 00-prototype-flows.svg + D01..D19');
   assert.ok(svgFiles.includes('00-all-donor-screens.svg'));
+  assert.ok(svgFiles.includes('00-prototype-flows.svg'));
   for (let i = 1; i <= 19; i += 1) {
     const prefix = `D${String(i).padStart(2, '0')}-`;
     assert.ok(svgFiles.some((f) => f.startsWith(prefix)), `Missing Donor SVG starting with ${prefix}`);
@@ -160,14 +161,34 @@ test('Figma Donor deliverables cover all 19 screens with clean named SVG layers 
     }
   }
 
+  const protoSvg = fs.readFileSync(path.join(donorSvgDir, '00-prototype-flows.svg'), 'utf8');
+  assert.ok(protoSvg.includes('Flow Lanes') && protoSvg.includes('Prototype Connections'), '00-prototype-flows.svg renders swimlanes and connection layer');
+
   const pluginManifest = JSON.parse(fs.readFileSync(path.join(donorPluginDir, 'manifest.json'), 'utf8'));
   assert.equal(pluginManifest.main, 'code.js');
   const pluginCode = fs.readFileSync(path.join(donorPluginDir, 'code.js'), 'utf8');
   assert.equal((pluginCode.match(/screen\('D/g) || []).length, 19, 'Donor Figma plugin registers all 19 screens (D01..D19)');
   assert.ok(pluginCode.includes('figma.group('), 'Donor Figma plugin uses native Figma groups');
+  assert.ok(pluginCode.includes('01 · Prototype Flows (Linked)'), 'Donor Figma plugin creates linked prototype page');
+  assert.ok(pluginCode.includes('setReactionsAsync'), 'Donor Figma plugin wires interactive Figma prototype reactions');
+  assert.ok(pluginCode.includes('flowStartingPoints'), 'Donor Figma plugin configures flowStartingPoints');
+  const linksMatch = pluginCode.match(/const PROTOTYPE_LINKS = (\[.*?\]);/s);
+  assert.ok(linksMatch, 'Donor Figma plugin embeds PROTOTYPE_LINKS matrix');
+  const links = JSON.parse(linksMatch[1]);
+  assert.ok(links.length >= 80, 'Prototype links cover all interactive triggers across D01–D19');
+  const coveredSources = new Set(links.map((l) => l.from));
+  for (let i = 1; i <= 19; i += 1) {
+    const sid = `D${String(i).padStart(2, '0')}`;
+    assert.ok(coveredSources.has(sid), `Screen ${sid} has outgoing prototype link(s)`);
+  }
   assert.ok(pluginCode.includes(BRAND_ARTWORK.markPath), 'Donor Figma plugin embeds canonical markPath');
   assert.ok(pluginCode.includes(BRAND_ARTWORK.accentDotPath), 'Donor Figma plugin embeds canonical accentDotPath');
 
   const docs = fs.readFileSync(path.join(figmaRoot, 'DONOR-SCREENS.md'), 'utf8');
   assert.ok(docs.includes('D01') && docs.includes('D19'), 'DONOR-SCREENS.md documents D01–D19');
+  const protoDocs = fs.readFileSync(path.join(figmaRoot, 'DONOR-PROTOTYPE-FLOWS.md'), 'utf8');
+  assert.ok(
+    protoDocs.includes('D01') && protoDocs.includes('D19') && protoDocs.includes('After Delay'),
+    'DONOR-PROTOTYPE-FLOWS.md documents full flow wiring'
+  );
 });
