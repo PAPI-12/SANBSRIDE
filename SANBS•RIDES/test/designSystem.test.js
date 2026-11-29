@@ -114,5 +114,26 @@ test('Brand artwork, stealth map palette, accessibility rules, and manifest alig
   const manifest = JSON.parse(readWorkspaceFile('public/manifest.webmanifest'));
   assert.equal(manifest.background_color, COLORS.canvas);
   assert.equal(manifest.theme_color, COLORS.carbon);
+});
 
+test('Donor screens keep consistent 20px alignment without desktop.css squeezing and include cool facts', () => {
+  const desktopCss = readWorkspaceFile('src/desktop.css');
+  assert.ok(!desktopCss.includes('.donor-home-page'), 'desktop.css must not override .donor-home-page padding');
+  assert.ok(!desktopCss.includes('.donor-journey-page'), 'desktop.css must not override .donor-journey-page padding');
+  assert.ok(!desktopCss.includes('.request-flow-screen'), 'desktop.css must not add side borders/max-width to .request-flow-screen');
+  assert.ok(!desktopCss.includes('.request-flow-content'), 'desktop.css must not shift .request-flow-content padding out of sync with sheet head');
+  assert.ok(!desktopCss.includes('.request-flow-footer'), 'desktop.css must not shift .request-flow-footer padding');
+
+  const mobileCss = readWorkspaceFile('src/mobile.css');
+  assert.match(mobileCss, /\.mobile-app-frame\.donor-frame\.app-surface\s*\{[\s\S]*?zoom:\s*1;/, 'Donor frame renders at 1x without zoom shrinkage');
+  assert.match(mobileCss, /\.mobile-bottom-nav\.donor-circular-dock\s*\{[\s\S]*?margin:\s*8px 20px/, 'Donor circular dock matches 20px side alignment');
+  assert.match(mobileCss, /\.request-sheet-head\s*\{[\s\S]*?padding:\s*22px 20px 10px;/, 'Booking sheet head uses 20px horizontal padding');
+  assert.match(mobileCss, /\.request-flow-content\s*\{[\s\S]*?padding:\s*8px 20px 20px;/, 'Booking content uses 20px horizontal padding');
+  assert.match(mobileCss, /\.request-flow-footer\s*\{[\s\S]*?padding:\s*14px 20px/, 'Booking footer uses 20px horizontal padding');
+  assert.match(mobileCss, /\.donor-facts-panel\s*\{/, 'Cool blood-donation facts panel styles exist');
+
+  const donorApp = readWorkspaceFile('src/roles/DonorApp.jsx');
+  assert.ok(!donorApp.includes('usePhoneScale'), 'DonorApp must not apply phoneScale zoom shrinkage');
+  assert.ok(donorApp.includes('Cool blood donation facts'), 'DonorHome includes cool blood donation facts');
+  assert.equal((donorApp.match(/<DonorCoolFacts\s*\/>/g) || []).length, 2, 'DonorCoolFacts appears on both pre-booking welcome and active DonorHome views');
 });
