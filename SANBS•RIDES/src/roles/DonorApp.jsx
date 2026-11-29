@@ -1,5 +1,4 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { usePhoneScale } from '../phoneScale';
 import {
   ArrowLeft,
   ArrowRight,
@@ -12,6 +11,7 @@ import {
   ChevronUp,
   CircleHelp,
   Clock3,
+  Droplets,
   HeartHandshake,
   History,
   Home,
@@ -59,7 +59,6 @@ const NAV_ITEMS = [
 ];
 
 export function DonorApp({ state, actions }) {
-  usePhoneScale();
   const profile = state.donorProfile || { name: 'Thabo Mokoena', phone: DEFAULT_PHONE, pickupAddress: DEFAULT_PICKUP };
   const [tab, setTab] = useState('home');
   const [screen, setScreen] = useState('main');
@@ -310,6 +309,50 @@ function timeGreeting() {
   return 'Good\nevening,';
 }
 
+const SANBS_COOL_FACTS = [
+  {
+    icon: HeartHandshake,
+    title: 'One donation helps up to 3 lives',
+    detail: 'Whole blood is separated into red cells, plasma, and platelets for different patients.',
+  },
+  {
+    icon: Droplets,
+    title: 'Your plasma bounces back fast',
+    detail: 'Fluid volume normally replenishes within 24–48 hours when you drink water after donating.',
+  },
+  {
+    icon: Clock3,
+    title: 'Under an hour door-to-door',
+    detail: 'Registration, health screening, donation, and refreshments typically take 30–45 minutes.',
+  },
+  {
+    icon: CalendarDays,
+    title: 'Donate every 56 days',
+    detail: 'Healthy donors can safely give whole blood every 8 weeks to keep Gauteng blood stocks steady.',
+  },
+];
+
+function DonorCoolFacts() {
+  return <section className="donor-facts-panel" aria-label="Cool blood donation facts">
+    <div className="donor-facts-head">
+      <div>
+        <span className="eyebrow">DID YOU KNOW · SANBS</span>
+        <strong>Cool blood donation facts</strong>
+      </div>
+      <span className="donor-facts-pill">{SANBS_COOL_FACTS.length} facts</span>
+    </div>
+    <ul className="donor-facts-list">
+      {SANBS_COOL_FACTS.map(({ icon: Icon, title, detail }) => <li key={title}>
+        <span className="donor-fact-icon" aria-hidden="true"><Icon size={15} /></span>
+        <div>
+          <strong>{title}</strong>
+          <small>{detail}</small>
+        </div>
+      </li>)}
+    </ul>
+  </section>;
+}
+
 function DonorHome({
   booking,
   lastBooking,
@@ -398,6 +441,8 @@ function DonorHome({
           <ChevronRight size={16} />
         </button>
       </div>
+
+      <DonorCoolFacts />
 
       <section className="donor-ready-panel" aria-label="Ride-ready checklist and impact">
         <div className="donor-ready-head">
@@ -500,6 +545,8 @@ function DonorHome({
         <small>SANBS Ops link</small>
       </button>
     </div>
+
+    <DonorCoolFacts />
   </div>;
 }
 
