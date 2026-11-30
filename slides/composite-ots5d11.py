@@ -35,6 +35,13 @@ _ = np.clip(_.astype(np.float32) * 1.14 - pblur * 0.14, 0, 255)               # 
 img = _ / 255.0
 H, W = img.shape[:2]
 scr = np.asarray(Image.open(SCREEN).convert('RGB'), dtype=np.float32) / 255.0
+# CROP-ZOOM (user directive 2026-11-30: the My Journey map must be READABLE at
+# deck distance — the top chrome/compass are expendable; the car puck, route,
+# origin dot, Live pill and Trip details sheet are kept and shown bigger).
+# Source SVG coords: car puck y~421, Live pill y~712-776, Trip details y~775-844.
+CROP_Y0_CSS = 330                       # of the 390x844 viewBox (puck must clear the island slot)
+crop_px = int(round(CROP_Y0_CSS / 844 * scr.shape[0]))
+scr = scr[crop_px:, :, :]
 sh, sw = scr.shape[:2]
 
 QUAD = np.float32([[929.2, 253.6], [1012.7, 261.5], [980.2, 445.0], [891.1, 436.2]]) * UP
@@ -91,12 +98,12 @@ glare = cv2.GaussianBlur(gray, (0, 0), 32)
 msel = mask > 0.35
 lo, hi = np.percentile(glare[msel], [15, 85])
 L = np.clip((glare - lo) / max(hi - lo, 1e-6), 0, 1)
-art = warped * (0.94 + 0.24 * L[..., None])
+art = warped * (0.97 + 0.22 * L[..., None])
 art = np.clip((art - 0.5) * 1.09 + 0.515, 0, 1)             # gentle contrast, tiny lift
 art = np.power(art, 0.97)                                  # gamma — lifts the dark map tones
 art = art * np.array([1.03, 0.99, 0.94], dtype=np.float32)  # subtle warm seat in a golden scene
-blur = cv2.GaussianBlur(art, (0, 0), 1.8)
-art = np.clip(art * 1.26 - blur * 0.26, 0, 1)
+blur = cv2.GaussianBlur(art, (0, 0), 1.6)
+art = np.clip(art * 1.34 - blur * 0.34, 0, 1)
 art = np.clip(art, 0, 1)
 
 out = img * (1 - alpha) + art * alpha

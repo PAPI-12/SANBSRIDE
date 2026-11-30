@@ -78,6 +78,31 @@ If a future slide needs ENLARGEMENT of a small UI element, test 4x-UltraSharp-cl
 weights when network allows, on a copy only, and eyeball glyph integrity at 100% —
 never for minified screen art.
 
+## Readability at minification (when "small but legible" is required)
+
+Area-averaging makes minified UI *clean*, not *readable* — ~7px Inter glyphs never
+read at deck distance. Levers, in order of legitimacy (all keep art unaltered):
+
+1. **Crop-zoom the art's viewport (pinch-zoom semantics).** A map screen shown
+   zoomed-in is a real usage state. Cut the art to the essential region (S02:
+   y 330→844 of 844 — keeps car puck, route, origin dot, Live pill, Trip details
+   sheet; drops top chrome/compass/zoom capsule that would never read anyway).
+   Magnification = 844/514 ≈ 1.64×; no imagined pixels, no redrawn glyphs.
+2. **Keep critical elements out from under the camera slot.** The island occludes
+   glass-top art by design — never let the key element (puck) sit at glass
+   fraction <15%. Pick the crop window so the hero element clears the slot.
+3. **Raise photo zoom (Z) with an anchored origin.** At Z=1.65 the window keeps
+   tower + gantry + phone + road (check: window must contain tower AND phone).
+   Re-place any contents the bigger phone collides with (S02: DONOR POINTS card
+   moved to mid-left over the dark interior when the phone grew).
+4. **Boost tiny-stroke contrast** in the art seat (S-curve + gamma 0.97, unsharp
+   1.34/−0.34 at 2×) — helps 9px glyphs, zero hallucination.
+5. **Verify at 100% of the final locked-width PNG**, not at zoom — if a word
+   needs squinting, the slide fails. Target ≥9–10px cap-height for key labels.
+
+ML super-resolution is NOT one of the levers for this job (hallucinates glyphs;
+see tool audit above).
+
 ## Failure modes seen & fixed
 
 - Hard diagonal thumb edge → photo-derived soft warm-dominance mask + blur.
