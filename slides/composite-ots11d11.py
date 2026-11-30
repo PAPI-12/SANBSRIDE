@@ -32,7 +32,46 @@ _ = np.clip(_.astype(np.float32) * 1.14 - pblur * 0.14, 0, 255)               # 
 img = _ / 255.0
 H, W = img.shape[:2]
 scr = np.asarray(Image.open(SCREEN).convert('RGB'), dtype=np.float32) / 255.0
-QUAD = np.float32([[409.0, 275.0], [602.0, 261.0], [675.0, 699.0], [459.0, 699.0]]) * UP
+# QUAD: prefer the algorithmically measured glass (slides/measure-glass.py ->
+# slides/assets/a04-ots11-glass.json, committed). Fallback: last hand measure.
+import json, os
+if os.path.exists('slides/assets/a04-ots11-glass.json'):
+    QUAD = np.float32(json.load(open('slides/assets/a04-ots11-glass.json'))['quad']) * UP
+    print('QUAD from measured glass json:', QUAD.tolist())
+else:
+    QUAD = np.float32([[408.0, 272.0], [617.0, 257.0], [696.0, 683.0], [450.0, 722.0]]) * UP
+CORNER_R = 17.0
+# ART QUAD: identical geometry, expanded ~1.6px outward so the art always
+# underlaps the true glass boundary (kills arc-edge glare slivers; mask keeps QUAD).
+def expand_quad(q, d):
+    # edges as lines: p0->p1 with outward normal (away from centroid)
+    c = q.mean(axis=0)
+    edges = [(q[0], q[1]), (q[1], q[2]), (q[2], q[3]), (q[3], q[0])]
+    lines = []
+    for a, b in edges:
+        v = b - a
+        n = np.array([v[1], -v[0]])
+        n /= np.linalg.norm(n)
+        mid = (a + b) / 2
+        if np.dot(n, mid - c) < 0:
+            n = -n
+        a2, b2 = a + n * d, b + n * d
+        lines.append((a2, b2))
+    # intersect consecutive expanded lines
+    def line_isect(p1, p2, p3, p4):
+        x1, y1 = p1; x2, y2 = p2; x3, y3 = p3; x4, y4 = p4
+        den = (x1 - x2) * (y3 - y4) - (y1 - y2) * (x3 - x4)
+        px = ((x1 * y2 - y1 * x2) * (x3 - x4) - (x1 - x2) * (x3 * y4 - y3 * x4)) / den
+        py = ((x1 * y2 - y1 * x2) * (y3 - y4) - (y1 - y2) * (x3 * y4 - y3 * x4)) / den
+        return np.array([px, py])
+    L = lines
+    out = [line_isect(L[3][0], L[3][1], L[0][0], L[0][1]),
+           line_isect(L[0][0], L[0][1], L[1][0], L[1][1]),
+           line_isect(L[1][0], L[1][1], L[2][0], L[2][1]),
+           line_isect(L[2][0], L[2][1], L[3][0], L[3][1])]
+    return np.float32(out)
+ART_QUAD = expand_quad(QUAD, 1.6 * UP)
+print('ART_QUAD expanded:', ART_QUAD.tolist())
 
 # rounded-quad mask in file space (supersampled); corner radius ~12.5 px
 def rounded_quad(pts, r, scale=1.0):
@@ -59,7 +98,7 @@ def rounded_quad(pts, r, scale=1.0):
     return np.array(poly, dtype=np.int32)
 
 m = np.zeros((H * S, W * S), dtype=np.uint8)
-cv2.fillPoly(m, [rounded_quad(QUAD / UP, 19.0, S * UP)], 255)
+cv2.fillPoly(m, [rounded_quad(QUAD / UP, CORNER_R, S * UP)], 255)
 mask = cv2.resize(m, (W, H), interpolation=cv2.INTER_AREA).astype(np.float32) / 255.0
 mask = cv2.GaussianBlur(mask, (0, 0), 1.4)
 alpha = mask[..., None]
@@ -91,7 +130,7 @@ art_lin = np.power(scr, 2.2)
 art_small = cv2.resize(art_lin, (fw, fh), interpolation=cv2.INTER_AREA)
 scr_p = np.power(art_small, 1 / 2.2).astype(np.float32)
 sw, sh = fw, fh
-M = cv2.getPerspectiveTransform(np.float32([[0, 0], [sw, 0], [sw, sh], [0, sh]]), QUAD)
+M = cv2.getPerspectiveTransform(np.float32([[0, 0], [sw, 0], [sw, sh], [0, sh]]), ART_QUAD)
 warped = cv2.warpPerspective(scr_p, M, (W, H), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_CONSTANT)
 
 # lighting: modulate art by the photo's glass luminance so it sits in the scene,
