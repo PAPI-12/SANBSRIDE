@@ -1,0 +1,186 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="390" height="1210" viewBox="0 0 390 1210">
+  <title>D12 · My Journey · Expanded Trip Sheet</title>
+  <defs>
+    
+  <filter id="sh-soft" x="-15%" y="-15%" width="130%" height="140%"><feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#0A0B0D" flood-opacity="0.08"/></filter>
+  <filter id="sh-red" x="-15%" y="-15%" width="130%" height="145%"><feDropShadow dx="0" dy="8" stdDeviation="10" flood-color="#D42127" flood-opacity="0.28"/></filter>
+  <filter id="sh-dock" x="-15%" y="-15%" width="130%" height="145%"><feDropShadow dx="0" dy="10" stdDeviation="14" flood-color="#0A0B0D" flood-opacity="0.12"/></filter>
+  <filter id="sh-sheet" x="-10%" y="-10%" width="120%" height="120%"><feDropShadow dx="0" dy="-6" stdDeviation="12" flood-color="#0A0B0D" flood-opacity="0.16"/></filter>
+  <filter id="sh-heavy" x="-20%" y="-20%" width="140%" height="145%"><feDropShadow dx="0" dy="16" stdDeviation="20" flood-color="#0A0B0D" flood-opacity="0.26"/></filter>
+
+    <clipPath id="clip-D12-root"><rect x="0" y="0" width="390" height="1210" rx="34"/></clipPath>
+    <clipPath id="clip-D12-1"><rect x="0" y="0" width="390" height="260"/></clipPath>
+  </defs>
+  <g id="D12 · My Journey · Expanded Trip Sheet" clip-path="url(#clip-D12-root)">
+    <g id="journey-live-map-svg" transform="translate(0 0) scale(1.0000 1.0000)" clip-path="url(#clip-D12-1)">
+      <rect width="390" height="260" fill="#0F1115"/>
+      <g fill="#161920" stroke="#1D212B" stroke-width="1">
+        <rect x="14" y="18" width="66" height="58" rx="8"/>
+        <rect x="96" y="18" width="84" height="58" rx="8"/>
+        <rect x="196" y="18" width="82" height="58" rx="8"/>
+        <rect x="294" y="18" width="82" height="58" rx="8"/>
+        <rect x="14" y="100" width="66" height="96" rx="8"/>
+        <rect x="96" y="100" width="84" height="96" rx="8"/>
+        <rect x="196" y="100" width="82" height="96" rx="8"/>
+        <rect x="294" y="100" width="82" height="96" rx="8"/>
+        <rect x="14" y="220" width="66" height="114" rx="8"/>
+        <rect x="96" y="220" width="84" height="114" rx="8"/>
+        <rect x="196" y="220" width="82" height="114" rx="8"/>
+        <rect x="294" y="220" width="82" height="114" rx="8"/>
+        <rect x="14" y="358" width="66" height="122" rx="8"/>
+        <rect x="96" y="358" width="84" height="122" rx="8"/>
+        <rect x="196" y="358" width="180" height="122" rx="8"/>
+        <rect x="14" y="504" width="166" height="116" rx="8"/>
+        <rect x="196" y="504" width="180" height="116" rx="8"/>
+      </g>
+      <rect x="196" y="220" width="82" height="114" rx="8" fill="#141A18"/>
+      <g stroke="#282D38" stroke-width="9" fill="none" stroke-linecap="round">
+        <path d="M0 88h390M0 208h390M0 346h390M0 492h390M88 0v844M188 0v844M286 0v844"/>
+        <path d="M-10 680 280 0M110 844 390 220"/>
+      </g>
+      <g stroke="#1E222C" stroke-width="6" fill="none" stroke-linecap="round">
+        <path d="M0 88h390M0 208h390M0 346h390M0 492h390M88 0v844M188 0v844M286 0v844"/>
+        <path d="M-10 680 280 0M110 844 390 220"/>
+      </g>
+      <path d="M72 606 L138 524 L188 430 L264 316 L306 208" fill="none" stroke="#2D323E" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M72 606 L138 524 L188 430" fill="none" stroke="#FF3B42" stroke-width="12" stroke-linecap="round" opacity="0.24"/>
+      <path d="M72 606 L138 524 L188 430" fill="none" stroke="#FF3B42" stroke-width="4.5" stroke-linecap="round"/>
+      <circle cx="72" cy="606" r="14" fill="#FFFFFF" opacity="0.24"/>
+      <circle cx="72" cy="606" r="8" fill="#FFFFFF" stroke="#0A0B0D" stroke-width="3"/>
+      <circle cx="188" cy="430" r="18" fill="#FFFFFF" stroke="#0A0B0D" stroke-width="2.5"/>
+      <g transform="translate(290 166) scale(1.3)">
+        <path d="M12 1C12 1 2.5 12.5 2.5 19a9.5 9.5 0 0 0 19 0C21.5 12.5 12 1 12 1Z" fill="#FFFFFF" stroke="#0A0B0D" stroke-width="1.6"/>
+        <circle cx="12" cy="18.2" r="2.8" fill="#D42127"/>
+      </g>
+    </g>
+<g id="journey-back-btn">
+<circle id="journey-back-bg" cx="42" cy="40" r="22" fill="#FFFFFF" filter="url(#sh-heavy)"/>
+<g id="journey-back-icon" transform="translate(32.5 30.5) scale(0.7917)" fill="none" stroke="#0A0B0D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"/><path d="M19 12H5"/></g>
+</g>
+<rect id="route-chip-bg" x="74" y="22" width="296" height="36" rx="18" fill="#12151B" stroke="#2A2F3A" stroke-width="1"/>
+<g id="route-chip-pin" transform="translate(88 34) scale(0.5000)" fill="none" stroke="#FF4D53" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></g>
+<text id="route-chip-txt" x="106" y="43.56" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600">22 West Street → Sandton</text>
+<g id="journey-locate">
+<rect id="locate-bg" x="147" y="162" width="96" height="44" rx="22" fill="#FFFFFF" filter="url(#sh-heavy)"/>
+<g id="locate-icon" transform="translate(164 174) scale(0.8333)" fill="none" stroke="#D42127" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><line x1="2" x2="5" y1="12" y2="12"/><line x1="19" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="5"/><line x1="12" x2="12" y1="19" y2="22"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/></g>
+<text id="locate-lbl" x="192" y="187.88" fill="#D42127" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="800">Live</text>
+</g>
+<rect id="journey-sheet-bg" x="0" y="218" width="390" height="992" rx="28" fill="#FFFFFF" filter="url(#sh-sheet)"/>
+<g id="journey-sheet-expanded-tab">
+<rect id="tab-hit-bg" x="100" y="218" width="190" height="52" rx="16" fill="none"/>
+<rect id="grab-bar" x="175" y="226" width="40" height="4" rx="2" fill="#D1D5DB"/>
+<text id="hide-details-txt" x="184" y="256.32" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="14" font-weight="800" text-anchor="middle">Hide details</text>
+<g id="hide-details-chev" transform="translate(231 246) scale(0.5833)" fill="none" stroke="#0A0B0D" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></g>
+</g>
+<g id="journey-two-layer-card">
+<rect id="card-outer" x="20" y="280" width="350" height="314" rx="26" fill="#F3F4F6"/>
+<text id="layer-kicker" x="38" y="307.24" fill="#D42127" font-family="'JetBrains Mono', monospace" font-size="10.5" font-weight="700" letter-spacing="1">SR-261129-008 · OUTBOUND</text>
+<text id="layer-title" x="38" y="332.28" fill="#0A0B0D" font-family="Manrope, Inter, Arial, sans-serif" font-size="18.5" font-weight="800">Driver on the way</text>
+<g id="layer-status-chip">
+<rect id="chip-bg" x="225" y="304" width="127" height="24" rx="12" fill="#E8F1F9"/>
+<circle id="chip-dot" cx="237" cy="316" r="3.2" fill="#1B5A8F"/>
+<text id="chip-label" x="245" y="319.24" fill="#1B5A8F" font-family="Inter, Arial, sans-serif" font-size="10.5" font-weight="700">Driver on the way</text>
+</g>
+<text id="layer-sub" x="38" y="357" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="400">Your driver is heading to your pickup address.</text>
+<circle id="pt-orig" cx="43" cy="379" r="5" fill="#FFFFFF" stroke="#0A0B0D" stroke-width="2"/>
+<line id="pt-line" x1="43" y1="385" x2="43" y2="401" stroke="#9CA3AF" stroke-width="1" stroke-dasharray="3 3"/>
+<text id="pt-orig-txt" x="58" y="383.44" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">22 West Street</text>
+<circle id="pt-dest" cx="43" cy="405" r="5" fill="#D42127"/>
+<text id="pt-dest-txt" x="58" y="409.44" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">Sandton</text>
+<rect id="layer-dark-pill" x="20" y="428" width="350" height="166" rx="24" fill="#0A0B0D"/>
+<text id="ld-m1-lbl" x="38" y="452.8" fill="#9CA3AF" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700">ETA</text>
+<text id="ld-m1-val" x="38" y="477.6" fill="#FF4D53" font-family="Manrope, Inter, Arial, sans-serif" font-size="20" font-weight="800">6m</text>
+<text id="ld-m2-lbl" x="148" y="452.8" fill="#9CA3AF" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700">PROGRESS</text>
+<text id="ld-m2-val" x="148" y="477.6" fill="#FFFFFF" font-family="Manrope, Inter, Arial, sans-serif" font-size="20" font-weight="800">58%</text>
+<text id="ld-m3-lbl" x="258" y="452.8" fill="#9CA3AF" font-family="'JetBrains Mono', monospace" font-size="10" font-weight="700">STEP</text>
+<text id="ld-m3-val" x="258" y="477.6" fill="#FFFFFF" font-family="Manrope, Inter, Arial, sans-serif" font-size="20" font-weight="800">3/6</text>
+<rect id="ld-bar-bg" x="38" y="496" width="314" height="5" rx="2.5" fill="#232730"/>
+<rect id="ld-bar-fill" x="38" y="496" width="182" height="5" rx="2.5" fill="#FF4D53"/>
+<line id="ld-div" x1="38" y1="514" x2="352" y2="514" stroke="#232730" stroke-width="1"/>
+<text id="ld-drv-name" x="38" y="537" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700">James · Volkswagen Polo Vivo</text>
+<text id="ld-drv-plate" x="38" y="553.68" fill="#9CA3AF" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400">JHB 206 GP</text>
+<rect id="ld-live-pill" x="258" y="526" width="94" height="32" rx="16" fill="#FFFFFF"/>
+<g id="ld-live-icon" transform="translate(270 535.5) scale(0.5417)" fill="none" stroke="#0A0B0D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="2" x2="5" y1="12" y2="12"/><line x1="19" x2="22" y1="12" y2="12"/><line x1="12" x2="12" y1="2" y2="5"/><line x1="12" x2="12" y1="19" y2="22"/><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/></g>
+<text id="ld-live-txt" x="288" y="545.12" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="11.5" font-weight="700">Live Track</text>
+</g>
+<g id="donor-progress-section">
+<rect id="stops-section-bg" x="20" y="608" width="350" height="392" rx="22" fill="#F6F7F8"/>
+<text id="stops-title" x="36" y="635.88" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700">Trip stops</text>
+<text id="stops-count" x="354" y="635.12" fill="#5A606D" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700" text-anchor="end">3/6</text>
+<g id="journey-stop-1">
+<rect id="stop-bg" x="36" y="654" width="318" height="50" rx="16" fill="#FFFFFF"/>
+<circle id="stop-icon-bg" cx="61" cy="679" r="17" fill="#0A0B0D"/>
+<g id="stop-icon" transform="translate(54 672) scale(0.5833)" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></g>
+<text id="stop-title" x="89" y="675.44" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">Request received</text>
+<text id="stop-sub" x="89" y="690.68" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400">Done</text>
+<text id="stop-count" x="324" y="682.68" fill="#5A606D" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600" text-anchor="end">1/6</text>
+<g id="stop-chev" transform="translate(332 672) scale(0.6250)" fill="none" stroke="#646B78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></g>
+</g>
+<g id="journey-stop-2">
+<rect id="stop-bg" x="36" y="710" width="318" height="50" rx="16" fill="#FFFFFF"/>
+<circle id="stop-icon-bg" cx="61" cy="735" r="17" fill="#0A0B0D"/>
+<g id="stop-icon" transform="translate(54 728) scale(0.5833)" fill="none" stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></g>
+<text id="stop-title" x="89" y="731.44" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">Driver assigned</text>
+<text id="stop-sub" x="89" y="746.68" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400">Done</text>
+<text id="stop-count" x="324" y="738.68" fill="#5A606D" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600" text-anchor="end">2/6</text>
+<g id="stop-chev" transform="translate(332 728) scale(0.6250)" fill="none" stroke="#646B78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></g>
+</g>
+<g id="journey-stop-3">
+<rect id="stop-bg" x="36" y="766" width="318" height="50" rx="16" fill="#FFFFFF"/>
+<circle id="stop-icon-bg" cx="61" cy="791" r="17" fill="#D42127"/>
+<g id="stop-icon" transform="translate(54 784) scale(0.5833)" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></g>
+<text id="stop-title" x="89" y="787.44" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">Driver on the way</text>
+<text id="stop-sub" x="89" y="802.68" fill="#D42127" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="600">Happening now</text>
+<text id="stop-count" x="324" y="794.68" fill="#5A606D" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600" text-anchor="end">3/6</text>
+<g id="stop-chev" transform="translate(332 784) scale(0.6250)" fill="none" stroke="#646B78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></g>
+</g>
+<g id="journey-stop-4">
+<rect id="stop-bg" x="36" y="822" width="318" height="50" rx="16" fill="#FFFFFF"/>
+<circle id="stop-icon-bg" cx="61" cy="847" r="17" fill="#F3F4F6"/>
+<g id="stop-icon" transform="translate(54 840) scale(0.5833)" fill="none" stroke="#0A0B0D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></g>
+<text id="stop-title" x="89" y="843.44" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">Driver at pickup</text>
+<text id="stop-sub" x="89" y="858.68" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400">Next</text>
+<text id="stop-count" x="324" y="850.68" fill="#5A606D" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600" text-anchor="end">4/6</text>
+<g id="stop-chev" transform="translate(332 840) scale(0.6250)" fill="none" stroke="#646B78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></g>
+</g>
+<g id="journey-stop-5">
+<rect id="stop-bg" x="36" y="878" width="318" height="50" rx="16" fill="#FFFFFF"/>
+<circle id="stop-icon-bg" cx="61" cy="903" r="17" fill="#F3F4F6"/>
+<g id="stop-icon" transform="translate(54 896) scale(0.5833)" fill="none" stroke="#0A0B0D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></g>
+<text id="stop-title" x="89" y="899.44" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">On the way to SANBS</text>
+<text id="stop-sub" x="89" y="914.68" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400">Next</text>
+<text id="stop-count" x="324" y="906.68" fill="#5A606D" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600" text-anchor="end">5/6</text>
+<g id="stop-chev" transform="translate(332 896) scale(0.6250)" fill="none" stroke="#646B78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></g>
+</g>
+<g id="journey-stop-6">
+<rect id="stop-bg" x="36" y="934" width="318" height="50" rx="16" fill="#FFFFFF"/>
+<circle id="stop-icon-bg" cx="61" cy="959" r="17" fill="#F3F4F6"/>
+<g id="stop-icon" transform="translate(54 952) scale(0.5833)" fill="none" stroke="#0A0B0D" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/></g>
+<text id="stop-title" x="89" y="955.44" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="700">At donation centre</text>
+<text id="stop-sub" x="89" y="970.68" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="11" font-weight="400">Next</text>
+<text id="stop-count" x="324" y="962.68" fill="#5A606D" font-family="'JetBrains Mono', monospace" font-size="11" font-weight="600" text-anchor="end">6/6</text>
+<g id="stop-chev" transform="translate(332 952) scale(0.6250)" fill="none" stroke="#646B78" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></g>
+</g>
+</g>
+<g id="journey-detail-block">
+<rect id="detail-bg" x="20" y="1012" width="350" height="120" rx="22" fill="#F6F7F8"/>
+<text id="detail-title" x="36" y="1037.88" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="13.5" font-weight="700">Trip details</text>
+<text id="detail-time" x="354" y="1037.12" fill="#5A606D" font-family="'JetBrains Mono', monospace" font-size="11.5" font-weight="700" text-anchor="end">08:45</text>
+<text id="dl-1-k" x="36" y="1064.56" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600">Journey</text>
+<text id="dl-1-v" x="354" y="1065" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" text-anchor="end">To your appointment</text>
+<line id="dl-div-1" x1="36" y1="1076" x2="354" y2="1076" stroke="#E5E7EB" stroke-width="1"/>
+<text id="dl-2-k" x="36" y="1094.56" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600">Donation site</text>
+<text id="dl-2-v" x="354" y="1095" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" text-anchor="end">SANBS Sandton Donor Centre</text>
+<line id="dl-div-2" x1="36" y1="1106" x2="354" y2="1106" stroke="#E5E7EB" stroke-width="1"/>
+<text id="dl-3-k" x="36" y="1122.56" fill="#5A606D" font-family="Inter, Arial, sans-serif" font-size="12" font-weight="600">Appointment</text>
+<text id="dl-3-v" x="354" y="1123" fill="#0A0B0D" font-family="Inter, Arial, sans-serif" font-size="12.5" font-weight="700" text-anchor="end">29 Nov 2026 · 11:15</text>
+</g>
+<g id="donor-help-row">
+<rect id="help-bg" x="20" y="1144" width="350" height="48" rx="24" fill="#0A0B0D"/>
+<g id="help-icon" transform="translate(36 1160) scale(0.6667)" fill="none" stroke="#FF4D53" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></g>
+<text id="help-lbl" x="62" y="1171.44" fill="#FFFFFF" font-family="Inter, Arial, sans-serif" font-size="13" font-weight="600">Need help with your ride?</text>
+<g id="help-chev" transform="translate(338 1160) scale(0.6667)" fill="none" stroke="#9CA3AF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></g>
+</g>
+  </g>
+</svg>
