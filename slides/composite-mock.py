@@ -56,7 +56,11 @@ def dilate_quad(pts, d, centroid):
 
 centroid = np.mean([TL, TR, BR, BL], axis=0)
 quad = np.array([TL, TR, BR, BL])
-quad_outer = dilate_quad(quad, 5.0, centroid)   # content slightly under the rim lip
+# artwork extends into the black bezel toward the thumb (right, +13px) and a little into
+# the left bezel (+8px, only the straight section y 268..790 — NOT into the corner arcs
+# or past the silhouette). Artwork stays inside the phone cover border.
+quad_r = np.array([TL, TR + [13.0, 0.0], BR + [13.0, 0.0], BL])
+quad_l = np.array([TL + [-8.0, 0.0], TR, BR, BL + [-8.0, 0.0]])
 
 # --- rounded-trapezoid mask via arc-sampled polygon (supersampled) ---
 S = 4
@@ -84,15 +88,22 @@ def rounded_quad_points(pts, r, centroid):
             poly.append(center + r * np.array([np.cos(a), np.sin(a)]))
     return np.array(poly, dtype=np.int32)
 
+poly_r = rounded_quad_points(quad_r * S, RADIUS * S, centroid * S)
+poly_l = rounded_quad_points(quad_l * S, RADIUS * S, centroid * S)
 poly = rounded_quad_points(quad * S, RADIUS * S, centroid * S)
 mask = np.zeros((H * S, W * S), dtype=np.uint8)
 cv2.fillPoly(mask, [poly], 255)
+cv2.fillPoly(mask, [poly_r], 255)
+mL = np.zeros((H * S, W * S), dtype=np.uint8)
+cv2.fillPoly(mL, [poly_l], 255)
+yyS = np.arange(H * S, dtype=np.float32)[:, None]
+mL = mL * (yyS > 262 * S) * (yyS < 795 * S)
+mask = np.maximum(mask, mL)
 mask = cv2.resize(mask, (W, H), interpolation=cv2.INTER_AREA).astype(np.float32) / 255.0
-mask = cv2.GaussianBlur(mask, (0, 0), sigmaX=0.8)
 
 # --- homography: full viewport -> dilated quad ---
 src = np.float32([[0, 0], [sw, 0], [sw, sh], [0, sh]])
-dst = np.float32(quad_outer)
+dst = np.float32(np.array([TL, TR + [13.0, 0.0], BR + [13.0, 0.0], BL]))
 M = cv2.getPerspectiveTransform(src, dst)
 warped = cv2.warpPerspective(screen, M, (W, H), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REFLECT101)
 blur = cv2.GaussianBlur(warped, (0, 0), 1.1)
@@ -128,6 +139,20 @@ shaded = shaded * 0.96 + grayish * 0.04
 shaded = np.clip(shaded * 1.02, 0, 1)
 
 out = photo * (1 - mask[..., None]) + shaded * mask[..., None]
+# occluders: fingers curling onto the left rim (y 600..815, x < 292) and the thumb (x > 610)
+occl = np.zeros((H, W), dtype=np.float32)
+yy0, yy1 = int(600 * SCALE), int(818 * SCALE)
+xxL = int(292 * SCALE)
+occl[yy0:yy1, :xxL] = 1.0
+# feather the finger band edges
+fx = np.arange(W, dtype=np.float32)
+feather_l = np.clip((xxL + 6 - fx) / (6 * SCALE), 0, 1)          # ramp 0..1 below x=292*S+6
+feather_l = np.concatenate([np.ones(max(xxL - 6 * int(SCALE), 0)), np.linspace(1, 0, int(12 * SCALE))])[:W]
+occl[yy0:yy1] = np.maximum(occl[yy0:yy1], 0)  # keep hard rect; feather via blur below
+occl[:, int(610 * SCALE):] = 1.0
+occl = cv2.GaussianBlur(occl, (0, 0), sigmaX=2.2)
+occl = np.clip(occl, 0, 1)[..., None]
+out = out * (1 - occl) + photo * occl
 
 # --- Dynamic Island: capsule rotated by the phone's in-plane tilt ---
 Sa = 3
