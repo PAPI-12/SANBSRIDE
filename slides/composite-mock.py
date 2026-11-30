@@ -35,8 +35,8 @@ screen = np.asarray(Image.open(SCREEN).convert('RGB'), dtype=np.float32) / 255.0
 sh, sw = screen.shape[:2]
 centroid = np.mean(QUAD, axis=0)
 
-def rounded_quad_points(pts, r, cen):
-    n = len(pts); poly = []
+def rounded_quad_points(pts, r, cen, return_centers=False):
+    n = len(pts); poly = []; centers = []
     for i in range(n):
         B = pts[i]; A, C = pts[i - 1], pts[(i + 1) % n]
         u = A - B; u /= np.linalg.norm(u)
@@ -52,6 +52,9 @@ def rounded_quad_points(pts, r, cen):
         for k in range(steps + 1):
             a = a1 + da * k / steps
             poly.append(ctr + r * np.array([np.cos(a), np.sin(a)]))
+        centers.append(ctr)
+    if return_centers:
+        return np.array(poly, dtype=np.int32), np.array(centers)
     return np.array(poly, dtype=np.int32)
 
 def quad_mask(pts, radius, inset_d=0.0):
@@ -78,10 +81,12 @@ def quad_mask(pts, radius, inset_d=0.0):
     return poly
 
 # --- build masks directly (avoid over-abstracting) ---
-def build_mask(pts, radius, size):
+def build_mask(pts, radius, size=True, return_centers=False):
     m = np.zeros((H * S, W * S), dtype=np.uint8)
-    cv2.fillPoly(m, [rounded_quad_points(pts * S, radius * S, centroid * S)], 255)
-    return cv2.resize(m, (W, H), interpolation=cv2.INTER_AREA).astype(np.float32) / 255.0
+    poly, centers = rounded_quad_points(pts * S, radius * S, centroid * S, return_centers=True)
+    cv2.fillPoly(m, [poly], 255)
+    m = cv2.resize(m, (W, H), interpolation=cv2.INTER_AREA).astype(np.float32) / 255.0
+    return (m, centers / S) if return_centers else m
 
 def inset_quad(pts, d):
     cen = np.mean(pts, axis=0)
@@ -101,10 +106,54 @@ def inset_quad(pts, d):
         out.append(np.linalg.solve(M.T, np.array([r1, r2])))
     return np.array(out)
 
-mask = build_mask(QUAD, 44.0 * SCALE, True)
+mask, arc_centers = build_mask(QUAD, 44.0 * SCALE, True, return_centers=True)
 mask = cv2.GaussianBlur(mask, (0, 0), sigmaX=0.8)
 inner = inset_quad(QUAD, 8.5 * SCALE)
-rim_keep = np.clip(build_mask(QUAD, 44.0 * SCALE, True) - build_mask(inner, 37.5 * SCALE, True), 0, 1)
+rim_keep = np.clip(build_mask(QUAD, 44.0 * SCALE) - build_mask(inner, 37.5 * SCALE), 0, 1)
+
+# arc centres in fullres px: [TL, TR, BR, BL]
+yyc = np.arange(H, dtype=np.float32)[:, None]
+xxc = np.arange(W, dtype=np.float32)[None, :]
+
+def sector_mask(center, r_in, r_out, a0, a1):
+    dx = xxc - center[0]; dy = yyc - center[1]
+    d = np.sqrt(dx * dx + dy * dy)
+    ang = np.arctan2(dy, dx)
+    ring = (d >= r_in) & (d <= r_out)
+    if a0 <= a1:
+        sec = (ang >= a0) & (ang <= a1)
+    else:
+        sec = (ang >= a0) | (ang <= a1)
+    return (ring & sec).astype(np.float32)
+
+TWO_PI = 2 * np.pi
+# TR corner arc: between the top edge (coming from left) and right edge (going down)
+tr_c = arc_centers[1]
+tr_sector = sector_mask(tr_c, 30 * SCALE, 70 * SCALE, np.pi, TWO_PI)   # upper-right quadrant relative to arc centre
+# BL corner arc: lower-left quadrant
+bl_c = arc_centers[3]
+bl_sector = sector_mask(bl_c, 30 * SCALE, 85 * SCALE, np.pi / 2, np.pi)  # lower-left quadrant
+tr_sector = cv2.GaussianBlur(tr_sector, (0, 0), sigmaX=1.5)
+bl_sector = cv2.GaussianBlur(bl_sector, (0, 0), sigmaX=1.5)
+pad = 10 * SCALE
+tr_sector = sector_mask(tr_c, 30 * SCALE, 70 * SCALE + pad, np.pi - 0.15, TWO_PI + 0.0)
+bl_sector = sector_mask(bl_c, 30 * SCALE, 85 * SCALE + pad, np.pi / 2 - 0.15, np.pi + 0.1)
+tr_sector = cv2.GaussianBlur(tr_sector, (0, 0), sigmaX=1.5)
+bl_sector = cv2.GaussianBlur(bl_sector, (0, 0), sigmaX=1.5)
+
+# photo restore everywhere EXCEPT the two problem corner sectors
+rim_photo = rim_keep * (1 - np.clip(tr_sector + bl_sector, 0, 1))
+# synthetic titanium lip: brightness from dot(normal, light from top-left)
+lip = np.zeros((H, W), dtype=np.float32)
+x0s, y0s = TL; x1s, y1s = BR
+nx = (xxc - centroid[0]) / W
+ny = (yyc - centroid[1]) / H
+light = np.clip(0.62 - 0.38 * ny - 0.30 * nx, 0.28, 1.0)   # top-left lit, bottom-right falling off
+lip[:] = 0.16 + 0.30 * light
+# a hairline specular line just inside the lip on the lit side
+spec_line = np.exp(-((np.sqrt((xxc - tr_c[0]) ** 2 + (yyc - tr_c[1]) ** 2) - 40.5 * SCALE) ** 2) / (2 * 1.1 ** 2)) * 0.0  # placeholder, arcs handled by rim band shape
+lip_col = np.stack([lip * 0.92, lip * 0.96, lip * 1.02], axis=-1)   # cool titanium
+lip_col = np.clip(lip_col, 0, 1)
 
 # --- homography: viewport -> outer silhouette ---
 src = np.float32([[0, 0], [sw, 0], [sw, sh], [0, sh]])
@@ -140,8 +189,17 @@ shaded = shaded * 0.96 + grayish * 0.04
 shaded = np.clip(shaded * 1.02, 0, 1)
 
 out = photo * (1 - mask[..., None]) + shaded * mask[..., None]
-# restore the phone lip/chamfer from the photo on ALL sides and corners
+# lip: photo restore everywhere (TL + BR locked); TR + BL get an additive lit chamfer over it
 out = out * (1 - rim_keep[..., None]) + photo * rim_keep[..., None]
+edge_src = np.zeros((H * S, W * S), dtype=np.uint8)
+poly_lip = rounded_quad_points(QUAD * S, 44.0 * SCALE * S, centroid * S)
+cv2.polylines(edge_src, [poly_lip], True, 255, int(2.1 * SCALE * S / S * 2), cv2.LINE_AA)
+edge = cv2.resize(edge_src, (W, H), interpolation=cv2.INTER_AREA).astype(np.float32) / 255.0
+edge = cv2.GaussianBlur(edge, (0, 0), sigmaX=0.9)
+glow = cv2.GaussianBlur(edge, (0, 0), sigmaX=3.2)
+for sec in (tr_sector, bl_sector):
+    add = sec * edge * 0.52 + sec * glow * 0.16
+    out = 1.0 - (1.0 - out) * (1.0 - add[..., None] * np.array([0.82, 0.86, 0.88], dtype=np.float32))
 # occluders: fingers curling onto the left rim, thumb on the right — in front of artwork
 yyf = np.arange(H, dtype=np.float32)[:, None]
 xxf = np.arange(W, dtype=np.float32)[None, :]
