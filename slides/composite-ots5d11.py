@@ -35,15 +35,6 @@ _ = np.clip(_.astype(np.float32) * 1.14 - pblur * 0.14, 0, 255)               # 
 img = _ / 255.0
 H, W = img.shape[:2]
 scr = np.asarray(Image.open(SCREEN).convert('RGB'), dtype=np.float32) / 255.0
-# CROP-ZOOM (user directive 2026-11-30: the My Journey map must be READABLE at
-# deck distance — the top chrome/compass are expendable; the car puck, route,
-# origin dot, Live pill and Trip details sheet are kept and shown bigger).
-# Source SVG coords: car puck y~421, Live pill y~712-776, Trip details y~775-844.
-CROP_Y0_CSS = 330                       # of the 390x844 viewBox (puck must clear the island slot)
-crop_px = int(round(CROP_Y0_CSS / 844 * scr.shape[0]))
-scr = scr[crop_px:, :, :]
-sh, sw = scr.shape[:2]
-
 QUAD = np.float32([[929.2, 253.6], [1012.7, 261.5], [980.2, 445.0], [891.1, 436.2]]) * UP
 
 # rounded-quad mask in file space (supersampled); corner radius ~12.5 px
@@ -76,13 +67,28 @@ mask = cv2.resize(m, (W, H), interpolation=cv2.INTER_AREA).astype(np.float32) / 
 mask = cv2.GaussianBlur(mask, (0, 0), 1.4)
 alpha = mask[..., None]
 
-# Minification fix (researched): area-average the art down to ~3x the destination
-# footprint BEFORE the warp — OpenCV's warp does not area-average, so warping a
-# 1560x3376 screenshot straight into a ~168x373 quad turns fine type to mush.
-# Average in LINEAR light (sRGB^2.2) so thin bright strokes survive; back to sRGB after.
+# Aspect-locked pinch-zoom (user directive 2026-11-30): a 2D zoom of the CAMERA
+# onto the canvas — crop aspect ALWAYS equals the full canvas aspect (390:844),
+# so scale is IDENTICAL in x and y (<=0.6% residual from the measured quad).
+# Z = zoom factor (1 = full canvas). The window is bottom-anchored (Live pill +
+# Trip details tab always fully kept) and horizontally centred on CX CSS px.
+import os
+Z = float(os.environ.get('ZOOM', '1.0'))
+CX = float(os.environ.get('ZOOM_CX', '195'))
+CW, CH = 390.0 / Z, 844.0 / Z
+X0 = min(max(CX - CW / 2.0, 0.0), 390.0 - CW)
+Y0 = 844.0 - CH
+cx0, cy0 = int(round(X0 / 390 * scr.shape[1])), int(round(Y0 / 844 * scr.shape[0]))
+cx1, cy1 = int(round((X0 + CW) / 390 * scr.shape[1])), int(round((Y0 + CH) / 844 * scr.shape[0]))
+scr = scr[cy0:cy1, cx0:cx1, :]
+print(f'pinch zoom Z={Z} CX={CX}: crop CSS ({X0:.0f},{Y0:.0f},{CW:.0f},{CH:.0f}) -> {scr.shape[1]}x{scr.shape[0]}px')
+
+# Minification fix (researched): area-average the art down to ~2x the destination
+# footprint BEFORE the warp, in LINEAR light (sRGB^2.2) so thin bright strokes survive.
+# With an aspect-locked crop this shrink is (near-)UNIFORM — no anamorphic resampling.
 qw = max(np.linalg.norm(QUAD[1] - QUAD[0]), np.linalg.norm(QUAD[2] - QUAD[3]))
 qh = max(np.linalg.norm(QUAD[3] - QUAD[0]), np.linalg.norm(QUAD[2] - QUAD[1]))
-SS = 3
+SS = 2
 fw, fh = max(2, int(round(qw * SS))), max(2, int(round(qh * SS)))
 art_lin = np.power(scr, 2.2)
 art_small = cv2.resize(art_lin, (fw, fh), interpolation=cv2.INTER_AREA)

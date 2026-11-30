@@ -123,3 +123,47 @@ see tool audit above).
 - [ ] 100% crop check of the screen region: strokes smooth, no shimmer
 - [ ] Art file byte-identical to source; placement locked unless asked to move
 - [ ] Locked-width PNG; Drive upload → old version trashed; S0x "awaiting verdict"
+
+## Addendum 2026-11-30 (S02 v15) — hard limits, the resvg trap & the winning move
+
+### 1. The geometry ceiling (physics, not quality)
+1 CSS px of the art maps to `glass_slide_px / 390` final pixels. In a 1600px export:
+- ots-5 glass ≈ **98 px** → 0.25 px/CSS px → `Live` (13.5px) = **3.4 px** — unreadable at any quality.
+- ots-11 glass ≈ **224 px** → 0.575 px/CSS px → `Live` = **7.8 px** — readable at 100% check.
+Rule of thumb: for 13–14px app type to read in a 1600px export the glass must span
+**≥ ~215–230 px (canvas × 0.55+)**. If the photo is locked and the glass is smaller,
+no prefilter, warp, gamma or unsharp will save the type — the crop then becomes a
+pinch-zoom (see §3) and the map story degrades instead.
+
+### 2. The resvg (dedicated SVG engine) trap
+`@resvg/resvg-js` rasterizes D11 cleanly … but **draws ZERO text** when the required
+weight is missing: the art uses Inter ExtraBold (800), the project only self-hosts
+400–700. Chrome silently synthesizes faux-bold (correct pixels); resvg has no
+faux-bold and no matching face → empty glyph runs, icons/sheets only. Never swap the
+SVG rasterizer without diffing a text crop against the Chrome render. Chrome's 4×
+`el.screenshot` of the unaltered SVG is the CORRECT source for this artwork.
+
+### 3. Pinch-zoom MUST be aspect-locked
+Crop-zoom "the bottom of the map" = a camera zoom: the crop rectangle's aspect must
+keep the full canvas ratio (390:844), centred on the anchor point, bottom-anchored.
+A y-only crop is an ANAMORPHIC resample — the art looks stretched (user-flagged as
+"you have now stretched the art work which is wrong", S02 v14, 2026-11-30).
+Aspect-locked residual (canvas 0.462 vs measured quad 0.47) < 2% — invisible.
+Zoom ceiling measured by ladder (Z = full 390:844 window, CX = pill centre):
+- Z=1.0 full story (puck, route, origin, Live, Trip details) — needs big glass.
+- Z≤1.3 keeps the destination pin; Z≤2.0 keeps the car puck — that is the max.
+- Words readable only from Z≈2.3+ → the map story DIES. Not a filter problem.
+
+### 4. The winning move (locked 1600px, locked art, locked slide geometry)
+**Regenerate the photo** so the glass is big: blank matte screen (no fake UI),
+near-frontal portrait phone filling ≥ ~45% of frame height, hand cups the edges
+(d fingers/palm must NOT cross the glass), recognisable local context behind
+(S02: M1 gantry "M1 North · Sandton · Pretoria", Sandton skyline, Hillbrow Tower).
+Then composite the full canvas at Z=1 — every glyph at native scale:
+Live 7.8px, Trip details 7.8px, route chip "22 West Street → Sandton" all legible
+at 100% of the locked-width PNG. S02 v15 `s02-ots11-d11.png` is the reference.
+Checklist additions:
+- [ ] Glass width ≥ ~0.55 × canvas-width in the locked export (measure BEFORE committing)
+- [ ] Blank screen in the generated shot; zero text anywhere generated
+- [ ] Re-measure quad/corners/radius on the new photo; zero-occlusion audit of glass
+- [ ] Island invisible? → do NOT redraw it (drawn pills on clean glass read as defects)
