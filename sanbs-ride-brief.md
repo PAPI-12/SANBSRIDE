@@ -494,37 +494,65 @@ Every slide keeps Pilo's exact element inventory, order and count (see per-slide
 
 `sanbs-ride-icon.svg`, `sanbs-ride-icon-drop.svg`, `sanbs-ride-icon-maskable.svg`, `sanbs-ride-mark.svg`, `sanbs-ride-mark-ink.svg`, `sanbs-ride-mark-red.svg`, `sanbs-ride-mark-white.svg` (all-white mark — invisible on light backgrounds), plus `SANBS•RIDES/index.html` favicon references. Use only if the figma kit cannot express a slot.
 
-### E2. Missing assets (BLOCKER)
+### E2. App-screen SVGs — LOCATED on Google Drive (2026-11-30)
 
-The app-screen SVGs the user referenced — e.g. `D04-home-welcome.svg` and the rest of the `D…-….svg` series — are **not on disk anywhere** (full-filesystem search 2026-11-30). No app-screen SVG, screenshot export or mockup file exists outside:
-- `/tmp/arena-coding-uploads/` — 20 Pilo reference PNGs (Pilo's app, layout reference only — not SANBS assets), and
-- the 3 AI-generated JPGs still wired into Slides 01–03 (`slides/assets/a01-lifestyle-hero.jpg`, `a02-hand-phone-v2.jpg`, `a03-gogo-ride.jpg`).
+Folder `SANBS•RIDES/figma/donor-svg` export, Drive folder id `1QqvWq_smjj8BaIIpqHe0EL1EZICDAe0E`. These are the user's real app screens — generated 1:1 from the shipped Donor app source (`npm run build:figma:donor` from `SANBS•RIDES/`, layers match `AuthFlow.jsx` / `DonorApp.jsx` verbatim), **not** invented/AI renders. Canonical set = files dated 2026-11-29 07:47 / 08:42 (older 06:08 exports are superseded). Full index: `DONOR-SCREENS.md` (same folder; mirrored at `figma/DONOR-SCREENS.md`). Screen canvas is 390px wide (tall screens up to 390×1516).
 
-Until the D-series files are located (or the user supplies them / authorizes interim handling), every phone-mockup screen slot below is **UNASSETTED** and must not be faked.
-
-### E3. Mapping — real SVGs into Slides 05–20 (04A/04B split kept; numbering unchanged)
-
-Legend: ✅ mappable with real assets on disk · ⛔ blocked — needs D-series app-screen SVGs (or user decision) · 🅱️ brand slot (06-icon-tile / variants / palette)
-
-| Slide | Title (brief §B) | Asset slot(s) | Mapping |
+| ID | Screen (flow section) | SVG file | Dimensions |
 |---|---|---|---|
-| 05 (04B) | USER RESEARCH & KEY INSIGHTS | — (kept from pre-rollback build; verify crimson ≤15%, no new assets) | ✅ no brand slots; code-built stats/cards stay |
-| 06 | PROBLEM DEFINITION | crimson 2-cell panel; HOW MIGHT WE button | ✅ code-built (type + slabs only); no image assets |
-| 07 | COMPETITIVE ANALYSIS | comparison table; 3 dark cards | ✅ code-built table; optional `03-blood-drop.svg` as "sanbs ride" row glyph (do not alter) |
-| 08 | DESIGN PROCESS (wordmark blowout) | full-bleed crimson; giant hollow `sanbs ride`; pill | 🅱️ option: `09-variants.svg` white-on-crimson panel is the closest real artwork; giant hollow wordmark stays code-built type. Full-bleed crimson exception stands |
-| 09 | BRAND SYSTEM / APP ICON / COLOR | APP ICON panel · APP STORE CARD panel · DYNAMIC ISLAND phone render · 5 swatches | 🅱️ `06-icon-tile.svg` in APP ICON panel (contain, unaltered) and APP STORE CARD; `09-variants.svg` whole sheet allowed in a "on black / on crimson" strip; `11-palette.svg` replaces/augments code-built swatches; DYNAMIC ISLAND phone render — ⛔ needs user's device render or stays code-built frame with `06-icon-tile.svg` on screen; **the black "1" badge from §B S09 is dropped under the 2026-11-30 no-overlays rule — user to confirm** |
-| 10 | FONTS & COLORS | type specimens; color swatches | 🅱️ `11-palette.svg` strip + Manjari/Inter specimens (code-built type) |
-| 11 | APP PRESENTATION | iPhone frame + home/welcome screen | ⛔ D-series screen SVG (e.g. `D04-home-welcome.svg` if it matches) inside code-built iPhone frame, contain — never regenerated |
-| 12 | VEHICLE SELECTION SCREEN | iPhone frame + vehicle selection UI | ⛔ D-series screen SVG |
-| 13 | ROUTE SELECTION / CAR ARRIVING collage | 2 iPhone frames + map | ⛔ D-series screen SVGs; map stays code-built (crimson polyline) |
-| 14 | DONORPASS / ACTIVE RIDE split | 2 panels; DONORPASS screens | ⛔ D-series screen SVGs (e.g. donorpass screen if supplied) |
-| 15 | VEHICLE SELECTION (white) | iPhone frame + screen | ⛔ D-series screen SVG |
-| 16 | Watch hero (photo-led) | full-bleed photo + watch | ⛔ photo asset still missing (was A19-class generation, now forbidden) — needs user's photo or an existing approved photo; watch frame + `06-icon-tile.svg`/`07-icon-micro.svg` code-built |
-| 17 | APPLE WATCH APP | watch frame + watch screens | ⛔ D-series watch-screen SVGs if supplied; frame code-built |
-| 18 | WEBSITE | browser frame + site screenshot | ⛔ site screenshot / D-series web SVGs; browser frame code-built; logo slot = `09-variants.svg` (ink panel) on light site sections |
-| 19 | WEBSITE SECTIONS | section panels | ⛔ D-series web SVGs; wordmark slot = `01-logo-lockup.svg` (light) / white-on-crimson panel from `09-variants.svg` |
-| 20 | STORIES EXAMPLE | story screenshot + avatar chips | ⛔ D-series story SVGs; `sanbsride ✓` handle copy stays; merch/print slot may embed `12-sea-waves.svg` divider and `03-blood-drop.svg` |
-| 21→(deleted) | Widget collage / Merch | — | removed in rollback; reintroduce only if user re-asks |
+| D00 | All-screens overview sheet | `00-all-donor-screens.svg` | overview sheet |
+| D01 | Splash (Auth) | `D01-splash.svg` | 390×844 |
+| D02 | Sign In (Auth) | `D02-sign-in.svg` | 390×844 |
+| D03 | Sign Up (Auth) | `D03-sign-up.svg` | 390×844 |
+| D04 | Home · Ready to Book (cool facts & checklist) | `D04-home-welcome.svg` | 390×1516 |
+| D05 | Home · Live Ride Telemetry | `D05-home-live-ride.svg` | 390×1114 |
+| D06 | Book · Step 1 Where to? | `D06-book-where-to.svg` | 390×896 |
+| D07 | Book · Step 1 Centre Picker open | `D07-book-centre-picker.svg` | 390×844 |
+| D08 | Book · Step 2 Confirm Ride | `D08-book-confirm.svg` | 390×844 |
+| D09 | Confirmation · Request Sent | `D09-confirmation.svg` | 390×844 |
+| D10 | My Journey · Empty State | `D10-journey-empty.svg` | 390×844 |
+| D11 | My Journey · Live Map | `D11-journey-live-map.svg` | 390×844 |
+| D12 | My Journey · Expanded Trip Sheet | `D12-journey-expanded.svg` | 390×1210 |
+| D13 | My Journey · Trip Complete | `D13-journey-completed.svg` | 390×844 |
+| D14 | My Trips (receipts & filters) | `D14-trips.svg` | 390×844 |
+| D15 | Profile & Settings | `D15-profile.svg` | 390×920 |
+| D16 | Help & Transport Support | `D16-help-support.svg` | 390×844 |
+| D17 | Modal · Edit Contact Details | `D17-modal-edit-profile.svg` | 390×844 |
+| D18 | Modal · Change Pickup Location | `D18-modal-change-pickup.svg` | 390×844 |
+| D19 | Modal · Report a Journey Issue | `D19-modal-report-issue.svg` | 390×844 |
+
+Download per slide as its turn comes (they are ~3–21 KB each); embed **unaltered** (no overlays, badges, crops) via `<img>` with `object-fit: contain` inside code-built iPhone/watch frames. Note: donor app has **no vehicle-selection screen** — §B Slide 12's "VEHICLE SELECTION SCREEN" must be re-scoped to a real D-series screen (D06/D07 booking flow) or the brief copy re-pointed; confirm at that slide's turn.
+
+### E3. Mapping — real SVGs into Slides 05–20 (04A/04B split kept; brief numbering unchanged; user directive 2026-11-30: rebuild S05–S08 first, then stop for mapping re-approval before S09)
+
+Legend: ✅ mappable now · 🅱️ brand slot (06-icon-tile / variants / palette) · 📱 phone slot (D-series, pull on demand)
+
+| Slide | Title (brief §B) | Mapping |
+|---|---|---|
+| 05 (04B) | USER RESEARCH & KEY INSIGHTS | ✅ rebuilt from scratch per §B (code-built; 68/54/3-of-5 stats, 3 quote cards, crimson bar) — no asset slots |
+| 06 | PROBLEM DEFINITION | ✅ code-built only: pill, headline, 2.3x / 41% stats, crimson 2-cell panel, HOW MIGHT WE pill, crimson button. No image assets (exact element parity with Pilo 05) |
+| 07 | COMPETITIVE ANALYSIS | ✅ code-built: pills, Uber/Bolt/Waymo/sanbs ride table, 3 dark cards. `03-blood-drop.svg` as the sanbs ride row glyph allowed (unaltered) |
+| 08 | DESIGN PROCESS (wordmark blowout) | 🅱️ full-bleed crimson #D91E36 exception; pill + giant hollow `sanbs ride` (code-built type). `06-icon-tile.svg` NOT used (would break element parity) unless user explicitly wants it on this slide — user labelled the crimson blowout "Slide 07"; flagged for user confirmation at its turn |
+| 09 | BRAND SYSTEM / APP ICON / COLOR | 🅱️ `06-icon-tile.svg` in APP ICON panel (unaltered) · APP STORE CARD panel · 🅱️ `09-variants.svg` whole sheet as "on black / on crimson" strip · 🅱️ `11-palette.svg` strip · DYNAMIC ISLAND phone — user's device render, else code-built bezel with `06-icon-tile.svg` on screen · **the black "1" badge is NOT placed on the tile** (2026-11-30 directive): badge = separate code-built panel element next to the icon |
+| 10 | FONTS & COLORS | 🅱️ `11-palette.svg` strip + Manjari/Inter specimens (code-built type) |
+| 11 | APP PRESENTATION | 📱 `D04-home-welcome.svg` (390×1516, tall) in code-built iPhone frame; ⛔ confirm vs `D05-home-live-ride.svg` at build turn — §B copy implies the booking "welcome/home" screen |
+| 12 | VEHICLE SELECTION SCREEN | 📱 re-scope: no vehicle-selection screen exists in D-series — use `D06-book-where-to.svg` or `D07-book-centre-picker.svg` (booking funnel) and re-point §B S12 copy to the booking step; user to confirm at its turn |
+| 13 | ROUTE SELECTION / CAR ARRIVING collage | 📱 `D06-book-where-to.svg` + `D11-journey-live-map.svg` (or `D12-journey-expanded.svg`) in two frames; map panel code-built (crimson polyline) |
+| 14 | DONORPASS / ACTIVE RIDE split | 📱 `D05-home-live-ride.svg` (live telemetry) + `D13-journey-completed.svg`; DONORPASS pill is UI chrome (code-built) |
+| 15 | VEHICLE SELECTION (white) | 📱 re-scope with S12 → `D08-book-confirm.svg` (confirm ride, R0.00) white-page variant |
+| 16 | Watch hero (photo-led) | ⛔ no photo asset anymore (AI generation banned) — user to supply a photo or approve a type/icon-led layout; watch frame code-built with `07-icon-micro.svg` |
+| 17 | APPLE WATCH APP | 📱 D-series has no watch screens — watch UI stays code-built (banned to fake-generate); `07-icon-micro.svg` on watch face |
+| 18 | WEBSITE | 📱 no web screenshots in D-series — `01-logo-lockup.svg` (ink) / white-on-crimson panel from `09-variants.svg` inside code-built browser frame; site UI copy code-built per §B |
+| 19 | WEBSITE SECTIONS | 🟰 same approach as S18; `12-sea-waves.svg` as section divider allowed (unaltered) |
+| 20 | STORIES EXAMPLE | 📱 no story screenshots — story frame code-built; `sanbsride ✓` handle; merch/print slot may embed `12-sea-waves.svg` + `03-blood-drop.svg` |
+
+### E4. Locked export spec (user, 2026-11-30) — supersedes the old fixed-938 stages
+
+- **All slides fill the horizontal frame edge to edge** (no black side gutters, no letterboxing); viewer scales `.stage` to `100vw` with variable height.
+- **PNG exports: one locked width — `1600 px`** (`slides/render-slides.cjs`, `LOCKED_WIDTH = 1600`); **height varies per reference ratio** (S01 1600×1185 ← 932×690 ref, etc.). PNGs land in Drive `CASE STUDY WIP 2/SLIDES/` as `slide-NN.png` (approved only).
+- Previews for approval are JPGs shared in chat (`--jpg`), never uploaded pre-approval.
+- Workflow (user, verbatim intent): start again from Slide 01; one slide at a time; show the preview; user approves ("AWE"); on approval, upload that slide's PNG to `CASE STUDY WIP 2/SLIDES/` **while starting the next slide**; only after **all** slides approved create the editable Keynote and PDF (Keynote = editable file in `CASE STUDY WIP 2/Keynote/`; PDF = vector export in `CASE STUDY WIP 2/PDF/`) — never editable-by-raster.
+- Drive: `CASE STUDY WIP 2` (folder id `1NGDnkv-X35AZOkCWbx8rGS5sVxSo078E`) with `Keynote` (`1iJK57UTm7O-XJEIFfXaQp4fisDvAgfM3`), `PDF` (`1h98ejhzhXRLToHKVUX3OSSdbRCZsIywg`), `SLIDES` (`1DtLu4mn6Jiy0J2l2ORyUgojfHJF5lGzP`). 2026-11-30 sync: old `SANBS Ride — Case Study (Slides 01–21)` folder — `index.html (live deck)` + `keynote-06…21.png` trashed (recoverable); `keynote-01…05.png`, all five `.pptx` keys, Acceptance Reviews, Creative Brief (locked), Pilo Reference Audit kept as history.
 
 **Kept slides' logo updates (Step 1, done 2026-11-30):** 01 (notification app icon → `06-icon-tile.svg`), 03 (voice panel mark → `06-icon-tile.svg`), 04/04A (brand moment → `06-icon-tile.svg`, was drawn drop+wordmark), 02 unchanged besides rollback (code-built home screen locked; its `sanbs ride` text wordmarks are Manjari type, not placeholder art), 05/04B has no logo slot.
 

@@ -34,10 +34,14 @@ html, body { height: 100%; background: #050505; }
 body { font-family: 'Inter', sans-serif; overflow: hidden; }
 
 /* ============ VIEWER CHROME ============ */
-.deck { position: fixed; inset: 0; }
-.slide { position: fixed; inset: 0; display: none; align-items: center; justify-content: center; }
-.slide.active { display: flex; }
-.stage { position: relative; overflow: hidden; border-radius: 18px; flex: none; }
+/* Full horizontal fill: every stage scales to 100vw; export PNGs are one locked
+   width with per-reference heights. See slides/render-slides.cjs (LOCKED_WIDTH). */
+.deck { position: static; }
+.frame { width: 100%; overflow: hidden; position: relative; flex: none; }
+.slide { position: fixed; inset: 0; display: none; overflow-y: auto; overflow-x: hidden;
+  flex-direction: column; }
+.slide.active { display: flex; justify-content: safe center; }
+.stage { position: relative; overflow: hidden; flex: none; transform-origin: top left; }
 
 .chrome { position: fixed; z-index: 40; color: #6b6b6b; font-size: 11px; letter-spacing: .14em;
   text-transform: uppercase; user-select: none; }
@@ -333,7 +337,6 @@ body.keynote { background: #000000; cursor: default; }
 body.keynote.cursor-idle { cursor: none; }
 body.keynote .chrome, body.keynote .navzone { display: none; }
 body.keynote .slide { background: #000000; }
-body.keynote .stage { border-radius: 0; }
 .keynote .slide.active .stage { animation: keynoteIn .48s cubic-bezier(.22,.61,.21,1) both; }
 @keyframes keynoteIn { from { opacity: 0; scale: .94; } to { opacity: 1; scale: 1; } }
 

@@ -300,12 +300,19 @@
 
   function isKeynote() { return document.body.classList.contains('keynote'); }
 
+  slides.forEach(function (s) {
+    var stage = s.querySelector('.stage');
+    var frame = document.createElement('div');
+    frame.className = 'frame';
+    stage.parentNode.insertBefore(frame, stage);
+    frame.appendChild(stage);
+  });
   function fit() {
     var stage = slides[i].querySelector('.stage');
     var sw = stage.offsetWidth, sh = stage.offsetHeight;
-    var pad = isKeynote() ? 1.0 : 0.93;
-    var scale = Math.min(window.innerWidth / sw, window.innerHeight / sh) * pad;
+    var scale = window.innerWidth / sw;             /* full horizontal fill, any height */
     stage.style.transform = 'scale(' + scale + ')';
+    stage.parentNode.style.height = (sh * scale) + 'px';
   }
   function show(n) {
     i = ((n % slides.length) + slides.length) % slides.length;
