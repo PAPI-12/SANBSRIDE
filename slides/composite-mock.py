@@ -11,17 +11,20 @@ import cv2
 import numpy as np
 from PIL import Image
 
-PHOTO = 'slides/assets/a02-hand-phone-v2.jpg'
+import sys
+PHOTO = sys.argv[1] if len(sys.argv) > 1 else 'slides/assets/a02-hand-phone-v2.jpg'
+OUT = sys.argv[2] if len(sys.argv) > 2 else 'slides/assets/s02-a02-d04.png'
+SCALE = float(sys.argv[3]) if len(sys.argv) > 3 else 2.0
 SCREEN = '/tmp/d04-viewport@4x.png'
-OUT = 'slides/assets/s02-a02-d04.png'
-W, H = 896, 1200
+_pw, _ph = Image.open(PHOTO).size
+W, H = int(_pw * SCALE), int(_ph * SCALE)
 
-TL = np.array([291.5, 211.9]); TR = np.array([601.0, 226.2])
-BR = np.array([601.0, 914.2]); BL = np.array([291.5, 921.5])
-RADIUS = 40.0
+TL = np.array([291.5, 211.9]) * SCALE; TR = np.array([601.0, 226.2]) * SCALE
+BR = np.array([601.0, 914.2]) * SCALE; BL = np.array([291.5, 921.5]) * SCALE
+RADIUS = 40.0 * SCALE
 EDGE_ANGLE = 0.0465  # rad, in-plane tilt of the phone (top edge slope)
 
-photo = np.asarray(Image.open(PHOTO).convert('RGB'), dtype=np.float32) / 255.0
+photo = np.asarray(Image.open(PHOTO).convert('RGB').resize((W, H), Image.LANCZOS), dtype=np.float32) / 255.0
 screen = np.asarray(Image.open(SCREEN).convert('RGB'), dtype=np.float32) / 255.0
 sh, sw = screen.shape[:2]
 
@@ -89,9 +92,11 @@ mask = cv2.GaussianBlur(mask, (0, 0), sigmaX=0.8)
 
 # --- homography: full viewport -> dilated quad ---
 src = np.float32([[0, 0], [sw, 0], [sw, sh], [0, sh]])
-dst = np.float32(quad_outer) * 1.0
+dst = np.float32(quad_outer)
 M = cv2.getPerspectiveTransform(src, dst)
 warped = cv2.warpPerspective(screen, M, (W, H), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REFLECT101)
+blur = cv2.GaussianBlur(warped, (0, 0), 1.1)
+warped = np.clip(warped * 1.35 - blur * 0.35, 0, 1)
 
 # --- lighting field from the photo's own glass luminance ---
 gray = cv2.cvtColor((photo * 255).astype(np.uint8), cv2.COLOR_RGB2GRAY).astype(np.float32) / 255.0
@@ -101,7 +106,7 @@ vals = light[mask > 0.5]
 lo, hi = np.percentile(vals, [10, 90])
 L = np.clip((light - lo) / max(hi - lo, 1e-6), 0, 1)
 
-mult = np.clip(0.78 + 0.38 * L, 0.62, 1.06)
+mult = np.clip(0.96 + 0.10 * L, 0.90, 1.06)
 yy = np.arange(H, dtype=np.float32)[:, None]
 xx = np.arange(W, dtype=np.float32)[None, :]
 # diagonal band axis perpendicular to slope (screen rotated by EDGE_ANGLE)
@@ -116,25 +121,19 @@ shaded = warped * mult[..., None]
 shaded = 1.0 - (1.0 - shaded) * (1.0 - spec[..., None])
 shaded = np.clip(shaded, 0, 1)
 smooth = shaded * shaded * (3 - 2 * shaded)
-shaded = shaded * 0.72 + smooth * 0.28
+shaded = shaded * 0.85 + smooth * 0.15
 grayish = shaded.mean(axis=2, keepdims=True)
-shaded = shaded * np.array([0.94, 1.00, 1.10], dtype=np.float32)
-shaded = shaded * 0.90 + grayish * 0.10
-shaded = np.clip(np.power(shaded, 1.14) * 0.97, 0, 1)
-
-# inner edge occlusion (eroded mask difference)
-eroded = cv2.erode(mask, np.ones((13, 13), np.uint8))
-ring = np.clip(mask - eroded, 0, 1)
-ring = cv2.GaussianBlur(ring, (0, 0), sigmaX=4.0) * 0.62
-shaded = shaded * (1.0 - ring[..., None])
+shaded = shaded * np.array([0.97, 1.00, 1.06], dtype=np.float32)
+shaded = shaded * 0.96 + grayish * 0.04
+shaded = np.clip(shaded * 1.02, 0, 1)
 
 out = photo * (1 - mask[..., None]) + shaded * mask[..., None]
 
 # --- Dynamic Island: capsule rotated by the phone's in-plane tilt ---
 Sa = 3
 cap = np.zeros((H * Sa, W * Sa), dtype=np.float32)
-cx0, cy0, cx1, cy1 = 405 * Sa, 239 * Sa, 494 * Sa, 261 * Sa
-ri = 11 * Sa
+cx0, cy0, cx1, cy1 = (int(v) for v in (405 * Sa * SCALE, 239 * Sa * SCALE, 494 * Sa * SCALE, 261 * Sa * SCALE))
+ri = int(11 * Sa * SCALE)
 atap = np.zeros((H * Sa, W * Sa), dtype=np.uint8)
 cv2.rectangle(atap, (cx0 + ri, cy0), (cx1 - ri, cy1), 255, -1)
 cv2.rectangle(atap, (cx0, cy0 + ri), (cx1, cy1 - ri), 255, -1)
@@ -153,13 +152,13 @@ body[..., 2] = 0.012 + 0.026 * grad
 out = out * (1 - capsule[..., None]) + body * capsule[..., None]
 # lens glint, rotated with the phone
 lens = np.zeros((H, W), dtype=np.float32)
-lens_c = np.array([469.0, 249.0])
+lens_c = np.array([469.0, 249.0]) * SCALE
 # rotate the glint anchor with the same tilt about island centre
-ic = np.array([449.0, 249.0])
+ic = np.array([449.0, 249.0]) * SCALE
 t = lens_c - ic
 Ra = np.array([[np.cos(EDGE_ANGLE), -np.sin(EDGE_ANGLE)], [np.sin(EDGE_ANGLE), np.cos(EDGE_ANGLE)]])
 lens_c = ic + Ra @ t
-cv2.circle(lens, (int(round(lens_c[0])), int(round(lens_c[1]))), 4, 0.55, -1)
+cv2.circle(lens, (int(round(lens_c[0])), int(round(lens_c[1]))), max(2, int(round(4 * SCALE))), 0.55, -1)
 lens = cv2.GaussianBlur(lens, (0, 0), 1.1)
 out[..., 0] += lens * 0.05; out[..., 1] += lens * 0.08; out[..., 2] += lens * 0.09
 gl = np.zeros((H, W), dtype=np.float32)
