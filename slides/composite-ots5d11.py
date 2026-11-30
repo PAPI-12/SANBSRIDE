@@ -13,6 +13,8 @@ Thumb (in front of the glass): occludes via photo-derived warm-dominance mask
 (blurred, i.e. soft thumb edge) UNION nothing else — the mask re-stamps the
 photo's thumb pixels over the art. The black camera slot is re-drawn over the
 art so it occludes it like the real hardware.
+Art minification: INTER_AREA pre-shrink in linear light to ~3x footprint, then
+one LANCZOS4 warp (see slides/SKILL-crisp-screen-artwork.md — mipmap theory).
 """
 import sys
 import cv2
@@ -67,8 +69,20 @@ mask = cv2.resize(m, (W, H), interpolation=cv2.INTER_AREA).astype(np.float32) / 
 mask = cv2.GaussianBlur(mask, (0, 0), 1.4)
 alpha = mask[..., None]
 
+# Minification fix (researched): area-average the art down to ~3x the destination
+# footprint BEFORE the warp — OpenCV's warp does not area-average, so warping a
+# 1560x3376 screenshot straight into a ~168x373 quad turns fine type to mush.
+# Average in LINEAR light (sRGB^2.2) so thin bright strokes survive; back to sRGB after.
+qw = max(np.linalg.norm(QUAD[1] - QUAD[0]), np.linalg.norm(QUAD[2] - QUAD[3]))
+qh = max(np.linalg.norm(QUAD[3] - QUAD[0]), np.linalg.norm(QUAD[2] - QUAD[1]))
+SS = 3
+fw, fh = max(2, int(round(qw * SS))), max(2, int(round(qh * SS)))
+art_lin = np.power(scr, 2.2)
+art_small = cv2.resize(art_lin, (fw, fh), interpolation=cv2.INTER_AREA)
+scr_p = np.power(art_small, 1 / 2.2).astype(np.float32)
+sw, sh = fw, fh
 M = cv2.getPerspectiveTransform(np.float32([[0, 0], [sw, 0], [sw, sh], [0, sh]]), QUAD)
-warped = cv2.warpPerspective(scr, M, (W, H), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_CONSTANT)
+warped = cv2.warpPerspective(scr_p, M, (W, H), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_CONSTANT)
 
 # lighting: modulate art by the photo's glass luminance so it sits in the scene,
 # then a touch of unsharp to keep small type legible at this size.
