@@ -113,20 +113,20 @@ body { font-family: 'Inter', sans-serif; overflow: hidden; }
    SLIDE 02 — SANBS RIDE APP IN REAL LIFE  (stage 934 × 1192)
    ================================================================ */
 .stage-02 { width: 934px; height: 1192px; background: #0a0a0a; }
-.s02-photo { position: absolute; inset: 0; }
+.s02-photo { position: absolute; top: 0; left: 0; right: 0; height: 760px; overflow: hidden; }
 .s02-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-  object-position: 50% 50%; }
-.s02-scrim { position: absolute; inset: 0;
-  background: linear-gradient(180deg, rgba(5,5,6,.32) 0%, rgba(5,5,6,0) 18%,
-    rgba(5,5,6,0) 50%, rgba(4,4,5,.60) 74%, rgba(2,2,3,.93) 100%); }
-.s02-glow { position: absolute; left: 50%; top: 37%; width: 880px; height: 880px; z-index: 1;
+  object-position: 28% 46%; }
+.s02-scrim { position: absolute; top: 0; left: 0; right: 0; height: 760px; z-index: 1;
+  background: linear-gradient(180deg, rgba(5,5,6,.52) 0%, rgba(5,5,6,.06) 20%,
+    rgba(5,5,6,0) 52%, rgba(4,4,5,.55) 78%, #0a0a0a 100%); }
+.s02-glow { position: absolute; left: 50%; top: 79%; width: 900px; height: 900px; z-index: 1;
   transform: translate(-50%, -50%); pointer-events: none;
-  background: radial-gradient(circle, rgba(228,236,248,.17) 0%, rgba(228,236,248,.06) 42%, rgba(228,236,248,0) 68%); }
+  background: radial-gradient(circle, rgba(217,33,39,.13) 0%, rgba(217,33,39,.04) 46%, rgba(217,33,39,0) 72%); }
 .s02-pill-l { position: absolute; top: 27px; left: 26px; z-index: 5; }
 .s02-pill-r { position: absolute; top: 27px; right: 26px; z-index: 5; }
-.s02-wordmark { position: absolute; top: 978px; left: 0; width: 100%; text-align: center;
+.s02-wordmark { position: absolute; top: 845px; z-index: 5; left: 0; width: 100%; text-align: center;
   font-family: 'Manjari'; font-weight: 700; font-size: 28px; color: #FFFFFF; letter-spacing: -0.4px; }
-.s02-head { position: absolute; top: 1018px; left: 47px; width: 840px; text-align: center; }
+.s02-head { position: absolute; top: 885px; z-index: 5; left: 47px; width: 840px; text-align: center; }
 .s02-head .line { font-family: 'Manjari'; font-weight: 700; font-size: 38px; line-height: 1.16;
   letter-spacing: -0.5px; }
 
@@ -135,7 +135,7 @@ body { font-family: 'Inter', sans-serif; overflow: hidden; }
 .float-card { position: absolute; border-radius: 15px; background: rgba(13,13,14,.84);
   border: 1px solid rgba(255,255,255,.07); backdrop-filter: blur(12px); z-index: 5; }
 
-.s02-rewards { right: 56px; top: 274px; width: 246px; padding: 15px 18px 14px; }
+.s02-rewards { right: 40px; top: 612px; width: 246px; padding: 15px 18px 14px; }
 .s02-rewards .r1 { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .s02-rewards .r1 .t { font-size: 7.2px; letter-spacing: .10em; color: #8F8F8F; text-transform: uppercase;
   font-weight: 600; white-space: nowrap; }
@@ -149,14 +149,14 @@ body { font-family: 'Inter', sans-serif; overflow: hidden; }
 .s02-rewards .bar i { display: block; height: 100%; width: 64%; background: var(--crimson); }
 .s02-rewards .r3 { margin-top: 7px; font-size: 7.2px; color: #8F8F8F; letter-spacing: .02em; }
 
-.s02-safety { left: 56px; top: 694px; width: 210px; padding: 13px 17px 14px; }
+.s02-safety { left: 40px; top: 612px; width: 210px; padding: 13px 17px 14px; }
 .s02-safety .t { font-size: 7px; letter-spacing: .15em; color: #8F8F8F; text-transform: uppercase; font-weight: 600; }
 .s02-safety .row { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
 .s02-safety .ok { font-size: 13.5px; font-weight: 600; color: #F0F0F0; letter-spacing: -0.1px; }
 .s02-safety .act { display: flex; align-items: center; gap: 5px; font-size: 7.4px; color: #CFCFCF; font-weight: 500; }
 .s02-safety .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--crimson); }
 
-.s02-micro { position: absolute; right: 56px; top: 664px; width: 218px; z-index: 5; font-size: 8.1px;
+.s02-micro { position: absolute; right: 56px; top: 800px; width: 218px; z-index: 5; font-size: 8.1px;
   letter-spacing: .15em; line-height: 1.8; color: #F2F2F2; font-weight: 600; text-transform: uppercase; }
 
 /* ================================================================
