@@ -156,7 +156,12 @@ lip_col = np.stack([lip * 0.92, lip * 0.96, lip * 1.02], axis=-1)   # cool titan
 lip_col = np.clip(lip_col, 0, 1)
 
 # --- homography: viewport -> outer silhouette ---
-src = np.float32([[0, 0], [sw, 0], [sw, sh], [0, sh]])
+# v8: crop the D04 capture's top white margin so the artwork fills the top of
+# the screen (greeting nearly flush with the inner screen edge). Only pure
+# white headroom above the greeting is removed — no D04 content is cut; the
+# ~1.3% vertical rescale is imperceptible.
+TOP_CROP = 46
+src = np.float32([[0, TOP_CROP], [sw, TOP_CROP], [sw, sh], [0, sh]])
 M = cv2.getPerspectiveTransform(src, np.float32(QUAD))
 warped = cv2.warpPerspective(screen, M, (W, H), flags=cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_REFLECT101)
 blur = cv2.GaussianBlur(warped, (0, 0), 1.1)
