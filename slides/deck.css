@@ -130,63 +130,13 @@ body { font-family: 'Inter', sans-serif; overflow: hidden; }
 .s02-head .line { font-family: 'Manjari'; font-weight: 700; font-size: 38px; line-height: 1.16;
   letter-spacing: -0.5px; }
 
-/* ---- code-built home screen composited on the phone's screen plane (homography) ---- */
+/* ---- user's real D04 home screen composited on the phone screen plane (homography) ---- */
 .s02-screen { position: absolute; left: 0; top: 0; width: 315px; height: 742px; z-index: 2;
   transform-origin: 0 0;
   transform: matrix3d(0.953395, -0.002305, 0, 0.00000430, -0.000146, 0.945000, 0, -0.00002000, 0, 0, 1, 0, 306.0000, 203.5000, 0, 1);
   background: #0A0A0B; border-radius: 46px; padding: 9px; overflow: hidden; }
-.hsil { display: flex; flex-direction: column; height: 100%; padding: 0 12px 12px; position: relative;
-  background: #F4F4F4; border-radius: 38px; overflow: hidden; }
-.hsil-status { display: flex; align-items: center; justify-content: space-between; height: 30px;
-  padding: 8px 6px 0; }
-.hsil-time { font-family: 'Inter'; font-weight: 600; font-size: 11px; color: #111111; letter-spacing: .01em; }
-.hsil-sicons { display: flex; align-items: center; gap: 4px; }
-.hsil-island { position: absolute; top: 7px; left: 50%; transform: translateX(-50%);
-  width: 88px; height: 21px; border-radius: 999px; background: #0F0F0F; }
-.hsil-greet { display: flex; align-items: flex-start; justify-content: space-between; margin-top: 10px; }
-.hsil-hello { font-family: 'Manjari'; font-weight: 700; font-size: 32px; line-height: 1.06;
-  color: #0F0F0F; letter-spacing: -0.6px; }
-.hsil-avatar { width: 35px; height: 35px; border-radius: 50%; background: var(--crimson); color: #FFFFFF;
-  display: flex; align-items: center; justify-content: center; font-family: 'Inter'; font-weight: 700;
-  font-size: 11.5px; letter-spacing: .04em; margin-top: 2px; }
-.hsil-sugg { margin-top: 12px; font-size: 7.1px; font-weight: 600; letter-spacing: .14em;
-  color: #9A9A9A; text-transform: uppercase; }
-.hsil-map { position: relative; margin-top: 6px; flex: 1 1 auto; min-height: 168px;
-  border-radius: 17px; overflow: hidden; background: #17181A; }
-.hsil-map svg { position: absolute; inset: 0; width: 100%; height: 100%; }
-.hsil-dest { position: absolute; top: 10px; left: 10px; display: inline-flex; align-items: center;
-  background: rgba(10,10,11,.62); border: 1px solid rgba(255,255,255,.10); color: #F2F2F2;
-  font-family: 'Inter'; font-weight: 600; font-size: 7.6px; letter-spacing: .02em;
-  border-radius: 999px; padding: 6px 11px; white-space: nowrap; }
-.hsil-confirm { position: absolute; right: 10px; bottom: 10px; background: #FFFFFF; color: #0F0F0F;
-  font-family: 'Inter'; font-weight: 600; font-size: 11.5px; border-radius: 999px;
-  padding: 7px 15px; letter-spacing: -0.1px; }
-.hsil-cta { display: flex; align-items: center; justify-content: space-between; height: 56px;
-  margin-top: 11px; border-radius: 15px; background: var(--crimson); padding: 0 15px; }
-.hsil-cta-t { font-family: 'Manjari'; font-weight: 700; font-size: 17.5px; color: #FFFFFF;
-  line-height: 1.1; letter-spacing: -0.2px; }
-.hsil-cta-s { display: block; font-family: 'Inter'; font-weight: 400; font-size: 8px;
-  color: rgba(255,255,255,.88); margin-top: 3px; letter-spacing: .01em; }
-.hsil-cta-btn { width: 25px; height: 25px; border-radius: 50%; background: #0F0F0F;
-  display: flex; align-items: center; justify-content: center; }
-.hsil-stats { display: flex; gap: 8px; margin-top: 11px; height: 54px; }
-.hsil-stat { border-radius: 13px; display: flex; flex-direction: column; justify-content: center;
-  padding: 0 13px; }
-.hsil-stat.g { flex: 1 1 auto; background: #E9E9E9; }
-.hsil-stat.b { width: 128px; background: #0F0F0F; }
-.hsil-stat .n { font-family: 'Manjari'; font-weight: 700; font-size: 20px; color: #0F0F0F;
-  letter-spacing: -0.3px; line-height: 1; }
-.hsil-stat.b .n { color: var(--crimson); font-size: 17.5px; }
-.hsil-stat .n .u { font-family: 'Inter'; font-weight: 500; font-size: 9.5px; color: #8A8A8A;
-  letter-spacing: 0; }
-.hsil-stat .l { font-family: 'Inter'; font-weight: 500; font-size: 7.1px; color: #8A8A8A;
-  margin-top: 3px; letter-spacing: .01em; }
-.hsil-stat.b .l { color: #7A7A7A; }
-.hsil-tabs { display: flex; align-items: center; justify-content: space-between; height: 46px;
-  margin-top: 12px; padding: 0 34px; }
-.hsil-tab { width: 37px; height: 37px; border-radius: 50%; background: #E9E9E9;
-  display: flex; align-items: center; justify-content: center; }
-.hsil-tab.on { background: var(--crimson); }
+.s02-real { display: block; width: 100%; height: 100%; object-fit: cover;
+  object-position: 50% 0%; border-radius: 37px; background: #F4F4F4; }
 
 .float-card { position: absolute; border-radius: 15px; background: rgba(13,13,14,.84);
   border: 1px solid rgba(255,255,255,.07); backdrop-filter: blur(12px); z-index: 5; }
