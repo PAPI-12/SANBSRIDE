@@ -1,7 +1,8 @@
 /* SANBS Ride — locked-width slide renderer.
    Every slide exports at exactly LOCKED_WIDTH px; height follows the reference ratio.
-   Usage: node render-slides.cjs [--jpg] [slideNumbers...]
-   Default: all slides -> PNG in exports/. --jpg writes previews to /tmp/previews/ for chat approval. */
+   Usage: node render-slides.cjs [--jpg] [--ss] [slideNumbers...]
+   Default: all slides -> PNG in exports/. --jpg writes previews to /tmp/previews/ for chat approval.
+   --ss renders at deviceScaleFactor 2 into /tmp/ss/ (downscale to LOCKED_WIDTH with PIL afterwards). */
 const chromium = require('@sparticuz/chromium').default;
 const puppeteer = require('puppeteer-core');
 const path = require('path');
@@ -9,6 +10,7 @@ const path = require('path');
 const LOCKED_WIDTH = 1600;
 const args = process.argv.slice(2);
 const asJpg = args.includes('--jpg');
+const ss = args.includes('--ss');
 const only = args.filter(a => /^\d+$/.test(a)).map(Number);
 
 (async () => {
@@ -17,7 +19,7 @@ const only = args.filter(a => /^\d+$/.test(a)).map(Number);
     args: [...chromium.args, '--no-sandbox', '--disable-gpu', '--disable-dev-shm-usage', '--hide-scrollbars'],
     env: Object.assign({}, process.env, { LD_LIBRARY_PATH: '/tmp/nss-stub' }),
     headless: 'shell',
-    defaultViewport: { width: LOCKED_WIDTH, height: 2400, deviceScaleFactor: 1 },
+    defaultViewport: { width: LOCKED_WIDTH, height: 2400, deviceScaleFactor: ss ? 2 : 1 },
   });
   const page = await browser.newPage();
   page.on('pageerror', e => console.error('[pageerror]', e.message));
@@ -55,7 +57,7 @@ const only = args.filter(a => /^\d+$/.test(a)).map(Number);
       await frame.screenshot({ path: out, type: 'jpeg', quality: 82 });
       console.log('wrote', out, LOCKED_WIDTH + 'x' + H);
     } else {
-      const out = path.resolve(__dirname, 'exports', 'slide-' + id + '.png');
+      const out = ss ? path.join('/tmp/ss', 'slide-' + id + '.png') : path.resolve(__dirname, 'exports', 'slide-' + id + '.png');
       await frame.screenshot({ path: out, type: 'png' });
       console.log('wrote', out, LOCKED_WIDTH + 'x' + H);
     }
