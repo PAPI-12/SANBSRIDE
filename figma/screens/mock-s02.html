@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SANBS Ride — a02 phone + D04 home screen mock</title>
+<style>
+* { margin:0; padding:0; box-sizing:border-box; }
+body { background:#000; }
+.stage { position:relative; width:896px; height:1200px; overflow:hidden; }
+.photo { position:absolute; inset:0; width:896px; height:1200px; object-fit:cover; object-position:50% 50%; }
+
+/* ——— screen content: user's real D04, mapped flush into the glass ——— */
+.screen { position:absolute; left:292px; top:225px; width:314px; height:687px;
+  border-radius:44px; overflow:hidden; }
+.screen img { width:100%; height:100%; object-fit:cover; object-position:50% 0%;
+  display:block; background:#F4F4F4;
+  filter: brightness(.92) contrast(1.07) saturate(.9); }
+
+/* ——— glass realism layers (all clipped to the glass quad) ——— */
+.glass { position:absolute; left:292px; top:225px; width:314px; height:687px;
+  border-radius:44px; pointer-events:none; }
+/* the photo's phone has a Dynamic Island cutout — glass layer above the screen */
+.pill { position:absolute; left:292px; top:225px; width:314px; height:687px;
+  border-radius:44px; pointer-events:none; }
+.pill i { position:absolute; top:22px; left:112px; width:88px; height:23px;
+  background:#020202; border-radius:999px; display:block; }
+/* thin inner shadow + edge definition — kills the sticker look */
+.glass.inner { box-shadow: inset 0 0 26px rgba(0,0,0,.62), inset 0 0 4px rgba(0,0,0,.85),
+  inset 0 1px 1.5px rgba(255,255,255,.22); }
+/* cool ambient cast from the denim scene, soft-light */
+.glass.cast { background: linear-gradient(160deg, rgba(158,178,196,.16) 0%, rgba(158,178,196,.05) 30%, rgba(0,0,0,0) 55%);
+  mix-blend-mode: soft-light; }
+/* diagonal glass streak — the scene's key light reflected on the glass */
+.glass.streak { background: linear-gradient(112deg, rgba(255,255,255,0) 26%, rgba(255,255,255,.055) 36%,
+  rgba(255,255,255,.22) 45.5%, rgba(255,255,255,.05) 53%, rgba(255,255,255,0) 64%); }
+/* top specular pool from the overhead light */
+.glass.spec { background: radial-gradient(ellipse 78% 34% at 50% -6%, rgba(210,222,232,.30) 0%, rgba(210,222,232,.07) 45%, rgba(210,222,232,0) 72%); }
+/* faint bottom-right rim reflection */
+.glass.rim { background: radial-gradient(ellipse 60% 30% at 88% 108%, rgba(190,205,220,.14) 0%, rgba(190,205,220,0) 62%); }
+</style>
+</head>
+<body>
+<div class="stage">
+  <img class="photo" src="../../slides/assets/a02-hand-phone-v2.jpg" alt="">
+  <div class="screen">
+    <img src="D04-home-welcome.svg" alt="SANBS Ride donor app home screen — Good morning Thabo, route map with Confirm, Book a ride Sandton 10:00, DONOR TRIPS 3, next slot 10:00, cool blood donation facts, ride-ready checklist">
+  </div>
+  <div class="glass inner"></div>
+  <div class="glass cast"></div>
+  <div class="glass streak"></div>
+  <div class="glass spec"></div>
+  <div class="glass rim"></div>
+  <div class="pill"><i></i></div>
+</div>
+</body>
+</html>
