@@ -464,3 +464,68 @@ Every slide keeps Pilo's exact element inventory, order and count (see per-slide
 **Approval gate:** do not generate or code Slides 01–04 until this brief is approved.
 
 — End of brief.
+
+---
+
+## SECTION E — REAL ASSET INVENTORY & SLIDE MAPPING (added 2026-11-30, hard rollback)
+
+**Context:** A full rollback was executed 2026-11-30 (pre-rollback tag: `pre-rollback-backup`). All drifted build code and every AI-generated asset for Slides 06–21 were deleted from disk (`slides/index.html`, `slides/deck.css`, `slides/assets/a04…a29`, `slides/exports/keynote-06…21.png`, `SANBS-Ride-Case-Study.pptx`). The deck now holds exactly five sections — Slide 01, Slide 02, Slide 03, Slide 04 (04A, DESIGN PROCESS four phases) and Slide 05 (04B, USER RESEARCH & KEY INSIGHTS, split from Pilo Slide 04) — with the 04A/04B split and all Slides 05–20 numbering unchanged.
+
+**Standing rule (user, 2026-11-30):** real assets only. Do **not** generate app UI screens or logos. Embed the user's original SVGs via `<img>` / inline `<svg>` with `object-fit: contain`. Do **not** alter, redraw, recolor, crop or place badges/shadows/overlays on the original SVGs. The Pilo screenshots are layout reference only; SANBS crimson `#D91E36` remains the deck accent. Note: the original brand kit uses `#D42127` inside `06-icon-tile.svg` / `07-icon-micro.svg` / `11-palette.svg` / `12-sea-waves.svg` — embedded unaltered, never recolored to match the deck accent.
+
+### E1. Inventory — every SVG on disk (12 in `figma/svg/`, the user's uploaded brand kit — canonical)
+
+| File | viewBox | What it is | Background fit |
+|---|---|---|---|
+| `figma/svg/01-logo-lockup.svg` | 280×180 | Full lockup — black `ride` wordmark, crimson blood-drop tittle, red `SANBS` subline | light only |
+| `figma/svg/02-logo-mark.svg` | 280×180 | Mark only — black `ride` + crimson drop tittle (no `SANBS` subline) | light only |
+| `figma/svg/03-blood-drop.svg` | 70−1 33×43 | Standalone crimson blood-drop glyph (heart in bowl) | any |
+| `figma/svg/04-submark.svg` | 121 138 154×38 | Red `SANBS` submark wordmark only | light only |
+| `figma/svg/05-the-bowl.svg` | 3 135 99×45 | Crimson arc "bowl" (lockup component) | any |
+| `figma/svg/06-icon-tile.svg` | 48×48 | **App icon tile** — crimson `#D42127` squircle (rx 11.3), white lockup | any (the app icon) |
+| `figma/svg/07-icon-micro.svg` | 48×48 | Micro icon — crimson rounded square, white drop glyph | any |
+| `figma/svg/08-icon-maskable.svg` | 48×48 | Maskable icon variant | any |
+| `figma/svg/09-variants.svg` | 900×300 | Sheet: ink-on-light · white-on-black · white-on-crimson lockups side by side | "logo on all surfaces" slots (embed whole sheet — never crop panels) |
+| `figma/svg/10-construction.svg` | 280×180 | Lockup on construction grid | construction/geometry slots |
+| `figma/svg/11-palette.svg` | 760×120 | 9-swatch brand palette strip | FONTS & COLORS slides (embed whole strip) |
+| `figma/svg/12-sea-waves.svg` | 2880×320 | Full-width red wave banner | merch/print/divider slots |
+
+### E1b. Inventory — alternates in `SANBS•RIDES/public/brand/` (app-code assets; do not prefer over `figma/svg/`)
+
+`sanbs-ride-icon.svg`, `sanbs-ride-icon-drop.svg`, `sanbs-ride-icon-maskable.svg`, `sanbs-ride-mark.svg`, `sanbs-ride-mark-ink.svg`, `sanbs-ride-mark-red.svg`, `sanbs-ride-mark-white.svg` (all-white mark — invisible on light backgrounds), plus `SANBS•RIDES/index.html` favicon references. Use only if the figma kit cannot express a slot.
+
+### E2. Missing assets (BLOCKER)
+
+The app-screen SVGs the user referenced — e.g. `D04-home-welcome.svg` and the rest of the `D…-….svg` series — are **not on disk anywhere** (full-filesystem search 2026-11-30). No app-screen SVG, screenshot export or mockup file exists outside:
+- `/tmp/arena-coding-uploads/` — 20 Pilo reference PNGs (Pilo's app, layout reference only — not SANBS assets), and
+- the 3 AI-generated JPGs still wired into Slides 01–03 (`slides/assets/a01-lifestyle-hero.jpg`, `a02-hand-phone-v2.jpg`, `a03-gogo-ride.jpg`).
+
+Until the D-series files are located (or the user supplies them / authorizes interim handling), every phone-mockup screen slot below is **UNASSETTED** and must not be faked.
+
+### E3. Mapping — real SVGs into Slides 05–20 (04A/04B split kept; numbering unchanged)
+
+Legend: ✅ mappable with real assets on disk · ⛔ blocked — needs D-series app-screen SVGs (or user decision) · 🅱️ brand slot (06-icon-tile / variants / palette)
+
+| Slide | Title (brief §B) | Asset slot(s) | Mapping |
+|---|---|---|---|
+| 05 (04B) | USER RESEARCH & KEY INSIGHTS | — (kept from pre-rollback build; verify crimson ≤15%, no new assets) | ✅ no brand slots; code-built stats/cards stay |
+| 06 | PROBLEM DEFINITION | crimson 2-cell panel; HOW MIGHT WE button | ✅ code-built (type + slabs only); no image assets |
+| 07 | COMPETITIVE ANALYSIS | comparison table; 3 dark cards | ✅ code-built table; optional `03-blood-drop.svg` as "sanbs ride" row glyph (do not alter) |
+| 08 | DESIGN PROCESS (wordmark blowout) | full-bleed crimson; giant hollow `sanbs ride`; pill | 🅱️ option: `09-variants.svg` white-on-crimson panel is the closest real artwork; giant hollow wordmark stays code-built type. Full-bleed crimson exception stands |
+| 09 | BRAND SYSTEM / APP ICON / COLOR | APP ICON panel · APP STORE CARD panel · DYNAMIC ISLAND phone render · 5 swatches | 🅱️ `06-icon-tile.svg` in APP ICON panel (contain, unaltered) and APP STORE CARD; `09-variants.svg` whole sheet allowed in a "on black / on crimson" strip; `11-palette.svg` replaces/augments code-built swatches; DYNAMIC ISLAND phone render — ⛔ needs user's device render or stays code-built frame with `06-icon-tile.svg` on screen; **the black "1" badge from §B S09 is dropped under the 2026-11-30 no-overlays rule — user to confirm** |
+| 10 | FONTS & COLORS | type specimens; color swatches | 🅱️ `11-palette.svg` strip + Manjari/Inter specimens (code-built type) |
+| 11 | APP PRESENTATION | iPhone frame + home/welcome screen | ⛔ D-series screen SVG (e.g. `D04-home-welcome.svg` if it matches) inside code-built iPhone frame, contain — never regenerated |
+| 12 | VEHICLE SELECTION SCREEN | iPhone frame + vehicle selection UI | ⛔ D-series screen SVG |
+| 13 | ROUTE SELECTION / CAR ARRIVING collage | 2 iPhone frames + map | ⛔ D-series screen SVGs; map stays code-built (crimson polyline) |
+| 14 | DONORPASS / ACTIVE RIDE split | 2 panels; DONORPASS screens | ⛔ D-series screen SVGs (e.g. donorpass screen if supplied) |
+| 15 | VEHICLE SELECTION (white) | iPhone frame + screen | ⛔ D-series screen SVG |
+| 16 | Watch hero (photo-led) | full-bleed photo + watch | ⛔ photo asset still missing (was A19-class generation, now forbidden) — needs user's photo or an existing approved photo; watch frame + `06-icon-tile.svg`/`07-icon-micro.svg` code-built |
+| 17 | APPLE WATCH APP | watch frame + watch screens | ⛔ D-series watch-screen SVGs if supplied; frame code-built |
+| 18 | WEBSITE | browser frame + site screenshot | ⛔ site screenshot / D-series web SVGs; browser frame code-built; logo slot = `09-variants.svg` (ink panel) on light site sections |
+| 19 | WEBSITE SECTIONS | section panels | ⛔ D-series web SVGs; wordmark slot = `01-logo-lockup.svg` (light) / white-on-crimson panel from `09-variants.svg` |
+| 20 | STORIES EXAMPLE | story screenshot + avatar chips | ⛔ D-series story SVGs; `sanbsride ✓` handle copy stays; merch/print slot may embed `12-sea-waves.svg` divider and `03-blood-drop.svg` |
+| 21→(deleted) | Widget collage / Merch | — | removed in rollback; reintroduce only if user re-asks |
+
+**Kept slides' logo updates (Step 1, done 2026-11-30):** 01 (notification app icon → `06-icon-tile.svg`), 03 (voice panel mark → `06-icon-tile.svg`), 04/04A (brand moment → `06-icon-tile.svg`, was drawn drop+wordmark), 02 unchanged besides rollback (code-built home screen locked; its `sanbs ride` text wordmarks are Manjari type, not placeholder art), 05/04B has no logo slot.
+
+**Order of work after inventory approval:** rebuild S06 → S07 → S08 one slide at a time (approval = "AWE" per slide; on "AWE", sync that slide's JPG/exports to Google Drive while starting the next), then present §E mapping for the S09+ batch. Slide 09 is off-limits until the mapping + S05–08 are approved.
