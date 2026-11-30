@@ -112,16 +112,17 @@ body { font-family: 'Inter', sans-serif; overflow: hidden; }
 /* ================================================================
    SLIDE 02 — SANBS RIDE APP IN REAL LIFE  (stage 934 × 1192)
    ================================================================ */
-.stage-02 { width: 1376px; height: 768px; background: #0a0a0a; }
-.s02-photo { position: absolute; inset: 0; overflow: hidden; }
+.stage-02 { width: 1376px; height: 768px; background: var(--black); }
+.s02-photo { position: absolute; left: 12px; top: 12px; right: 12px; bottom: 12px;
+  border-radius: 16px; overflow: hidden; }
 .s02-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-  object-position: 50% 46%; }
-.s02-pill-l { position: absolute; top: 22px; left: 26px; z-index: 5; }
-.s02-pill-r { position: absolute; top: 22px; right: 26px; z-index: 5; }
-.s02-wordmark { position: absolute; left: 44px; bottom: 238px; z-index: 5; top: auto;
-  text-align: left; width: auto; text-shadow: 0 1px 14px rgba(0,0,0,.45);
+  object-position: 50% 46%; transform: scale(1.22); transform-origin: 54% 46%; }
+.s02-pill-l { position: absolute; top: 26px; left: 28px; z-index: 5; }
+.s02-pill-r { position: absolute; top: 26px; right: 28px; z-index: 5; }
+.s02-wordmark { position: absolute; left: 36px; bottom: 168px; z-index: 5; top: auto;
+  text-align: left; width: auto; text-shadow: 0 1px 14px rgba(0,0,0,.6);
   font-family: 'Manjari'; font-weight: 700; font-size: 20px; color: #FFFFFF; letter-spacing: -0.2px; }
-.s02-head { position: absolute; left: 44px; bottom: 26px; top: auto; z-index: 5; width: 640px; text-align: left; }
+.s02-head { position: absolute; left: 36px; bottom: 32px; top: auto; z-index: 5; width: 640px; text-align: left; }
 .s02-head .line { font-family: 'Manjari'; font-weight: 700; font-size: 41px; line-height: 1.15;
   letter-spacing: -0.5px; text-shadow: 0 1px 18px rgba(0,0,0,.38); }
 
@@ -130,7 +131,7 @@ body { font-family: 'Inter', sans-serif; overflow: hidden; }
 .float-card { position: absolute; border-radius: 15px; background: rgba(13,13,14,.84);
   border: 1px solid rgba(255,255,255,.07); backdrop-filter: blur(12px); z-index: 5; }
 
-.s02-rewards { right: 28px; top: 78px; width: 252px; padding: 14px 17px 13px; }
+.s02-rewards { right: 28px; top: 298px; width: 252px; padding: 14px 17px 13px; }
 .s02-rewards .r1 { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
 .s02-rewards .r1 .t { font-size: 7.2px; letter-spacing: .10em; color: #8F8F8F; text-transform: uppercase;
   font-weight: 600; white-space: nowrap; }
@@ -151,7 +152,7 @@ body { font-family: 'Inter', sans-serif; overflow: hidden; }
 .s02-safety .act { display: flex; align-items: center; gap: 5px; font-size: 7.4px; color: #CFCFCF; font-weight: 500; }
 .s02-safety .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--crimson); }
 
-.s02-micro { position: absolute; right: 28px; bottom: 20px; top: auto; width: 264px; z-index: 5; font-size: 10px; text-align: right;
+.s02-micro { position: absolute; right: 28px; bottom: 24px; top: auto; width: 264px; z-index: 5; font-size: 10px; text-align: right;
   letter-spacing: .15em; line-height: 1.8; color: #F2F2F2; font-weight: 600; text-transform: uppercase; }
 
 /* ================================================================
