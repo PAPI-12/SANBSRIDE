@@ -1,5 +1,5 @@
 # SANBS Ride — Slides 01–05 · Acceptance Review
-**Branch:** `arena/60a22d33-sanbsride` · **Date:** 2026-11-30 · **Status:** awaiting approval
+**Branch:** `arena/60a22d33-sanbsride` · **Date:** 2026-11-30 · **Status:** S01 ✓ AWE · S02 ✓ AWE (locked) · S03 ✓ AWE (locked 2026-11-30 11:21) · S04–S05 pending
 **Evidence:** `node slides/render-audit.cjs` → `/tmp/audit-01…05.png`; keynote exports → `slides/exports/`
 
 ## Legend
@@ -22,6 +22,7 @@
 | B3 | “Content on slide is missing” — S05 must show the research content **exactly as it was on Slide 04** | ✅ | S05 carries the identical inventory, order and copy: `USER RESEARCH` pill · headline · sub-line · 68%/54%/3 of 5 · `METHODS USED` row · `KEY INSIGHTS` pill · 3 quote cards (Pain Point / Behavioral Insight / UX Finding) · full-width crimson bar |
 | B4 | **No negative space on slide 05 — fill it** | ✅ (revised) | You then flagged slide 05 differed from the ref and the previous 04 slide. Resolution: restored the pre-split type scale exactly (headline 42 px, stats 31 px, quotes 11 px, cards 172 px @ 96/282/468) **and** cropped the canvas to the content (800 → 726 px), so the frame ends just below the crimson bar — no dead space, same proportions as the ref |
 | B5 | Slide 03 — **blood-drop as the Listening icon** | ✅ | Waveform removed; single solid crimson droplet above `Listening...` with subtle scale pulse (no glow, no 3D object) |
+| B8 | Slide 03 — **in-photo Where to? screen** (brief §B) | ✅ | Code-built screen art (`s03-whereto-screen.html` → `rasterize-s03-whereto.cjs` → `composite-a03-whereto.py`) composited onto the photo glass plane (measured quad TL(447,650) TR(514,650) BR(514,800) BL(447,800)); thumb re-pasted over the art so the finger occludes the screen; approved A03 photo otherwise untouched; `Where to?` reads at 100%, Continue half-hidden by the thumb (realistic). Art = brief's listed elements only — `Where to?` · `Current location` · `Where are you going?` · Recent places `Work`/`Home`/`Centre` · crimson `Continue`. NOT the D06 SVG — brief E2 maps D06 to the booking-funnel slides (12/13/15). **Verdict AWE 2026-11-30; Drive `1RfCApLf1FxLQZnek2xGb7u_SF2LgNW2W`. Known trade-off accepted:** screen is ~67×150px in the approved photo — structure reads, fine print does not; legible at S02 grade would require reframing/regenerating the photo. |
 | B6 | Slide 02 — use the **Home booking screen**, mocked up perfectly and clean; copy too small; mockup looked poor | ✅ (revised) | Two-layer screen (near-black mask frame + off-white UI, radius-matched to glass) projectively mapped with measured `matrix3d()`; all four corners pixel-verified; map redrawn cleaner; `Sandton Donor Centre · 4.2 km` chip added; marker can never clip; bezel border reads as a real iPhone. Second pass: see B7 |
 
 | B7 | Slide 02 — copy too small to read; mockup looked unprofessional | ✅ | All type scaled up ~15–30% (headline 38 px, rewards 320 pts 34 px, safety card 13.5 px, micro-caps 8.1 px, in-phone UI: hello 32 px / stats 20 px / Book a ride 17.5 px); photo re-graded (brightness/contrast/saturation) to kill the muddy look; soft screen-light glow added behind the phone; float cards widened |
@@ -46,7 +47,7 @@
 | D9 | Brief renumbered to 21 slides after the S04/S05 split | ✅ done in `sanbs-ride-brief.md` |
 
 ## E. Flags — your call before I proceed
-1. **S03 in-photo screen.** The brief asks for a code-built `Where to? / Current location / Recent places` screen *inside* the gogo photo. The generated photo shows her phone **screen-facing away from camera**, so there is no screen plane to composite on. Options: (a) accept the deviation (photo is the approved asset; the AI VOICE BOOKING panel carries the booking UI) — **current state**; (b) regenerate the photo with her angled toward camera so we can composite the screen (risk of baked-in gibberish text — would be overlaid with code anyway); (c) drop the requirement from the brief.
+1. ~~**S03 in-photo screen.**~~ **RESOLVED 2026-11-30 (AWE):** screen built per brief and composited into the approved photo's glass (see B8). Note the brief §B line ~370 still names a seven-bar waveform for the right panel while B5 removed it on your instruction — B5 stands (see B8); flagged, not swapped.
 2. **Rewards-line copy.** Slide-02 inventory says `180 pts to R100 voucher`; §A3 canon says `180 pts to R100 grocery voucher`. Kept slide-02 wording. Say which string is canonical.
 3. **"effortless" colour run** in S04 headline — brief notes both "stays white" and "gray on final line". Kept the treatment you already approved (final line gray).
 4. **S02 screen plane** is a measured approximation (±1–2 px). Verified corner-by-corner; if you ever see a white sliver on your display, it's the matrix — nudgeable.
