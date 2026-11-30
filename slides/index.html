@@ -1,0 +1,1326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>sanbs ride — case study · Slides 01–21</title>
+<meta name="description" content="SANBS Ride — free on-demand donor transport by the South African National Blood Service. Design case study, translated 1:1 from the Pilo reference.">
+<link rel="stylesheet" href="deck.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%23D91E36%22/><path d=%22M50 16c9 0 15 6.7 15 16 0 11.5-15 22.4-15 22.4S35 43.5 35 32c0-9.3 6-16 15-16Z%22 fill=%22%230F0F0F%22/><circle cx=%2250%22 cy=%2232%22 r=%226.4%22 fill=%22%23D91E36%22/></svg>">
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+  <!-- ══════════════ SLIDE 01 — ABOUT PROJECT ══════════════ -->
+  <section class="slide active" id="slide-01" aria-label="Slide 01 — About the project">
+    <div class="stage stage-01">
+
+      <div class="s01-label">About Project</div>
+
+      <h1 class="s01-head">
+        <div class="line"><span class="w">SANBS Ride is a</span></div>
+        <div class="line"><span class="c">free donor service</span></div>
+        <div class="line"><span class="w">that removes</span> <span class="g">the friction of</span></div>
+        <div class="line"><span class="w">giving blood — and puts</span></div>
+        <div class="line"><span class="w">you in full control.</span></div>
+        <div class="line"><span class="w">We designed</span>
+          <span class="inline-badge"><svg width="8" height="8" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.6c4.5 0 7.6 3.4 7.6 8 0 5.8-7.6 10.8-7.6 10.8S4.4 16.4 4.4 10.6c0-4.6 3.1-8 7.6-8Z" fill="#FFFFFF"/></svg>R0 Ride Design</span></div>
+        <div class="line"><span class="w">every screen, every</span></div>
+        <div class="line"><span class="w">interaction, every</span></div>
+        <div class="line"><span class="w">second of the</span></div>
+        <div class="line"><span class="w">experience to feel</span></div>
+        <div class="line"><span class="g">inevitable. Not like</span></div>
+        <div class="line"><span class="g">transport.</span> <span class="c">Like the</span></div>
+        <div class="line"><span class="c">obvious next step.</span></div>
+      </h1>
+
+      <div class="s01-pillbtn"><span>SANBS.ORG.ZA</span></div>
+
+      <figure class="s01-photo">
+        <img src="assets/a01-lifestyle-hero.jpg" alt="Smiling South African donor in a light-grey shirt leaning on a concrete pillar outside a Sandton office park, holding his phone">
+      </figure>
+      <div class="s01-wordmark">sanbs ride</div>
+      <div class="s01-micro">A service that brings donors<br>to give. Free rides, all the way<br>there and back again.</div>
+
+      <div class="s01-notif" role="note" aria-label="Live activity: your SANBS Ride is arriving">
+        <span class="now">now</span>
+        <span class="appicon">
+          <svg width="24" height="24" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4c9 0 15.4 6.7 15.4 15.9 0 11.9-15.4 24.1-15.4 24.1S8.6 31.8 8.6 19.9C8.6 10.7 15 4 24 4Z" fill="#0F0F0F"/><circle cx="24" cy="19.6" r="6.3" fill="#D91E36"/></svg>
+        </span>
+        <span>
+          <span class="ntitle">Your SANBS Ride is 2 min away</span><br>
+          <span class="nsub">SANBS Ride Comfort · WHT 482 GP · Stand by the entrance</span>
+        </span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 02 — APP IN REAL LIFE ══════════════ -->
+  <section class="slide" id="slide-02" aria-label="Slide 02 — SANBS Ride app in real life">
+    <div class="stage stage-02">
+      <div class="s02-photo"><img src="assets/a02-hand-phone-v2.jpg" alt="Close-up of a hand holding a phone showing the SANBS Ride home screen"></div>
+      <div class="s02-scrim"></div>
+      <div class="s02-glow" aria-hidden="true"></div>
+
+      <!-- code-built SANBS Ride home screen, projectively mapped onto the phone's screen plane -->
+      <div class="s02-screen" aria-hidden="true">
+        <div class="hsil">
+
+          <div class="hsil-status"><span class="hsil-time">9:41</span>
+            <span class="hsil-sicons">
+              <svg width="13" height="9" viewBox="0 0 13 9"><rect x="0" y="5.4" width="2.3" height="3.6" rx="0.6" fill="#111"/><rect x="3.4" y="3.6" width="2.3" height="5.4" rx="0.6" fill="#111"/><rect x="6.8" y="1.8" width="2.3" height="7.2" rx="0.6" fill="#111"/><rect x="10.2" y="0" width="2.3" height="9" rx="0.6" fill="#111"/></svg>
+              <svg width="12" height="9" viewBox="0 0 12 9" fill="none" stroke="#111" stroke-width="1.3" stroke-linecap="round"><path d="M1 3.2a8.5 8.5 0 0 1 10 0"/><path d="M3.2 5.6a5.2 5.2 0 0 1 5.6 0"/><circle cx="6" cy="7.6" r="0.9" fill="#111" stroke="none"/></svg>
+              <svg width="18" height="9" viewBox="0 0 18 9"><rect x="0.5" y="0.5" width="14" height="8" rx="2" fill="none" stroke="#111" opacity="0.5"/><rect x="2" y="2" width="9.5" height="5" rx="1" fill="#111"/><path d="M16.5 3v3a1.6 1.6 0 0 0 0-3Z" fill="#111" opacity="0.5"/></svg>
+            </span>
+          </div>
+          <div class="hsil-island"></div>
+
+          <div class="hsil-greet">
+            <div class="hsil-hello">Good morning,<br>Thandi</div>
+            <div class="hsil-avatar">TM</div>
+          </div>
+
+          <div class="hsil-sugg">Today’s suggestion</div>
+
+          <div class="hsil-map">
+            <svg viewBox="0 0 340 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+              <rect width="340" height="210" fill="#17181A"/>
+              <g stroke="#232427" stroke-width="8.5" fill="none" stroke-linecap="round">
+                <path d="M-30 82 L370 52"/><path d="M58 -20 L112 230"/><path d="M182 -20 L148 230"/><path d="M270 -20 L238 230"/><path d="M-30 150 L370 170"/>
+              </g>
+              <g stroke="#2D2E33" stroke-width="2.1" fill="none">
+                <path d="M-30 118 L370 112"/><path d="M126 -20 L162 112"/><path d="M-30 36 L118 30"/>
+              </g>
+              <path d="M44 172 L100 137 L158 139 L212 62" fill="none" stroke="#D91E36" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <circle cx="44" cy="172" r="5.4" fill="#FFFFFF"/>
+              <path d="M212 46c5 0 8.6 3.7 8.6 8.9 0 6.6-8.6 13.2-8.6 13.2s-8.6-6.6-8.6-13.2c0-5.2 3.6-8.9 8.6-8.9Z" fill="#D91E36" stroke="#17181A" stroke-width="2"/>
+              <circle cx="212" cy="54.9" r="2.5" fill="#17181A"/>
+            </svg>
+            <div class="hsil-dest">Sandton Donor Centre · 4.2 km</div>
+            <span class="hsil-confirm">Confirm</span>
+          </div>
+
+          <div class="hsil-cta">
+            <div class="hsil-cta-t">Book a ride<span class="hsil-cta-s">Nearest ride 2 min away</span></div>
+            <div class="hsil-cta-btn">
+              <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5 9.5 2.5M4.5 2.5h5v5"/></svg>
+            </div>
+          </div>
+
+          <div class="hsil-stats">
+            <div class="hsil-stat g"><div class="n">12</div><div class="l">Donations</div></div>
+            <div class="hsil-stat b"><div class="n">320<span class="u"> pts</span></div><div class="l">Donor Points</div></div>
+          </div>
+
+          <div class="hsil-tabs">
+            <span class="hsil-tab on"><svg width="15" height="15" viewBox="0 0 24 24" fill="#0F0F0F"><path d="M4.5 11.2 12 5l7.5 6.2V20a1 1 0 0 1-1 1h-4.4v-5.2h-4.2V21H5.5a1 1 0 0 1-1-1Z"/></svg></span>
+            <span class="hsil-tab"><svg width="16" height="14" viewBox="0 0 26 18" fill="none" stroke="#1a1a1a" stroke-width="1.6" stroke-linejoin="round"><path d="M3 11.5 6 5.6A2 2 0 0 1 7.8 4.3h10.4A2 2 0 0 1 20 5.6L23 11.5M3 11.5h20M3 11.5v4h2.6v-1.6h14.8v1.6H23v-4"/><circle cx="7.6" cy="16" r="1.7" fill="#1a1a1a" stroke="none"/><circle cx="18.4" cy="16" r="1.7" fill="#1a1a1a" stroke="none"/></svg></span>
+            <span class="hsil-tab"><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="7.6"/><path d="M10 5.8V10l2.9 1.9"/></svg></span>
+            <span class="hsil-tab"><svg width="15" height="15" viewBox="0 0 22 22" fill="none" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="3.1"/><path d="M11 2.5v3.2M11 16.3v3.2M2.5 11h3.2M16.3 11h3.2M5 5l2.3 2.3M14.7 14.7 17 17M17 5l-2.3 2.3M7.3 14.7 5 17"/></svg></span>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="s02-pill-l"><span class="pill pill-glass">SANBS Ride App in Real Life</span></div>
+      <div class="s02-pill-r"><span class="pill pill-glass">2026</span></div>
+
+      <div class="float-card s02-rewards" aria-label="Your donor points: 320">
+        <div class="r1"><span class="t">Your Donor Points</span><span class="tag">Perk unlock →</span></div>
+        <div class="r2"><span class="n">320</span><span class="u">pts</span></div>
+        <div class="bar"><i></i></div>
+        <div class="r3">180 pts to R100 voucher</div>
+      </div>
+
+      <div class="float-card s02-safety" aria-label="Ride status: all systems OK">
+        <div class="t">Ride Status</div>
+        <div class="row"><span class="ok">All systems OK</span><span class="act"><i class="dot"></i>Active</span></div>
+      </div>
+
+      <div class="s02-micro">Every pixel earned its place.<br>No decoration. No noise.<br>Just the ride.</div>
+
+      <div class="s02-wordmark">sanbs ride</div>
+      <h2 class="s02-head">
+        <div class="line"><span class="w">We created an app that</span></div>
+        <div class="line"><span class="c">reflects the safety and</span></div>
+        <div class="line"><span class="c">quality</span> <span class="w">of giving itself.</span></div>
+      </h2>
+
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 03 — LOCATION SELECT / AI VOICE ══════════════ -->
+  <section class="slide" id="slide-03" aria-label="Slide 03 — Location select screen and voice booking">
+    <div class="stage stage-03">
+
+      <div class="s03-frame"></div>
+
+      <div class="s03-panel-l">
+        <img src="assets/a03-gogo-ride.jpg" alt="Elderly South African gogo in Orlando West, Soweto, standing outside her home holding a phone and requesting a SANBS Ride">
+        <div class="s03-pill-l"><span class="pill pill-glass">Location Select Screen</span></div>
+        <div class="s03-shade"></div>
+        <div class="s03-cap"><b>Designed for the donor who</b><br>just wants to give — on time,<br>in silence, without surprises.</div>
+      </div>
+
+      <div class="s03-panel-r">
+        <div class="s03-pill-r"><span class="pill pill-light">AI Voice Booking</span></div>
+        <div class="s03-drop" aria-hidden="true"><svg width="98" height="98" viewBox="0 0 48 48"><path d="M24 2.5C24 2.5 8.5 20.4 8.5 30.6A15.5 15.5 0 0 0 39.5 30.6C39.5 20.4 24 2.5 24 2.5Z" fill="#D91E36"/></svg></div>
+        <div class="s03-listening">Listening...</div>
+        <div class="s03-sub">Tell me where you want to donate</div>
+        <div class="s03-input" aria-hidden="true"></div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 04 — DESIGN PROCESS ══════════════ -->
+  <section class="slide" id="slide-04" aria-label="Slide 04 — Design process">
+    <div class="stage stage-04">
+
+      <!-- sanbs ride logo lockup -->
+      <div class="s04-logo" aria-label="sanbs ride logo">
+        <svg width="54" height="54" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2.5C24 2.5 8.5 20.4 8.5 30.6A15.5 15.5 0 0 0 39.5 30.6C39.5 20.4 24 2.5 24 2.5Z" fill="#D91E36"/></svg>
+        <span class="s04-wordmark">sanbs ride</span>
+      </div>
+
+      <h2 class="s04-head">
+        <div class="line"><span class="w">From the first sketch to the final pixel</span></div>
+        <div class="line"><span class="c">— how we structured four phases of</span></div>
+        <div class="line"><span class="c">thinking, testing, and building</span> <span class="w">to</span></div>
+        <div class="line"><span class="w">create an experience that feels</span></div>
+        <div class="line"><span class="g">effortless to give.</span></div>
+      </h2>
+
+      <div class="s04-pill"><span class="pill">Design Process</span></div>
+
+      <div class="tcard dark tc-1">
+        <div class="chead"><span class="ctitle">Discovery</span><span class="cdays">6 days</span></div>
+        <div class="cdiv"></div>
+        <span class="tag">Donor Research</span>
+        <span class="tag">Problem Definition</span>
+        <span class="tag">Competitive Analysis</span>
+      </div>
+
+      <div class="tcard crim tc-2">
+        <div class="chead"><span class="ctitle">Branding</span><span class="cdays">8 days</span></div>
+        <div class="cdiv"></div>
+        <span class="tag">Logo Design</span>
+        <span class="tag">Identity</span>
+        <span class="tag">Brand in Context</span>
+      </div>
+
+      <div class="tcard dark tc-3">
+        <div class="chead"><span class="ctitle">UX Design</span><span class="cdays">15 days</span></div>
+        <div class="cdiv"></div>
+        <span class="tag">User Flows</span>
+        <span class="tag">Wireframes</span>
+        <span class="tag">Information Architecture</span>
+      </div>
+
+      <div class="tcard crim tc-4">
+        <div class="chead"><span class="ctitle">UI Design</span><span class="cdays">40 days</span></div>
+        <div class="cdiv"></div>
+        <span class="tag">Moodboard</span>
+        <span class="tag">Color &amp; Typography</span>
+        <span class="tag">High-Fidelity Screens</span>
+        <span class="tag">Component Library</span>
+      </div>
+
+      <div class="tcard dark tc-5">
+        <div class="chead"><span class="ctitle">Voice &amp; Watch</span><span class="cdays">15 days</span></div>
+        <div class="cdiv"></div>
+        <span class="tag">Voice Flow Design</span>
+        <span class="tag">Apple Watch Screens</span>
+        <span class="tag">Prototype &amp; Test</span>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 05 — USER RESEARCH & KEY INSIGHTS ══════════════ -->
+  <section class="slide" id="slide-05" aria-label="Slide 05 — User research and key insights">
+    <div class="stage stage-05">
+
+      <!-- left column — user research -->
+      <div class="s05-pill-l"><span class="pill">User Research</span></div>
+      <h3 class="s05-head">What do donors<br>actually want?</h3>
+      <p class="s05-sub">We researched real donor behaviour to understand what makes or breaks the experience.</p>
+
+      <div class="stat st-1"><div class="n">68%</div><div class="d">say transport stops<br>them donating</div></div>
+      <div class="stat st-2"><div class="n">54%</div><div class="d">would donate more<br>with free rides</div></div>
+      <div class="stat st-3"><div class="n">3 of 5</div><div class="d">skipped a donation<br>because of transport</div></div>
+
+      <div class="s05-methods"><span class="pill">Methods Used</span><span class="m">Donor Interviews · Centre Visits · Surveys · Empathy Mapping</span></div>
+
+      <!-- right column — key insights -->
+      <div class="s05-pill-r"><span class="pill">Key Insights</span></div>
+
+      <div class="qcard qc-1">
+        <span class="qmark">“</span><span class="qtag">Pain Point</span>
+        <p class="q">People don't hate donating. They hate the friction.</p>
+        <p class="qs">Fare uncertainty, distance to the centre and no lift home — all unpredictable. Donors need the ride sorted before they roll up a sleeve.</p>
+      </div>
+
+      <div class="qcard qc-2">
+        <span class="qmark">“</span><span class="qtag">Behavioral Insight</span>
+        <p class="q">Getting home after donating is a real barrier.</p>
+        <p class="qs">Many donors lose a whole workday to transport and queues. A free ride removes the time-tax of giving.</p>
+      </div>
+
+      <div class="qcard qc-3">
+        <span class="qmark">“</span><span class="qtag">UX Finding</span>
+        <p class="q">Knowing it's free upfront builds trust faster than anything.</p>
+        <p class="qs">Donors who see R0.00 before booking are significantly more likely to complete a donation appointment.</p>
+      </div>
+
+      <!-- bottom crimson insight bar -->
+      <div class="s05-bar">The insight that drove everything: people don't want slogans. They want a free ride to give.</div>
+
+    </div>
+  </section>
+
+</div><!-- /deck -->
+
+
+  <!-- ══════════════ SLIDE 06 — PROBLEM DEFINITION ══════════════ -->
+  <section class="slide" id="slide-06" aria-label="Slide 06 — Problem definition">
+    <div class="stage stage-06">
+      <div class="s06-frame"></div>
+
+      <div class="s06-pill"><span class="pill pill-light">Problem Definition</span></div>
+
+      <h2 class="s06-head">One insight drove everything.</h2>
+
+      <div class="s06-stats">
+        <div class="s06-stat"><div class="n">2.3x</div><div class="d">More likely to donate again<br>after a smooth trip</div></div>
+        <div class="s06-stat"><div class="n">41%</div><div class="d">Of missed donations blamed<br>on transport</div></div>
+      </div>
+
+      <div class="s06-panel" role="group" aria-label="Problem statement">
+        <div class="s06-cell-l">
+          <div class="s06-cap">Problem Statement</div>
+          <div class="s06-cellh">People want to donate — nobody made the ride effortless yet.</div>
+        </div>
+        <div class="s06-divider"></div>
+        <div class="s06-cell-r">
+          <div class="s06-row"><span class="s06-num">01</span><span class="s06-rowt">Hidden transport cost = no-shows. Donors won’t book without knowing it’s free.</span></div>
+          <div class="s06-row"><span class="s06-num">02</span><span class="s06-rowt">Clunky booking kills momentum. Donors shouldn’t fight an app to give.</span></div>
+          <div class="s06-row"><span class="s06-num">03</span><span class="s06-rowt">No free donor ride option exists in any mainstream app.</span></div>
+        </div>
+      </div>
+
+      <div class="s06-pill2"><span class="pill pill-light">How Might We</span></div>
+
+      <h3 class="s06-display">How might we design a donor ride<br>that feels effortless, free and<br>fully transparent?</h3>
+
+      <div class="s06-cta-wrap"><span class="s06-cta">We designed SANBS Ride as the answer.</span></div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 07 — COMPETITIVE ANALYSIS ══════════════ -->
+  <section class="slide" id="slide-07" aria-label="Slide 07 — Competitive analysis">
+    <div class="stage stage-07">
+      <div class="s07-hairline"></div>
+
+      <div class="s07-pill-l"><span class="pill">Competitive Analysis</span></div>
+      <h2 class="s07-head"><div class="line">What exists.</div><div class="line">What was missing.</div></h2>
+      <p class="s07-sub">We audited transport options to find the donor gap nobody had filled.</p>
+      <div class="s07-pill-l2"><span class="pill">Our Design Conclusion</span></div>
+      <h3 class="s07-display">The gap we found:<br>a service that feels as calm<br>and effortless as giving itself.</h3>
+
+      <div class="s07-pill-r"><span class="pill">Market Comparison</span></div>
+      <div class="s07-table" role="table" aria-label="Market comparison">
+        <div class="s07-trow s07-thead">
+          <span class="s07-c0">Company</span><span>Free ride</span><span>Upfront<br>price</span><span>Voice<br>booking</span><span>Watch<br>app</span><span>Donor<br>rewards</span>
+        </div>
+        <div class="s07-trow"><span class="s07-c0">Uber</span><span class="s07-dot"></span><span class="s07-check">✓</span><span class="s07-dot"></span><span class="s07-dot"></span><span class="s07-dot"></span></div>
+        <div class="s07-trow"><span class="s07-c0">Bolt</span><span class="s07-dot"></span><span class="s07-dot"></span><span class="s07-dot"></span><span class="s07-dot"></span><span class="s07-dot"></span></div>
+        <div class="s07-trow"><span class="s07-c0">Waymo</span><span class="s07-dot"></span><span class="s07-check">✓</span><span class="s07-check">✓</span><span class="s07-dot"></span><span class="s07-dot"></span></div>
+        <div class="s07-trow s07-sanbs"><span class="s07-c0">sanbs ride</span><span class="s07-checkw">✓</span><span class="s07-checkw">✓</span><span class="s07-checkw">✓</span><span class="s07-checkw">✓</span><span class="s07-checkw">✓</span></div>
+      </div>
+
+      <div class="s07-pill-r2"><span class="pill">What We Built Differently</span></div>
+      <div class="s07-cards">
+        <div class="s07-card"><span class="s07-cdot"></span><div class="s07-ctitle">Donor-first UX</div><div class="s07-cbody">First app designed around the full donor journey — door to centre and back — from the ground up.</div></div>
+        <div class="s07-card"><span class="s07-cdot"></span><div class="s07-ctitle">Voice-first booking</div><div class="s07-cbody">Say where you’re giving, it handles the route. No forms, no typing.</div></div>
+        <div class="s07-card"><span class="s07-cdot"></span><div class="s07-ctitle">Wrist-native design</div><div class="s07-cbody">Apple Watch built from scratch — not a port.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 08 — DESIGN PROCESS · WORDMARK BLOWOUT ══════════════ -->
+  <section class="slide" id="slide-08" aria-label="Slide 08 — Design process wordmark">
+    <div class="stage stage-08">
+      <div class="s08-gridline v1"></div><div class="s08-gridline v2"></div>
+      <div class="s08-gridline c1"></div><div class="s08-gridline c2"></div>
+      <div class="s08-gridline h1"></div><div class="s08-gridline h2"></div>
+      <div class="s08-hatch hl"></div><div class="s08-hatch hr"></div>
+
+      <div class="s08-pill"><span class="pill pill-dark">Design Process</span></div>
+      <div class="s08-wordmark" aria-hidden="true">sanbs ride</div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 09 — BRAND SYSTEM / APP ICON / COLOR ══════════════ -->
+  <section class="slide" id="slide-09" aria-label="Slide 09 — Brand system, app icon and color">
+    <div class="stage stage-09">
+
+      <div class="s09-panel-white">
+        <span class="pill pill-panel">App Icon</span>
+        <div class="s09-icon">
+          <svg width="104" height="104" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2.5C24 2.5 8.5 20.4 8.5 30.6A15.5 15.5 0 0 0 39.5 30.6C39.5 20.4 24 2.5 24 2.5Z" fill="#0F0F0F"/></svg>
+        </div>
+        <div class="s09-badge">1</div>
+      </div>
+
+      <div class="s09-panel-gray">
+        <span class="pill pill-panel">App Store Card</span>
+        <div class="s09-store-card">
+          <div class="s09-store-icon">
+            <svg width="24" height="24" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2.5C24 2.5 8.5 20.4 8.5 30.6A15.5 15.5 0 0 0 39.5 30.6C39.5 20.4 24 2.5 24 2.5Z" fill="#0F0F0F"/></svg>
+          </div>
+          <div class="s09-store-txt"><div class="s09-store-name">sanbs ride</div><div class="s09-store-sub">Free Donor Rides for Blood Donors</div></div>
+          <span class="s09-get">GET</span>
+          <svg class="s09-share" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1E1E1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13"/><path d="m8.5 6.5 3.5-3.5 3.5 3.5"/><path d="M6 11v8a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2v-8"/></svg>
+        </div>
+      </div>
+
+      <div class="s09-right">
+        <span class="pill">Dynamic Island Integration</span>
+        <div class="s09-phone">
+          <div class="s09-bezel">
+            <div class="s09-screen">
+              <div class="s09-la">
+                <div class="s09-la-txt"><div class="s09-la-time">3 min</div><div class="s09-la-route">Home → Sandton · 4.2 km</div></div>
+                <span class="s09-la-dot"></span>
+              </div>
+              <div class="s09-grid">
+                <div class="s09-app"><i style="background:#5A6B5D"></i><span>Messages</span></div>
+                <div class="s09-app"><i style="background:#6B5A5A"></i><span>Photos</span></div>
+                <div class="s09-app"><i style="background:#4E5A66"></i><span>World Clock</span></div>
+                <div class="s09-app"><i style="background:#57534E"></i><span>Settings</span></div>
+                <div class="s09-app"><i style="background:#6E6257"></i><span>Notes</span></div>
+                <div class="s09-app"><i style="background:#53514F"></i><span>Wallet</span></div>
+                <div class="s09-app s09-app-sanbs"><i><svg width="22" height="22" viewBox="0 0 48 48" aria-hidden="true"><path d="M24 2.5C24 2.5 8.5 20.4 8.5 30.6A15.5 15.5 0 0 0 39.5 30.6C39.5 20.4 24 2.5 24 2.5Z" fill="#FFFFFF"/></svg></i><span>sanbs ride</span></div>
+                <div class="s09-app"><i style="background:#63524F"></i><span>Health</span></div>
+                <div class="s09-app"><i style="background:#4A4E57"></i><span>Reminders</span></div>
+                <div class="s09-app"><i style="background:#5D5A54"></i><span>Calendar</span></div>
+                <div class="s09-app"><i style="background:#665C4F"></i><span>Books</span></div>
+                <div class="s09-app"><i style="background:#4F5B52"></i><span>Maps</span></div>
+                <div class="s09-app"><i style="background:#5C5450"></i><span>Voice Memos</span></div>
+                <div class="s09-app"><i style="background:#6F665C"></i><span>Weather</span></div>
+                <div class="s09-app"><i style="background:#575C63"></i><span>Files</span></div>
+                <div class="s09-app"><i style="background:#615650"></i><span>Clock</span></div>
+              </div>
+              <div class="s09-dock">
+                <i style="background:#5A6B5D"></i><i style="background:#4E5A66"></i><i style="background:#6E6257"></i><i style="background:#53514F"></i>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s09-swatches">
+        <div class="sw sw-black"><span class="sw-label">SANBS BLACK</span><span class="sw-hex">#0F0F0F</span></div>
+        <div class="sw sw-crimson"><span class="sw-label">SANBS CRIMSON</span><span class="sw-hex">#D91E36</span></div>
+        <div class="sw sw-white sw-over"><span class="sw-label d">PURE WHITE</span><span class="sw-hex d">#FFFFFF</span></div>
+        <div class="sw sw-charcoal"><span class="sw-label">CHARCOAL</span><span class="sw-hex">#1E1E1E</span></div>
+        <div class="sw sw-midgray sw-tall"><span class="sw-label d">MID GRAY</span><span class="sw-hex d">#9C9C92</span></div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ══════════════ SLIDE 10 — FONTS & COLORS ══════════════ -->
+  <section class="slide" id="slide-10" aria-label="Slide 10 — Fonts and colors">
+    <div class="stage stage-10">
+      <div class="s10-pill"><span class="pill">Fonts &amp; Colors</span></div>
+      <div class="s10-col s10-left">
+        <div class="s10-spec s10-manjari">Manjari</div>
+        <div class="s10-alpha s10-alpha-manjari">a b c d e f g h i j k l m<br>n o p q r s t u v w x y z<br>A B C D E F G H I J K L M</div>
+      </div>
+      <div class="s10-vline" aria-hidden="true"></div>
+      <div class="s10-col s10-right">
+        <div class="s10-spec s10-inter">Inter</div>
+        <div class="s10-alpha s10-alpha-inter">a b c d e f g h i j k l m<br>n o p q r s t u v w x y z<br>A B C D E F G H I J K L M</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 11 — APP PRESENTATION ══════════════ -->
+  <section class="slide" id="slide-11" aria-label="Slide 11 — App presentation">
+    <div class="stage stage-11">
+      <div class="s11-pill"><span class="pill">App Presentation</span></div>
+      <div class="s11-wordmark"><svg width="21" height="26" viewBox="0 0 48 60" aria-hidden="true"><path d="M24 2.5C24 2.5 6 24.4 6 38.2A18 18 0 0 0 42 38.2C42 24.4 24 2.5 24 2.5Z" fill="#D91E36"/></svg>sanbs ride</div>
+
+      <div class="s11-phone">
+        <div class="s11-bezel">
+          <div class="s11-screen">
+            <div class="s11-scale">
+              <div class="hsil s11-hsil">
+                <div class="hsil-status"><span class="hsil-time">9:41</span>
+                  <span class="hsil-sicons">
+                    <svg width="13" height="9" viewBox="0 0 13 9"><rect x="0" y="5.4" width="2.3" height="3.6" rx="0.6" fill="#111"/><rect x="3.4" y="3.6" width="2.3" height="5.4" rx="0.6" fill="#111"/><rect x="6.8" y="1.8" width="2.3" height="7.2" rx="0.6" fill="#111"/><rect x="10.2" y="0" width="2.3" height="9" rx="0.6" fill="#111"/></svg>
+                    <svg width="12" height="9" viewBox="0 0 12 9" fill="none" stroke="#111" stroke-width="1.3" stroke-linecap="round"><path d="M1 3.2a8.5 8.5 0 0 1 10 0"/><path d="M3.2 5.6a5.2 5.2 0 0 1 5.6 0"/><circle cx="6" cy="7.6" r="0.9" fill="#111" stroke="none"/></svg>
+                    <svg width="18" height="9" viewBox="0 0 18 9"><rect x="0.5" y="0.5" width="14" height="8" rx="2" fill="none" stroke="#111" opacity="0.5"/><rect x="2" y="2" width="9.5" height="5" rx="1" fill="#111"/><path d="M16.5 3v3a1.6 1.6 0 0 0 0-3Z" fill="#111" opacity="0.5"/></svg>
+                  </span>
+                </div>
+                <div class="hsil-island"></div>
+
+                <div class="hsil-greet">
+                  <div class="hsil-hello">Good morning,<br>Thandi</div>
+                  <div class="hsil-avatar s11-avatar"><img src="assets/a27-thandi-avatar.jpg" alt="Thandi Mokoena"></div>
+                </div>
+
+                <div class="hsil-sugg">Today’s suggestion</div>
+
+                <div class="hsil-map">
+                  <svg viewBox="0 0 340 210" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                    <rect width="340" height="210" fill="#17181A"/>
+                    <g stroke="#232427" stroke-width="8.5" fill="none" stroke-linecap="round">
+                      <path d="M-30 82 L370 52"/><path d="M58 -20 L112 230"/><path d="M182 -20 L148 230"/><path d="M270 -20 L238 230"/><path d="M-30 150 L370 170"/>
+                    </g>
+                    <g stroke="#2D2E33" stroke-width="2.1" fill="none">
+                      <path d="M-30 118 L370 112"/><path d="M126 -20 L162 112"/><path d="M-30 36 L118 30"/>
+                    </g>
+                    <path d="M44 172 L100 137 L158 139 L212 62" fill="none" stroke="#D91E36" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="44" cy="172" r="5.4" fill="#FFFFFF"/>
+                    <path d="M212 46c5 0 8.6 3.7 8.6 8.9 0 6.6-8.6 13.2-8.6 13.2s-8.6-6.6-8.6-13.2c0-5.2 3.6-8.9 8.6-8.9Z" fill="#D91E36" stroke="#17181A" stroke-width="2"/>
+                    <circle cx="212" cy="54.9" r="2.5" fill="#17181A"/>
+                  </svg>
+                  <div class="hsil-dest">Sandton Donor Centre · 4.2 km</div>
+                  <span class="hsil-confirm">Confirm</span>
+                </div>
+
+                <div class="hsil-cta">
+                  <div class="hsil-cta-t">Book a ride<span class="hsil-cta-s">Nearest ride 2 min away</span></div>
+                  <div class="hsil-cta-btn">
+                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 9.5 9.5 2.5M4.5 2.5h5v5"/></svg>
+                  </div>
+                </div>
+
+                <div class="hsil-stats">
+                  <div class="hsil-stat g"><div class="n">12</div><div class="l">Donations</div></div>
+                  <div class="hsil-stat b"><div class="n">320<span class="u"> pts</span></div><div class="l">Donor Points</div></div>
+                </div>
+
+                <div class="hsil-tabs">
+                  <span class="hsil-tab on s11-tab-home"><svg width="16" height="16" viewBox="0 0 24 24" fill="#D91E36"><path d="M4.5 11.2 12 5l7.5 6.2V20a1 1 0 0 1-1 1h-4.4v-5.2h-4.2V21H5.5a1 1 0 0 1-1-1Z"/></svg></span>
+                  <span class="hsil-tab"><svg width="16" height="14" viewBox="0 0 26 18" fill="none" stroke="#1a1a1a" stroke-width="1.6" stroke-linejoin="round"><path d="M3 11.5 6 5.6A2 2 0 0 1 7.8 4.3h10.4A2 2 0 0 1 20 5.6L23 11.5M3 11.5h20M3 11.5v4h2.6v-1.6h14.8v1.6H23v-4"/><circle cx="7.6" cy="16" r="1.7" fill="#1a1a1a" stroke="none"/><circle cx="18.4" cy="16" r="1.7" fill="#1a1a1a" stroke="none"/></svg></span>
+                  <span class="hsil-tab"><svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="7.6"/><path d="M10 5.8V10l2.9 1.9"/></svg></span>
+                  <span class="hsil-tab"><svg width="15" height="15" viewBox="0 0 22 22" fill="none" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round"><circle cx="11" cy="11" r="3.1"/><path d="M11 2.5v3.2M11 16.3v3.2M2.5 11h3.2M16.3 11h3.2M5 5l2.3 2.3M14.7 14.7 17 17M17 5l-2.3 2.3M7.3 14.7 5 17"/></svg></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s11-caption">WE BUILT AN EXPERIENCE AROUND THAT REALITY<br>EVERY SCREEN, EVERY INTERACTION, EVERY<br>SECOND OF THE FLOW WAS DESIGNED TO FEEL<br>EFFORTLESS — BECAUSE WHEN THE RIDE IS FREE,<br>THE APP SHOULD BE, TOO.</div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 12 — VEHICLE SELECTION SCREEN ══════════════ -->
+  <section class="slide" id="slide-12" aria-label="Slide 12 — Vehicle selection screen">
+    <div class="stage stage-12">
+      <div class="s12-hairline"></div>
+
+      <div class="s12-chrome" aria-label="Dribbble platform chrome">
+        <span class="s12-chromebtn">More Like This</span>
+        <span class="s12-chromebtn">Save</span>
+        <span class="s12-chromebtn">Permalink</span>
+      </div>
+
+      <div class="s12-pill"><span class="pill pill-light">Vehicle Selection Screen</span></div>
+      <div class="s12-caption">THREE RIDES. ONE SCREEN. THE DONOR SEES<br>EXACTLY WHAT THEY’RE GETTING — VEHICLE TYPE,<br>CAPACITY, AND COST. EVERY RIDE IS R0.00.<br>NO FARES. NO SURPRISES.</div>
+
+      <div class="s12-blackpill s12-pickup">
+        <svg width="11" height="14" viewBox="0 0 48 60" aria-hidden="true"><path d="M24 2.5C24 2.5 6 24.4 6 38.2A18 18 0 0 0 42 38.2C42 24.4 24 2.5 24 2.5Z" fill="#D91E36"/></svg>
+        <span class="s12-bp-txt"><span class="s12-bp-cap">Your Pickup Point</span>
+          <span class="s12-bp-big">44 Bombay Rd</span>
+          <span class="s12-bp-sub">Stand near SANBS marker</span></span>
+      </div>
+
+      <div class="s12-blackpill s12-eta">
+        <span class="s12-eta-main"><span class="s12-eta-n">4</span><span class="s12-eta-u">min</span></span>
+        <span class="s12-bp-txt"><span class="s12-eta-nowtag">now</span>
+          <span class="s12-bp-white">Home → Sandton</span>
+          <span class="s12-bp-sub">4.2 km<span class="s12-livedot"></span></span></span>
+      </div>
+
+      <div class="s12-phone">
+        <div class="s12-bezel">
+          <div class="s12-screen">
+            <div class="s12-status"><span>9:41</span>
+              <span class="s12-sicons"><svg width="13" height="9" viewBox="0 0 13 9"><rect x="0" y="5.4" width="2.3" height="3.6" rx="0.6" fill="#111"/><rect x="3.4" y="3.6" width="2.3" height="5.4" rx="0.6" fill="#111"/><rect x="6.8" y="1.8" width="2.3" height="7.2" rx="0.6" fill="#111"/><rect x="10.2" y="0" width="2.3" height="9" rx="0.6" fill="#111"/></svg><svg width="18" height="9" viewBox="0 0 18 9"><rect x="0.5" y="0.5" width="14" height="8" rx="2" fill="none" stroke="#111" opacity="0.5"/><rect x="2" y="2" width="9.5" height="5" rx="1" fill="#111"/><path d="M16.5 3v3a1.6 1.6 0 0 0 0-3Z" fill="#111" opacity="0.5"/></svg></span>
+            </div>
+            <div class="s12-island"></div>
+
+            <div class="s12-nav">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#0F0F0F" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>
+              <div class="s12-nav-t">Choose your ride</div>
+              <div class="s12-nav-sub">Home → Sandton · 4.2 km</div>
+            </div>
+
+            <div class="s12-opt s12-opt-std">
+              <div class="s12-opt-txt">
+                <div class="s12-opt-title w">Standard<span class="s12-check"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="#FFFFFF" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.4 4.8 9 10 3.2"/></svg></span></div>
+                <div class="s12-opt-sub">SANBS Ride Std · 4 seats</div>
+                <div class="s12-price w">R0.00</div>
+              </div>
+              <img class="s12-opt-car" src="assets/a06-vehicle-standard.jpg" alt="SANBS Standard electric hatchback">
+            </div>
+
+            <div class="s12-opt s12-opt-lt">
+              <div class="s12-opt-txt">
+                <div class="s12-opt-title">Comfort</div>
+                <div class="s12-opt-sub d">SANBS Ride Comfort · 6 seats · Silver+</div>
+                <div class="s12-price">R0.00</div>
+              </div>
+              <img class="s12-opt-car" src="assets/a07-vehicle-comfort.jpg" alt="SANBS Comfort electric people-mover">
+            </div>
+
+            <div class="s12-opt s12-opt-lt">
+              <div class="s12-opt-txt">
+                <div class="s12-opt-title">Executive</div>
+                <div class="s12-opt-sub d">SANBS Ride Executive · 8 seats · Gold</div>
+                <div class="s12-price">R0.00</div>
+              </div>
+              <img class="s12-opt-car" src="assets/a08-vehicle-executive.jpg" alt="SANBS Executive electric limousine">
+            </div>
+
+            <div class="s12-cta">Book Standard — R0.00</div>
+
+            <div class="s12-tabs">
+              <span class="s12-tab"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7M6.5 9.5V20h11V9.5"/></svg></span>
+              <span class="s12-tab"><svg width="16" height="12" viewBox="0 0 26 16" fill="none" stroke="#1a1a1a" stroke-width="1.6" stroke-linejoin="round"><path d="M3 11 6 5a2 2 0 0 1 1.8-1.3h10.4A2 2 0 0 1 20 5l3 6M3 11h20M3 11v4h2.6v-1.5h14.8v1.5H23v-4"/></svg></span>
+              <span class="s12-tab"><svg width="13" height="13" viewBox="0 0 20 20" fill="none" stroke="#1a1a1a" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="7.6"/><path d="M10 5.8V10l2.9 1.9"/></svg></span>
+              <span class="s12-tab on"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#D91E36" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3.1M12 18.1v3.1M2.8 12h3.1M18.1 12h3.1M5.2 5.2l2.2 2.2M16.6 16.6l2.2 2.2M18.8 5.2l-2.2 2.2M7.4 16.6l-2.2 2.2"/></svg></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s12-detach" aria-hidden="true">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#8C8C8C" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7M6.5 9.5V20h11V9.5"/></svg>
+        <svg width="16" height="12" viewBox="0 0 26 16" fill="none" stroke="#8C8C8C" stroke-width="1.6" stroke-linejoin="round"><path d="M3 11 6 5a2 2 0 0 1 1.8-1.3h10.4A2 2 0 0 1 20 5l3 6M3 11h20M3 11v4h2.6v-1.5h14.8v1.5H23v-4"/></svg>
+        <svg width="14" height="14" viewBox="0 0 20 20" fill="none" stroke="#8C8C8C" stroke-width="1.6" stroke-linecap="round"><circle cx="10" cy="10" r="7.6"/><path d="M10 5.8V10l2.9 1.9"/></svg>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#D91E36" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3.1M12 18.1v3.1M2.8 12h3.1M18.1 12h3.1M5.2 5.2l2.2 2.2M16.6 16.6l2.2 2.2M18.8 5.2l-2.2 2.2M7.4 16.6l-2.2 2.2"/></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 13 — ROUTE SELECTION / CAR ARRIVING (COLLAGE) ══════════════ -->
+  <section class="slide" id="slide-13" aria-label="Slide 13 — Route selection and car arriving screens">
+    <div class="stage stage-13">
+
+      <div class="s13-panelA s13-float">
+        <span class="pill">Route Selection Screen</span>
+        <h3 class="s13-headA">Free donor rides —<br>available in<br>one tap.</h3>
+      </div>
+
+      <div class="s13-phoneA s13-float" aria-label="Where to? screen">
+        <div class="s13-bezelA">
+          <div class="s13-screenA">
+            <div class="s13-a-nav"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0F0F0F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></div>
+            <div class="s13-a-title">Where to?</div>
+            <div class="s13-a-field"><span class="s13-a-ph">Where are you going?</span></div>
+            <div class="s13-a-row"><span class="s13-a-dot cur"></span><span class="s13-a-rowtxt">Current<br>location</span></div>
+            <div class="s13-a-cap">Recents</div>
+            <div class="s13-a-chips">
+              <span class="s13-a-chip">Work</span>
+              <span class="s13-a-chip">Home</span>
+              <span class="s13-a-chip">Centre</span>
+            </div>
+            <div class="s13-a-cta">Continue</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s13-panelB s13-float">
+        <span class="pill">Car Arriving Screen</span>
+      </div>
+
+      <div class="s13-phoneB s13-float" aria-label="Your Comfort ride is arriving screen">
+        <div class="s13-bezelB">
+          <div class="s13-screenB">
+            <div class="s13-b-h">Your Comfort ride<br>is arriving.</div>
+            <div class="s13-b-eta"><span class="s13-b-n">4</span><span class="s13-b-u">min</span></div>
+            <img class="s13-b-van" src="assets/a09-van-white.jpg" alt="White SANBS donor van">
+            <div class="s13-b-chip">SANBS Ride Comfort · WHT 482 GP</div>
+            <div class="s13-b-btns"><span class="s13-b-btn ghost">Cancel ride</span><span class="s13-b-btn white">Share ETA&nbsp;↗</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s13-islandpill">now · 2:47</div>
+
+      <img class="s13-van" src="assets/a09-van-white.jpg" alt="White SANBS electric donor van, three-quarter side profile">
+
+      <div class="s13-caption">WE DESIGNED FULL TRANSPARENCY INTO EVERY STAGE<br>OF THE RIDE — FROM THE MOMENT YOU BOOK TO<br>THE MOMENT YOU SIT DOWN. YOU ALWAYS KNOW<br>WHERE YOUR RIDE IS. NO UNCERTAINTY, EVER.</div>
+
+      <div class="s13-wallet-cap">DonorPass Wallet</div>
+      <div class="s13-wallet sp s13-float">
+        <div class="s13-wallet-brand">DONORPASS</div>
+        <div class="s13-wallet-n">12<span class="s13-wallet-u">∞ rides</span></div>
+        <span class="s13-tag">Always free</span>
+      </div>
+
+      <div class="s13-map s13-float" aria-hidden="true">
+        <svg viewBox="0 0 180 180">
+          <rect width="180" height="180" fill="#17181A"/>
+          <g stroke="#242529" stroke-width="9" stroke-linecap="round"><path d="M-20 74 L200 48"/><path d="M52 -20 L98 200"/><path d="M118 -20 L96 200"/><path d="M-20 128 L200 142"/></g>
+          <g stroke="#2D2E33" stroke-width="2" fill="none"><path d="M-20 100 L200 96"/><path d="M84 -20 L112 96"/></g>
+          <path d="M28 148 L72 112 L110 114 L142 66" fill="none" stroke="#D91E36" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="28" cy="148" r="5" fill="#FFFFFF"/>
+          <path d="M142 51c5.2 0 9 3.9 9 9.3 0 6.9-9 13.8-9 13.8s-9-6.9-9-13.8c0-5.4 3.8-9.3 9-9.3Z" fill="#D91E36" stroke="#17181A" stroke-width="2"/>
+          <circle cx="142" cy="60.4" r="2.4" fill="#17181A"/>
+        </svg>
+      </div>
+
+      <div class="s13-profile s13-float" aria-label="User profile screen — Thandi Mokoena">
+        <div class="s13-bezelP">
+          <div class="s13-screenP">
+            <div class="s13-p-status"><span>9:41</span>
+              <svg width="15" height="8" viewBox="0 0 18 9"><rect x="0.5" y="0.5" width="14" height="8" rx="2" fill="none" stroke="#111" opacity="0.5"/><rect x="2" y="2" width="9.5" height="5" rx="1" fill="#111"/><path d="M16.5 3v3a1.6 1.6 0 0 0 0-3Z" fill="#111" opacity="0.5"/></svg>
+            </div>
+            <img class="s13-p-avatar" src="assets/a27-thandi-avatar.jpg" alt="Thandi Mokoena">
+            <div class="s13-p-name">Thandi Mokoena</div>
+            <div class="s13-p-num">+27 82 555 0147</div>
+            <div class="s13-p-pills"><span class="s13-p-member">DONORPASS Member</span><span class="s13-p-tiers">View tiers</span></div>
+            <div class="s13-p-stats">
+              <div class="s13-p-stat"><div class="n">12</div><div class="l">Donations</div></div>
+              <div class="s13-p-stat"><div class="n">640</div><div class="l">km Traveled</div></div>
+              <div class="s13-p-stat"><div class="n">R1 140</div><div class="l">Saved</div></div>
+            </div>
+            <div class="s13-p-gold"><div class="s13-p-gold-cap"><span>Gold progress · 72%</span><span>320 pts</span></div>
+              <div class="s13-p-bar"><i style="width:72%"></i></div>
+            </div>
+            <div class="s13-p-row"><span>Donor Card — 5 026 113</span><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#8C8C8C" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></div>
+            <div class="s13-p-row"><span>Safety Settings</span><svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="#8C8C8C" stroke-width="2.4" stroke-linecap="round"><path d="M9 5l7 7-7 7"/></svg></div>
+            <div class="s13-p-tabs">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#1a1a1a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7M6.5 9.5V20h11V9.5"/></svg>
+              <svg width="13" height="10" viewBox="0 0 26 16" fill="none" stroke="#1a1a1a" stroke-width="1.7" stroke-linejoin="round"><path d="M3 11 6 5a2 2 0 0 1 1.8-1.3h10.4A2 2 0 0 1 20 5l3 6M3 11h20M3 11v4h2.6v-1.5h14.8v1.5H23v-4"/></svg>
+              <svg width="11" height="11" viewBox="0 0 20 20" fill="none" stroke="#1a1a1a" stroke-width="1.7" stroke-linecap="round"><circle cx="10" cy="10" r="7.6"/><path d="M10 5.8V10l2.9 1.9"/></svg>
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#D91E36" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v3.1M12 18.1v3.1M2.8 12h3.1M18.1 12h3.1M5.2 5.2l2.2 2.2M16.6 16.6l2.2 2.2M18.8 5.2l-2.2 2.2M7.4 16.6l-2.2 2.2"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s13-userpill"><span class="pill">User Profile Card</span></div>
+      <div class="s13-usercard">
+        <svg class="s13-usercard-drop" width="10" height="13" viewBox="0 0 48 60" aria-hidden="true"><path d="M24 2.5C24 2.5 6 24.4 6 38.2A18 18 0 0 0 42 38.2C42 24.4 24 2.5 24 2.5Z" fill="#D91E36"/></svg>
+        <span class="s13-uc-name">Thandi Mokoena</span>
+        <span class="s13-uc-sub">DONORPASS Gold · 12 donations</span>
+        <span class="s13-uc-tag">Gold</span>
+      </div>
+
+      <div class="s13-rows">
+        <div class="s13-row">Donor Card<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#7A7A7A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></div>
+        <div class="s13-row">Safety Settings<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#7A7A7A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></div>
+        <div class="s13-row">Notifications<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#7A7A7A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></div>
+        <div class="s13-row">Language <span class="s13-row-r">English&nbsp;»</span></div>
+        <div class="s13-row">Dark Mode<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#7A7A7A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></div>
+        <div class="s13-row">Help &amp; Support<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#7A7A7A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></div>
+      </div>
+      <div class="s13-logout">Log out</div>
+
+      <div class="s13-filters">
+        <span class="s13-filter on">All</span>
+        <span class="s13-filter">This<br>month</span>
+        <span class="s13-filter">Donated</span>
+        <span class="s13-filter">Can&shy;celled</span>
+      </div>
+
+      <div class="s13-donorcard s13-float">
+        <div class="s13-dc-top"><span class="s13-dc-cap">Donor Card</span><span class="s13-dc-tag">Active</span></div>
+        <div class="s13-dc-num">5 026 113</div>
+        <div class="s13-dc-sub">Member since 2023</div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ══════════════ SLIDE 14 — DONORPASS / ACTIVE RIDE (SPLIT) ══════════════ -->
+  <section class="slide" id="slide-14" aria-label="Slide 14 — DONORPASS screen and Active Ride">
+    <div class="stage stage-14">
+
+      <!-- ══ LEFT PANEL — DONORPASS SCREEN ══ -->
+      <div class="s14-panel-l">
+        <div class="s14-chrome" aria-label="Dribbble platform chrome">
+          <span class="s14-chromebtn">More Like This</span>
+          <span class="s14-chromebtn">Save</span>
+          <span class="s14-chromebtn">Permalink</span>
+        </div>
+
+        <div class="s14-pill-l"><span class="pill">DonorPass Screen</span></div>
+
+        <div class="s14-phone">
+          <div class="s14-bezel">
+            <div class="s14-screen">
+              <!-- hero half -->
+              <div class="s14-hero">
+                <span class="s14-back"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0F0F0F" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span>
+                <span class="s14-member"><svg width="10" height="10" viewBox="0 0 24 18" aria-hidden="true"><path d="M2.5 15.5 4.5 4.5 9.6 9.7 12 1.8 14.4 9.7 19.5 4.5 21.5 15.5Z" fill="#0F0F0F" stroke="#0F0F0F" stroke-width="1.4" stroke-linejoin="round"/></svg>DONORPASS Member</span>
+                <div class="s14-hero-t">Donor Pass</div>
+                <div class="s14-hero-s">No cost. No barriers.</div>
+              </div>
+              <!-- drawer half -->
+              <div class="s14-drawer">
+                <div class="s14-drawer-t">Choose your tier.</div>
+
+                <div class="s14-tier">
+                  <span class="s14-tier-txt"><span class="s14-tier-name">Bronze</span>
+                    <span class="s14-tier-sub">1–4 donations · Standard perks</span></span>
+                  <span class="s14-tier-free">Free</span>
+                </div>
+
+                <div class="s14-tier s14-tier-on">
+                  <span class="s14-tier-txt"><span class="s14-tier-name on">Silver</span>
+                    <span class="s14-tier-sub on">5–11 donations · Priority booking · All vehicles</span></span>
+                  <span class="s14-tier-free on">Free</span>
+                </div>
+
+                <div class="s14-tier">
+                  <span class="s14-tier-txt"><span class="s14-tier-name">Gold</span>
+                    <span class="s14-tier-sub">12+ donations · Executive rides · Family pickups</span></span>
+                  <span class="s14-tier-free">Free</span>
+                </div>
+
+                <div class="s14-cta">Join DONORPASS</div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="s14-caption">DARK HERO SETS THE TONE; WHITE DRAWER BELOW<br>KEEPS DECISION CLEAN AND SCANNABLE. ONE<br>ACTIVE TIER, ONE CRIMSON BUTTON. NO TRICKS.</div>
+      </div>
+
+      <!-- ══ RIGHT PANEL — ACTIVE RIDE ══ -->
+      <div class="s14-panel-r">
+        <img class="s14-photo" src="assets/a10-in-car-thandi.jpg" alt="Thandi in the passenger seat, holding her phone on the Active Ride road view">
+
+        <!-- code-built overlay on the phone screen -->
+        <div class="s14-screen-ui" aria-hidden="true">
+          <span class="s14-ui-back"><svg width="7" height="7" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span>
+          <span class="s14-ui-cap">Arriving in</span>
+          <span class="s14-ui-min">4<span> min</span></span>
+          <span class="s14-ui-route">Home → Sandton</span>
+          <span class="s14-ui-stats"><b>98%</b> · <b>52</b> km/h · <b>4.2</b> km</span>
+        </div>
+
+        <div class="s14-pill-r"><span class="pill pill-glass">Active Ride</span></div>
+
+        <div class="s14-eta-pill">
+          <div class="s14-eta-top"><span class="s14-eta-t">Heading to Sandton</span><span class="s14-eta-n">72%</span></div>
+          <div class="s14-eta-bar"><i style="width:72%"></i></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ══════════════ SLIDE 15 — VEHICLE SELECTION (TRIP SUMMARY) ══════════════ -->
+  <section class="slide" id="slide-15" aria-label="Slide 15 — Vehicle selection and trip summary">
+    <div class="stage stage-15">
+      <div class="s15-pill"><span class="pill pill-light">Vehicle Selection</span></div>
+      <div class="s15-caption">FULL-SCREEN ROAD VIEW AS THE HERO. TWO DATA<br>LAYERS BELOW — SOFT INFO CARD.<br>NUMBERS ON A DARK PILL, CONTRAST BY INTENT.</div>
+
+      <div class="s15-comfort">
+        <div class="s15-comfort-cap">Ride comfort</div>
+        <div class="s15-comfort-v">Smooth</div>
+        <div class="s15-segs"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></div>
+      </div>
+
+      <div class="s15-dispill"><span class="pill">Dynamic Island · Completed</span></div>
+      <div class="s15-arrived-pill">
+        <span class="s15-arrived-check"><svg width="10" height="10" viewBox="0 0 12 12" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.4 4.8 9 10 3.2"/></svg></span>
+        You arrived!
+      </div>
+
+      <div class="s15-donpill"><span class="pill">Donation Widget</span></div>
+      <div class="s15-support-pill">
+        <div class="s15-sp-t">Support SANBS</div>
+        <div class="s15-sp-s">Help fund free donor transport</div>
+        <div class="s15-sp-chips"><span class="s15-sp-chip">R10</span><span class="s15-sp-chip">R20</span><span class="s15-sp-chip on">R50</span><span class="s15-sp-chip">R100</span></div>
+      </div>
+
+      <!-- Phone 1 — Heading to Sandton -->
+      <div class="s15-phone1">
+        <div class="s15-bezel1">
+          <div class="s15-screen1">
+            <img class="s15-hero" src="assets/a11-road-hero.jpg" alt="">
+            <span class="s15-island" aria-hidden="true"></span>
+            <span class="s15-back"><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span>
+            <div class="s15-stats-pill">
+              <span class="s15-stat"><b>98%</b><i>Charge</i></span><span class="s15-sdiv"></span>
+              <span class="s15-stat"><b>52</b><i>km/h</i></span><span class="s15-sdiv"></span>
+              <span class="s15-stat"><b>4.2</b><i>km</i></span>
+            </div>
+            <div class="s15-sheet">
+              <div class="s15-sheet-cap">Arriving in</div>
+              <div class="s15-sheet-eta">4<small> min</small><span class="s15-sheet-route">Home → Sandton</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Friday pill, floating right of phone 1 -->
+      <div class="s15-friday">
+        <div class="s15-friday-top"><span class="s15-friday-cap">Friday · 09:14</span><span class="s15-friday-tag">Standard</span></div>
+        <div class="s15-friday-r">Home → Sandton</div>
+        <div class="s15-friday-s">4.2 km · 14 min · R0.00</div>
+      </div>
+
+      <!-- Phone 2 — You arrived! -->
+      <div class="s15-phone2">
+        <div class="s15-bezel2">
+          <div class="s15-screen2">
+            <div class="s15-arr-title">You arrived!</div>
+            <div class="s15-stat-card">
+              <span class="s15-sc"><b>4.2</b><i>km · Distance</i></span><span class="s15-sc-d"></span>
+              <span class="s15-sc"><b>R0.00</b><i>Total</i></span>
+            </div>
+            <div class="s15-timeline">
+              <div class="s15-tl-row"><span class="s15-tl-dot"></span><span class="s15-tl-txt"><b>Home</b><i>44 Bombay Rd</i></span></div>
+              <div class="s15-tl-row"><span class="s15-tl-dot end"></span><span class="s15-tl-txt"><b>Sandton Donor Centre</b><i>Rivonia Rd 112</i></span></div>
+            </div>
+            <div class="s15-sup-cap">Support SANBS</div>
+            <div class="s15-sup-chips"><span class="s15-sup-chip">R20</span><span class="s15-sup-chip on">R50</span><span class="s15-sup-chip">R100</span></div>
+            <div class="s15-done">Done</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="s15-foot">TRIP SUMMARY IN TWO NUMBERS: DISTANCE AND COST.<br>NO DRIVER RATING — INSTEAD A SMALL, OPTIONAL<br>DONATION TO SANBS, BECAUSE BLOOD CAN’T WAIT.<br>ONE CRIMSON BUTTON: DONE.</div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 16 — WATCH HERO (PHOTO-LED) ══════════════ -->
+  <section class="slide" id="slide-16" aria-label="Slide 16 — Apple Watch hero">
+    <div class="stage stage-16">
+      <img class="s16-photo" src="assets/a12-watch-garden.jpg" alt="Apple Watch face-up on a slatted wooden table at an outdoor donor drive, showing 12 donations">
+      <div class="s16-scrim-top"></div>
+      <div class="s16-scrim-bottom"></div>
+      <div class="s16-wordmark"><svg width="17" height="21" viewBox="0 0 48 60" aria-hidden="true"><path d="M24 2.5C24 2.5 6 24.4 6 38.2A18 18 0 0 0 42 38.2C42 24.4 24 2.5 24 2.5Z" fill="#D91E36"/></svg>sanbs ride</div>
+      <h2 class="s16-head"><span class="line">Your donor trip,</span><span class="line">always one glance away.</span></h2>
+      <div class="s16-caption">STRIPPED TO THE ESSENTIALS — ETA, ROUTE,<br>DONOR STATS. DESIGNED FOR A 3-SECOND GLANCE, NOT<br>A 30-SECOND INTERACTION.</div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 17 — APPLE WATCH APP ══════════════ -->
+  <section class="slide" id="slide-17" aria-label="Slide 17 — Apple Watch app">
+    <div class="stage stage-17">
+      <div class="s17-numeral" aria-hidden="true">2:47</div>
+
+      <div class="s17-pill"><span class="pill pill-light">Apple Watch App</span></div>
+
+      <!-- Watch 1 — Listening (white, small) -->
+      <div class="watch w-sm w1"><div class="band top"></div><div class="band bottom"></div>
+        <div class="case"><div class="screen w">
+          <div class="wf-cap-gray">Listening...</div>
+          <div class="wf-orb"></div>
+          <div class="wf-speak">Speak now</div>
+        </div><span class="crown"></span><span class="sidebtn"></span></div>
+      </div>
+
+      <!-- Watch 2 — Ride in progress (black, medium) -->
+      <div class="watch w-md w2"><div class="band top"></div><div class="band bottom"></div>
+        <div class="case"><div class="screen b">
+          <div class="wf-cap-dim">RIDE IN PROGRESS</div>
+          <div class="wf-rideid">Ride #214</div>
+          <div class="wf-sandton">Sandton</div>
+          <div class="wf-cap-dim">ARRIVING IN</div>
+          <div class="wf-14">14<small> min</small></div>
+          <div class="wf-hairline"></div>
+          <div class="wf-cap-dim">4.2 KM · 15%</div>
+          <div class="wf-manage">Manage on iPhone</div>
+        </div><span class="crown"></span><span class="sidebtn"></span></div>
+      </div>
+
+      <!-- Watch 3 — Profile (white, medium) -->
+      <div class="watch w-md w3"><div class="band top"></div><div class="band bottom"></div>
+        <div class="case"><div class="screen w">
+          <img class="wf-avatar" src="assets/a27-thandi-avatar.jpg" alt="Thandi M.">
+          <div class="wf-name">Thandi M.</div>
+          <div class="wf-phone">+27 82 555 0147</div>
+          <div class="wf-statcard"><div class="wf-sc-col"><b>12</b><i>Donations</i></div><div class="wf-sc-col"><b>640</b><i>km</i></div><div class="wf-sc-col"><b>R1 140</b><i>Saved</i></div></div>
+          <div class="wf-goldcap"><span>Gold progress · 72%</span><span>72%</span></div>
+          <div class="wf-bar"><i style="width:72%"></i></div>
+          <div class="wf-manage d">Manage on iPhone</div>
+        </div><span class="crown"></span><span class="sidebtn"></span></div>
+      </div>
+
+      <!-- Watch 4 — Hey, Thandi. (black, medium) -->
+      <div class="watch w-md w4"><div class="band top"></div><div class="band bottom"></div>
+        <div class="case"><div class="screen b">
+          <div class="wf-hey">Hey, Thandi.</div>
+          <div class="wf-cap-dim">NEAREST RIDE</div>
+          <div class="wf-2min">2 min away</div>
+          <div class="wf-book">Book a ride</div>
+          <div class="wf-cap-dim">220 PTS · DONORPASS</div>
+        </div><span class="crown"></span><span class="sidebtn"></span></div>
+      </div>
+
+      <!-- Watch 5 — Arriving now (white, XL, center) -->
+      <div class="watch w-xl w5"><div class="band top"></div><div class="band bottom"></div>
+        <div class="case"><div class="screen w">
+          <div class="wf-arrcap">Arriving now</div>
+          <div class="wf-in">in</div>
+          <div class="wf-2747">2:47</div>
+          <div class="wf-min">min</div>
+          <div class="wf-comfort-pill">SANBS Ride Comfort</div>
+          <div class="wf-230">230 m away</div>
+          <div class="wf-cap-gray">Max wait: 5 min</div>
+        </div><span class="crown"></span><span class="sidebtn"></span></div>
+      </div>
+
+      <!-- Watch 6 — Route confirm (white, small) -->
+      <div class="watch w-sm w6"><div class="band top"></div><div class="band bottom"></div>
+        <div class="case"><div class="screen w">
+          <div class="wf-route">Home → Sandton</div>
+          <div class="wf-price">4.2 km · R0.00</div>
+          <div class="wf-confirm">Confirm</div>
+          <div class="wf-chips"><span>Standard</span><span>Comfort</span></div>
+        </div><span class="crown"></span><span class="sidebtn"></span></div>
+      </div>
+
+      <!-- Watch 7 — You arrived! (black, medium) -->
+      <div class="watch w-md w7"><div class="band top"></div><div class="band bottom"></div>
+        <div class="case"><div class="screen b">
+          <div class="wf-arrived">You arrived!</div>
+          <div class="wf-cap-dim">STANDARD · 4.2 KM · 14 MIN</div>
+          <div class="wf-total"><b>4.2 km</b> Distance&nbsp; | &nbsp;<b>R0.00</b> Total</div>
+          <div class="wf-manage">Manage on iPhone</div>
+        </div><span class="crown"></span><span class="sidebtn"></span></div>
+      </div>
+
+      <div class="s17-cap-l">EACH SCREEN CARRIES ONLY WHAT THE MOMENT<br>NEEDS. HOME SHOWS THE NEAREST RIDE AND<br>THE BUTTON. ACTIVE TRIP LEADS WITH ETA.<br>NUMBERS DOMINATE THE SCREEN.</div>
+      <div class="s17-cap-r">COMPLETED FLASHES THE TOTAL; VOICE INPUT<br>STARTS WHITE AND MINIMAL. AROUND THE<br>PICKUP, YOU’LL GLANCE — JUST THE RIGHT DATA<br>AT THE RIGHT SECOND.</div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 18 — WEBSITE ══════════════ -->
+  <section class="slide" id="slide-18" aria-label="Slide 18 — Website">
+    <div class="stage stage-18">
+      <div class="s18-pill"><span class="pill">Website</span></div>
+      <div class="s18-caption">THE SANBS RIDE WEBSITE SHOWS THE WHOLE<br>SERVICE. HIGH-CONTRAST. EVERY BENEFIT AT A GLANCE.</div>
+
+      <!-- Mockup 1 — hero -->
+      <div class="s18-mock1">
+        <div class="s18-kicker">SANBS Ride — Gauteng</div>
+        <h3 class="s18-m1-head">You give.<br>We drive.</h3>
+        <img class="s18-man" src="assets/a15-businessman.jpg" alt="Donor walking to his ride">
+        <img class="s18-woman" src="assets/a16-businesswoman.jpg" alt="Donor walking to her ride">
+        <div class="s18-r0row">
+          <span class="s18-r0slab">R0.00</span>
+          <span class="s18-everyride">/ every ride</span>
+        </div>
+        <div class="s18-caps">
+          <span class="s18-capcol">No fares. No fuss.<br>Just free rides,<br>for donors.</span>
+          <span class="s18-capcol">R0.00 always.<br>No surge. No fees. Ever.</span>
+        </div>
+      </div>
+
+      <!-- Mockup 2 — two panels -->
+      <div class="s18-mock2">
+        <div class="s18-panel-black">
+          <div class="s18-logo w"><svg width="15" height="19" viewBox="0 0 48 60" aria-hidden="true"><path d="M24 2.5C24 2.5 6 24.4 6 38.2A18 18 0 0 0 42 38.2C42 24.4 24 2.5 24 2.5Z" fill="#D91E36"/></svg>sanbs ride</div>
+          <div class="s18-b-head">The first free donor ride project with <span class="s18-crimson-txt">guaranteed safety,</span> comfort, and dignity for every South African donor.</div>
+          <div class="s18-statcards">
+            <div class="s18-scard s18-scard-crimson"><div class="t">More than 120 vehicles<br>across Gauteng</div><span class="s18-blackpill">See all →</span></div>
+            <div class="s18-scard s18-scard-white"><div class="t d">Operating since 2025</div><div class="b d">The first SANBS-backed<br>donor-ride pilot, designed<br>donor-first.</div></div>
+            <div class="s18-scard s18-scard-dark"><div class="t w">0 missed<br>donations due<br>to transport</div><div class="b w">Booked, ridden, donated.</div></div>
+          </div>
+        </div>
+        <div class="s18-panel-white">
+          <div class="s18-logo d"><svg width="15" height="19" viewBox="0 0 48 60" aria-hidden="true"><path d="M24 2.5C24 2.5 6 24.4 6 38.2A18 18 0 0 0 42 38.2C42 24.4 24 2.5 24 2.5Z" fill="#D91E36"/></svg>sanbs ride</div>
+          <div class="s18-w-head">Free. <span class="s18-slab">Effortless.</span></div>
+          <div class="s18-w-sub">We offer three ride types for donors. Each is designed for different donation days, needs, and comfort levels.</div>
+          <div class="s18-carousel">
+            <img class="s18-pod side l" src="assets/a14-pod-car.jpg" alt="">
+            <img class="s18-pod side r" src="assets/a14-pod-car.jpg" alt="">
+            <img class="s18-pod hero" src="assets/a14-pod-car.jpg" alt="SANBS city pod car">
+          </div>
+          <div class="s18-dots"><i class="on"></i><i></i></div>
+        </div>
+      </div>
+
+      <img class="s18-van" src="assets/a09-van-white.jpg" alt="">
+    </div>
+  </section>
+
+
+  <!-- ══════════════ SLIDE 19 — WEBSITE SECTIONS ══════════════ -->
+  <section class="slide" id="slide-19" aria-label="Slide 19 — Website sections">
+    <div class="stage stage-19">
+      <div class="s19-pill"><span class="pill pill-light">Website Sections</span></div>
+
+      <!-- Panel A — testimonial -->
+      <div class="s19-panel s19-panel-a">
+        <p class="s19-quote"><span class="q-black">Hello! Using your donor service gives me a strong sense of safety, smooth driving, and modern comfort from the very first minutes.</span> <span class="q-gray">Every detail — from booking to the centre pickup — makes me want to come back again. Using SANBS Ride feels like stepping into the future of donating.</span></p>
+        <div class="s19-quote-foot">
+          <div class="s19-who">
+            <img class="s19-avatar" src="assets/a29-naledi-avatar.jpg" alt="Naledi Maseko">
+            <span class="s19-who-txt"><b>Naledi Maseko</b><i>Donor since 2024</i></span>
+          </div>
+          <div class="s19-controls">
+            <span class="s19-ctrl"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0F0F0F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></span>
+            <span class="s19-ctrl"><svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="#0F0F0F" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Panel B — THE FULL EXPERIENCE stair-step -->
+      <div class="s19-panel s19-panel-b">
+        <div class="s19-b-cap">The full experience</div>
+        <div class="s19-b-head">The full <span class="s19-crimson-txt">donor experience.</span></div>
+        <div class="s19-steps">
+          <div class="s19-step s19-step-crimson" style="--lift:32px"><div class="n">01</div><div class="t">INSTANT<br>BOOKING</div><div class="b">Booked in seconds</div></div>
+          <div class="s19-step s19-step-charcoal" style="--lift:21px"><div class="n">02</div><div class="t">VOICE<br>BOOKING</div><div class="b">Speak your destination</div></div>
+          <div class="s19-step s19-step-white" style="--lift:11px"><div class="n">03</div><div class="t">ZERO<br>FARE</div><div class="b">Every ride R0.00</div></div>
+          <div class="s19-step s19-step-crimson" style="--lift:0px"><div class="n">04</div><div class="t">APPLE<br>WATCH</div><div class="b">ETA at a glance</div></div>
+        </div>
+      </div>
+
+      <!-- Panel C — No fare. No wait. -->
+      <div class="s19-panel s19-panel-c">
+        <div class="s19-c-toprow">
+          <span class="s19-c-logo"><svg width="13" height="16" viewBox="0 0 48 60" aria-hidden="true"><path d="M24 2.5C24 2.5 6 24.4 6 38.2A18 18 0 0 0 42 38.2C42 24.4 24 2.5 24 2.5Z" fill="#D91E36"/></svg>sanbs ride</span>
+          <span class="s19-8k">8K Happy donors</span>
+        </div>
+        <h3 class="s19-c-head">No fare. No wait.<br><span class="s19-slab">Just give.</span></h3>
+        <div class="s19-avatars">
+          <img class="s19-av s19-av-1" src="assets/a29-naledi-avatar.jpg" alt="">
+          <img class="s19-av s19-av-2" src="assets/a30-man-hoodie.jpg" alt="">
+          <span class="s19-rides-pill">8K Rides</span>
+          <img class="s19-av s19-av-3" src="assets/a31-indian-woman.jpg" alt="">
+          <img class="s19-av s19-av-4" src="assets/a32-man-knitwear.jpg" alt="">
+          <img class="s19-av s19-av-5" src="assets/a33-woman-headwrap.jpg" alt="">
+        </div>
+        <p class="s19-c-sub">With SANBS Ride, the ride works for you. Only you. Always free. Always on time.</p>
+        <span class="s19-download">Download app now</span>
+      </div>
+
+      <!-- Panel D — curbside photo -->
+      <div class="s19-panel s19-panel-d">
+        <img class="s19-d-photo" src="assets/a18-curbside.jpg" alt="Donor walking toward a SANBS donor van in Johannesburg">
+        <div class="s19-d-scrim"></div>
+        <div class="s19-d-head">Your first donor ride — free.</div>
+        <div class="s19-d-bar">
+          <span class="s19-d-cap">Book your first ride free and donate<br>with zero transport stress.</span>
+          <span class="s19-d-download">Download app now</span>
+        </div>
+      </div>
+
+      <div class="s19-foot">THE WEBSITE PRESENTS EVERY BENEFIT LAYER BY LAYER,<br>ENDING AT THE DOWNLOAD. THE GOAL WAS TO KEEP IT<br>SHORT, CLEAR, AND DRIVE PEOPLE STRAIGHT TO THE APP.</div>
+    </div>
+  </section>
+
+  <!-- ══════════════ SLIDE 20 — STORIES EXAMPLE ══════════════ -->
+  <section class="slide" id="slide-20" aria-label="Slide 20 — Stories example">
+    <div class="stage stage-20">
+      <div class="s20-pill"><span class="pill">Stories Example</span></div>
+
+      <div class="story s20-f1">
+        <img src="assets/a19-story-man-phone.jpg" alt="Donor checking the SANBS Ride app as the van pulls up">
+        <div class="story-grad top"></div><div class="story-grad bottom"></div>
+        <div class="story-progress"><i class="on"></i><i></i><i></i></div>
+        <div class="story-head">
+          <span class="story-avatar"><svg width="10" height="10" viewBox="0 0 48 60" aria-hidden="true"><path d="M24 2.5C24 2.5 6 24.4 6 38.2A18 18 0 0 0 42 38.2C42 24.4 24 2.5 24 2.5Z" fill="#FFFFFF"/></svg></span>
+          <span class="story-handle">sanbsride</span>
+          <span class="story-verified"><svg width="8" height="8" viewBox="0 0 12 12" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.4 4.8 9 10 3.2"/></svg></span>
+          <span class="story-time">2h</span>
+          <span class="story-close"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span>
+        </div>
+        <div class="story-bottom">
+          <span class="story-message">Send a message</span>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-6.7-4.2-9.3-8.4A5.4 5.4 0 0 1 12 6.5a5.4 5.4 0 0 1 9.3 5.1C18.7 15.8 12 20 12 20Z"/></svg>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 3 10.5l6.5 2.5L12 19.5 21 3Z"/><path d="M21 3 9.5 13"/></svg>
+        </div>
+      </div>
+
+      <div class="story s20-f2">
+        <img src="assets/a20-story-van-front.jpg" alt="SANBS van driving toward camera">
+        <div class="story-grad top"></div><div class="story-grad bottom"></div>
+        <div class="story-progress"><i class="on"></i><i class="on"></i><i></i></div>
+        <div class="story-head">
+          <span class="story-avatar"><svg width="10" height="10" viewBox="0 0 48 60" aria-hidden="true"><path d="M24 2.5C24 2.5 6 24.4 6 38.2A18 18 0 0 0 42 38.2C42 24.4 24 2.5 24 2.5Z" fill="#FFFFFF"/></svg></span>
+          <span class="story-handle">sanbsride</span>
+          <span class="story-verified"><svg width="8" height="8" viewBox="0 0 12 12" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.4 4.8 9 10 3.2"/></svg></span>
+          <span class="story-time">2h</span>
+          <span class="story-close"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span>
+        </div>
+        <div class="story-overlay story-overlay-2">
+          <div class="story-o-head">You give.<br>We drive.</div>
+          <div class="story-o-sub">No fare needed. Just book, sit back,<br>and arrive.</div>
+        </div>
+        <div class="story-bottom">
+          <span class="story-message">Send a message</span>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-6.7-4.2-9.3-8.4A5.4 5.4 0 0 1 12 6.5a5.4 5.4 0 0 1 9.3 5.1C18.7 15.8 12 20 12 20Z"/></svg>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 3 10.5l6.5 2.5L12 19.5 21 3Z"/><path d="M21 3 9.5 13"/></svg>
+        </div>
+      </div>
+
+      <div class="story s20-f3">
+        <img src="assets/a21-story-two-vans.jpg" alt="Two SANBS vans parked outside the donor centre">
+        <div class="story-grad top"></div><div class="story-grad bottom"></div>
+        <div class="story-progress"><i class="on"></i><i class="on"></i><i class="on"></i></div>
+        <div class="story-head">
+          <span class="story-avatar"><svg width="10" height="10" viewBox="0 0 48 60" aria-hidden="true"><path d="M24 2.5C24 2.5 6 24.4 6 38.2A18 18 0 0 0 42 38.2C42 24.4 24 2.5 24 2.5Z" fill="#FFFFFF"/></svg></span>
+          <span class="story-handle">sanbsride</span>
+          <span class="story-verified"><svg width="8" height="8" viewBox="0 0 12 12" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 6.4 4.8 9 10 3.2"/></svg></span>
+          <span class="story-time">2h</span>
+          <span class="story-close"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></svg></span>
+        </div>
+        <div class="story-bottom">
+          <span class="story-message">Send a message</span>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-6.7-4.2-9.3-8.4A5.4 5.4 0 0 1 12 6.5a5.4 5.4 0 0 1 9.3 5.1C18.7 15.8 12 20 12 20Z"/></svg>
+          <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 3 3 10.5l6.5 2.5L12 19.5 21 3Z"/><path d="M21 3 9.5 13"/></svg>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+
+  <!-- ══════════════ SLIDE 21 — WIDGET COLLAGE / MERCH / BRAND ══════════════ -->
+  <section class="slide" id="slide-21" aria-label="Slide 21 — Widget collage and merchandise">
+    <div class="stage stage-21">
+
+      <!-- Top cell — widget montage -->
+      <div class="s21-montage">
+        <div class="s21-m-scrim"></div>
+        <span class="wchip" style="left:28px;top:30px;--r:-2.4deg"><b>Heading to Sandton · <i class="cr">72%</i></b></span>
+        <span class="wchip" style="left:290px;top:24px;--r:1.2deg"><b>Your Donor Points<i class="cr">320 pts</i></b></span>
+        <span class="wchip" style="left:566px;top:28px;--r:-1.7deg"><b>Friday · 09:14<i>Home → Sandton · R0.00</i></b></span>
+        <span class="wchip" style="left:30px;top:96px;--r:1.8deg"><b>Your ride is verified<i>All checks passed · Donor first</i></b></span>
+        <span class="wchip wchip-wide" style="left:262px;top:88px;--r:-1.3deg"><b>Weekend bonus · 20% extra points · Sat–Sun<i>Code GIVE20 · Claim →</i></b></span>
+        <span class="wchip" style="left:574px;top:94px;--r:1.5deg"><b>This month · 12 rides<i>Always free</i></b></span>
+        <span class="wchip" style="left:34px;top:160px;--r:-2.2deg"><b>You arrived!</b></span>
+        <span class="wchip" style="left:262px;top:150px;--r:2deg"><b>Home → Sandton · Standard<i>4.2 km · 14 min · R0.00</i></b></span>
+        <span class="wchip" style="left:566px;top:156px;--r:-1.1deg"><b>Your pickup point<i>44 Bombay Rd · Stand near SANBS marker</i></b></span>
+        <span class="wchip" style="left:28px;top:224px;--r:1.4deg"><b>Thandi Mokoena<i>DONORPASS Gold · 12 donations</i></b></span>
+        <span class="wchip" style="left:262px;top:218px;--r:-1.9deg"><b>Home → Corlett Dr 44<i>Rosebank Donor Centre</i></b></span>
+        <span class="wchip" style="left:566px;top:222px;--r:2.3deg"><b>Home → Vilakazi St 88<i>Soweto Donor Centre</i></b></span>
+        <span class="wchip" style="left:28px;top:292px;--r:-0.8deg"><b>Home → 44 Bombay Rd<i>Sandton · Rivonia Rd 112</i></b></span>
+        <span class="wchip wchip-wide" style="left:262px;top:284px;--r:1.1deg"><b>High demand area · Book your ride early</b></span>
+        <span class="wchip" style="left:566px;top:288px;--r:-2deg"><b>Ride arrives in 2:47<i>SANBS Ride Comfort</i></b></span>
+        <span class="wchip" style="left:28px;top:336px;--r:2.1deg"><b>Donor Card · 5 026 113<i>Member since 2023</i></b></span>
+        <span class="wchip" style="left:262px;top:332px;--r:-1.4deg"><b>Bronze · Silver · Gold</b></span>
+        <span class="wchip" style="left:566px;top:330px;--r:0.9deg"><b>Support SANBS<i>R10 · R20 · R50 · R100</i></b></span>
+      </div>
+
+      <!-- Bottom row 1 — tote + stickers -->
+      <div class="s21-cell s21-tote">
+        <img src="assets/a23-tote-bag.jpg" alt="Black SANBS tote bag with white wordmark and crimson arc">
+        <div class="s21-scrim"></div>
+        <span class="pill pill-light-dark s21-cell-pill">Tote Bag Design</span>
+        <div class="s21-tote-cap"><b>Your ride, on us.</b><span>Give blood. Save lives.</span></div>
+      </div>
+
+      <div class="s21-cell s21-stickers">
+        <img src="assets/a26-stickers.jpg" alt="Die-cut SANBS stickers">
+        <span class="pill pill-light-dark s21-cell-pill">Stickers Design</span>
+      </div>
+
+      <!-- Bottom row 2 — flat-lay + welcome kit -->
+      <div class="s21-cell s21-flatlay">
+        <img src="assets/a24-flatlay.jpg" alt="SANBS brand collateral flat-lay">
+        <div class="s21-scrim"></div>
+        <span class="pill s21-cell-pill">Brand Collateral</span>
+      </div>
+
+      <div class="s21-cell s21-kit">
+        <img src="assets/a25-welcome-kit.jpg" alt="Open SANBS welcome kit box">
+        <span class="pill s21-cell-pill">Welcome Kit</span>
+      </div>
+
+    </div>
+  </section>
+
+<!-- viewer chrome -->
+<div class="chrome brand">sanbs<em> ride</em> — case study</div>
+<div class="chrome case">SANBS Ride · Donor Transport</div>
+<div class="chrome counter" id="counter">01 / 21</div>
+<div class="chrome hint">← →&nbsp; Navigate</div>
+<button class="chrome present-btn" id="presentBtn" type="button">Present</button>
+<div class="navzone prev" id="prev" role="button" aria-label="Previous slide"><span>‹</span></div>
+<div class="navzone next" id="next" role="button" aria-label="Next slide"><span>›</span></div>
+
+<script>
+(function () {
+  var slides = Array.prototype.slice.call(document.querySelectorAll('.slide'));
+  var counter = document.getElementById('counter');
+  var i = 0, keynote = false, cursorTimer = null;
+
+  function isKeynote() { return document.body.classList.contains('keynote'); }
+
+  function fit() {
+    var stage = slides[i].querySelector('.stage');
+    var sw = stage.offsetWidth, sh = stage.offsetHeight;
+    var pad = isKeynote() ? 1.0 : 0.93;
+    var scale = Math.min(window.innerWidth / sw, window.innerHeight / sh) * pad;
+    stage.style.transform = 'scale(' + scale + ')';
+  }
+  function show(n) {
+    i = ((n % slides.length) + slides.length) % slides.length;
+    slides.forEach(function (s, k) { s.classList.toggle('active', k === i); });
+    counter.textContent = ('0' + (i + 1)).slice(-2) + ' / ' + ('0' + slides.length).slice(-2);
+    fit();
+  }
+  function hideCursorSoon() {
+    document.body.classList.remove('cursor-idle');
+    clearTimeout(cursorTimer);
+    cursorTimer = setTimeout(function () { document.body.classList.add('cursor-idle'); }, 1800);
+  }
+  function enterKeynote() {
+    if (document.body.classList.contains('keynote')) return;
+    document.body.classList.add('keynote');
+    fit();
+    show(i);               /* re-trigger entrance animation */
+    hideCursorSoon();
+    var req = document.documentElement.requestFullscreen && document.documentElement.requestFullscreen();
+    if (req && req.catch) req.catch(function () {});
+  }
+  function exitKeynote() {
+    if (!document.body.classList.contains('keynote')) return;
+    document.body.classList.remove('keynote', 'cursor-idle');
+    clearTimeout(cursorTimer);
+    fit();
+    if (document.fullscreenElement && document.exitFullscreen) document.exitFullscreen().catch(function () {});
+  }
+  document.getElementById('prev').addEventListener('click', function () { show(i - 1); });
+  document.getElementById('next').addEventListener('click', function () { show(i + 1); });
+  document.getElementById('presentBtn').addEventListener('click', enterKeynote);
+  window.addEventListener('resize', fit);
+  /* click-to-advance in keynote mode: right third = forward, left third = back */
+  document.addEventListener('click', function (e) {
+    if (!isKeynote()) return;
+    var third = window.innerWidth / 3;
+    if (e.clientX < third) show(i - 1); else show(i + 1);
+  });
+  document.addEventListener('mousemove', function () { if (isKeynote()) hideCursorSoon(); });
+  document.addEventListener('fullscreenchange', function () {
+    if (!document.fullscreenElement) exitKeynote();
+  });
+  window.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight' || e.key === 'PageDown' || e.key === ' ') { e.preventDefault(); show(i + 1); }
+    else if (e.key === 'ArrowLeft' || e.key === 'PageUp') show(i - 1);
+    else if (e.key === 'Home') show(0);
+    else if (e.key === 'End') show(slides.length - 1);
+    else if (e.key === 'p' || e.key === 'P' || e.key === 'f' || e.key === 'F') {
+      if (isKeynote()) exitKeynote(); else enterKeynote();
+    } else if (e.key === 'Escape') exitKeynote();
+  });
+  show(0);
+})();
+</script>
+</body>
+</html>
